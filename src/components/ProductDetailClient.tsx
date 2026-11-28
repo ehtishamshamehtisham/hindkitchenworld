@@ -1,0 +1,395 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Heart,
+  Ruler,
+  ShieldCheck,
+  ShoppingCart,
+  Truck,
+} from "lucide-react";
+import { formatINR, getDiscountPercent, ProductItem } from "@/data/catalog";
+import { useStore } from "@/context/StoreContext";
+
+const CATEGORY_PRIMARY_IMAGE: Record<string, string> = {
+  "bakery-equipment": "/images/cat-bakery.jpg",
+  "commercial-ovens": "/images/cat-ovens.jpg",
+  "cooking-equipment": "/images/cat-cooking.jpg",
+  "dough-preparation": "/images/cat-dough.jpg",
+  "food-display-equipment": "/images/cat-display.jpg",
+  "stainless-steel-equipment": "/images/cat-fabrication.jpg",
+  "shawarma-machines": "/images/cat-shawarma.jpg",
+  "sinks-wash-stations": "/images/cat-sinks.jpg",
+};
+
+const CATEGORY_SECONDARY_IMAGE: Record<string, string> = {
+  "bakery-equipment": "/images/cat-ovens.jpg",
+  "commercial-ovens": "/images/cat-bakery.jpg",
+  "cooking-equipment": "/images/hero-kitchen.jpg",
+  "dough-preparation": "/images/cat-bakery.jpg",
+  "food-display-equipment": "/images/hero-kitchen.jpg",
+  "stainless-steel-equipment": "/images/hero-kitchen.jpg",
+  "shawarma-machines": "/images/cat-cooking.jpg",
+  "sinks-wash-stations": "/images/cat-fabrication.jpg",
+};
+
+interface GallerySlide {
+  id: string;
+  label: string;
+  kind: "image" | "spec";
+  src?: string;
+}
+
+function buildProductGallery(product: ProductItem): GallerySlide[] {
+  const combinedCustom = Array.from(
+    new Set([
+      ...(product.thumbnail ? [product.thumbnail] : []),
+      ...(product.images || []),
+    ])
+  );
+
+  if (combinedCustom.length > 0) {
+    const customSlides: GallerySlide[] = combinedCustom.map((src, idx) => ({
+      id: `custom-${idx}`,
+      label: idx === 0 ? `${product.name} — Primary View` : `${product.name} — View ${idx + 1}`,
+      kind: "image",
+      src,
+    }));
+    return [
+      ...customSlides,
+      { id: "blueprint", label: "Dimensions & Utility Spec Sheet", kind: "spec" },
+    ];
+  }
+
+  const primary = CATEGORY_PRIMARY_IMAGE[product.categorySlug] || "/images/hero-kitchen.jpg";
+  const secondary = CATEGORY_SECONDARY_IMAGE[product.categorySlug] || "/images/cat-fabrication.jpg";
+
+  return [
+    { id: "primary", label: `${product.name} — Studio View`, kind: "image", src: primary },
+    { id: "suite", label: `${product.categoryName} — Line Integration`, kind: "image", src: secondary },
+    { id: "cnc", label: "Precision ±0.1mm CNC Laser Cutting", kind: "image", src: "/images/mfg-cnc.jpg" },
+    { id: "tig", label: "99.9% Argon TIG Sanitary Weld Detail", kind: "image", src: "/images/mfg-tig.jpg" },
+    { id: "testing", label: "48-Hour Thermal & QA Burn-In Tested", kind: "image", src: "/images/mfg-testing.jpg" },
+    { id: "blueprint", label: "Dimensions & Utility Spec Sheet", kind: "spec" },
+  ];
+}
+
+export function ProductDetailClient({ product }: { product: ProductItem }) {
+  const { addToCart, toggleWishlist, isWishlisted } = useStore();
+  const [qty, setQty] = useState(1);
+  const [added, setAdded] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const wishlisted = isWishlisted(product.id);
+  const discountPercent = getDiscountPercent(product.price, product.compareAtPrice);
+
+  const slides = buildProductGallery(product);
+  const current = slides[activeSlide] || slides[0];
+
+  const handlePrev = () => {
+    setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const handleNext = () => {
+    setActiveSlide((prev) => (prev + 1) % slides.length);
+  };
+
+  const handleAdd = () => {
+    addToCart(product.id, qty);
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1600);
+  };
+
+  return (
+    <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10">
+      {/* Left Etsy-Style Product Gallery */}
+      <div className="min-w-0 lg:col-span-6 space-y-3 sm:space-y-4">
+        <div
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") handlePrev();
+            if (e.key === "ArrowRight") handleNext();
+          }}
+          className="flex flex-col-reverse gap-2.5 sm:gap-3 sm:flex-row sm:items-stretch focus:outline-none"
+        >
+          {/* Vertical Thumbnail Rail (Desktop/Tablet) + Horizontal Strip (Mobile) */}
+          <div className="no-scrollbar flex gap-2 overflow-x-auto py-0.5 snap-x sm:w-16 md:w-[70px] sm:shrink-0 sm:flex-col sm:overflow-y-auto sm:overflow-x-visible sm:py-0 sm:max-h-[430px] lg:max-h-[460px]">
+            {slides.map((slide, idx) => {
+              const selected = idx === activeSlide;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  onClick={() => setActiveSlide(idx)}
+                  aria-label={`View ${slide.label}`}
+                  className={`snap-start relative h-14 w-14 sm:h-16 sm:w-16 shrink-0 overflow-hidden rounded-xl bg-white transition-all ${
+                    selected
+                      ? "border-2 border-[#13233A] ring-2 ring-[#13233A]/15 opacity-100"
+                      : "border border-slate-200 opacity-75 hover:opacity-100 hover:border-slate-400"
+                  }`}
+                >
+                  {slide.kind === "image" && slide.src ? (
+                    <img
+                      src={slide.src}
+                      alt={slide.label}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center bg-slate-50 px-1 text-center text-[#13233A]">
+                      <Ruler className="h-4 w-4 text-[#8F471F]" />
+                      <span className="mt-1 text-[9px] font-extrabold uppercase leading-none">
+                        Specs
+                      </span>
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Main Active Showcase Frame */}
+          <div
+            onTouchStart={(e) => setTouchStartX(e.touches[0]?.clientX ?? null)}
+            onTouchEnd={(e) => {
+              if (touchStartX === null) return;
+              const endX = e.changedTouches[0]?.clientX ?? touchStartX;
+              const diff = touchStartX - endX;
+              if (diff > 40) handleNext();
+              else if (diff < -40) handlePrev();
+              setTouchStartX(null);
+            }}
+            className="relative flex-1 min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 aspect-[4/3] min-h-[260px] sm:min-h-[380px] lg:min-h-[430px] touch-pan-y"
+          >
+            {current.kind === "image" && current.src ? (
+              <img
+                src={current.src}
+                alt={current.label}
+                className="h-full w-full object-cover transition-opacity duration-200"
+              />
+            ) : (
+              <div className="flex h-full w-full flex-col justify-between overflow-y-auto bg-gradient-to-br from-slate-50 via-white to-slate-100 p-4 sm:p-7">
+                <div className="flex flex-wrap items-center gap-2 pr-10">
+                  <span className="rounded-md bg-[#13233A] px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-bold text-white">
+                    SKU: {product.sku}
+                  </span>
+                  <span className="rounded-md border border-slate-200 bg-white px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-semibold text-slate-700">
+                    {product.powerType}
+                  </span>
+                </div>
+
+                <div className="space-y-2 sm:space-y-3 my-auto py-2">
+                  <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] text-[#8F471F]">
+                    ENGINEERING SPEC SHEET
+                  </div>
+                  <div className="text-sm min-[420px]:text-base sm:text-xl font-extrabold text-[#13233A] leading-snug line-clamp-2">
+                    {product.name}
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 text-[11px] sm:text-xs">
+                    <div className="rounded-xl border border-slate-200 bg-white p-2 sm:p-2.5 min-w-0">
+                      <div className="text-[9px] sm:text-[10px] font-semibold uppercase text-slate-400">
+                        Dimensions
+                      </div>
+                      <div className="mt-0.5 font-mono font-semibold text-[#13233A] break-words">
+                        {product.dimensions}
+                      </div>
+                    </div>
+                    <div className="rounded-xl border border-slate-200 bg-white p-2 sm:p-2.5 min-w-0">
+                      <div className="text-[9px] sm:text-[10px] font-semibold uppercase text-slate-400">
+                        Grade
+                      </div>
+                      <div className="mt-0.5 font-semibold text-[#13233A] truncate">
+                        {product.material}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="hidden min-[440px]:block text-[10px] sm:text-[11px] font-medium text-slate-500">
+                  CAD & MEP connection drawings shared on order confirmation.
+                </div>
+              </div>
+            )}
+
+            {/* Top-Right Wishlist Floating Heart Button */}
+            <button
+              type="button"
+              onClick={() => toggleWishlist(product.id)}
+              aria-label="Toggle wishlist"
+              suppressHydrationWarning
+              className={`absolute right-2.5 sm:right-3 top-2.5 sm:top-3 z-10 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border shadow-md transition-transform hover:scale-105 ${
+                wishlisted
+                  ? "border-red-200 bg-red-50 text-red-600"
+                  : "border-slate-200/80 bg-white/95 text-slate-700 hover:text-red-600"
+              }`}
+            >
+              <Heart className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${wishlisted ? "fill-current" : ""}`} />
+            </button>
+
+            {/* Left / Right Carousel Arrows */}
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous product photo"
+              className="absolute left-2 sm:left-3 top-1/2 z-10 flex h-8 w-8 sm:h-10 sm:w-10 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200/80 bg-white/95 text-[#13233A] shadow-md transition-all hover:bg-white hover:scale-105"
+            >
+              <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next product photo"
+              className="absolute right-2 sm:right-3 top-1/2 z-10 flex h-8 w-8 sm:h-10 sm:w-10 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200/80 bg-white/95 text-[#13233A] shadow-md transition-all hover:bg-white hover:scale-105"
+            >
+              <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2.5 sm:gap-3 text-xs">
+          <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 sm:p-3.5">
+            <Truck className="h-4 w-4 text-orange-600 shrink-0" />
+            <span>{product.leadTime}</span>
+          </div>
+          <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 sm:p-3.5">
+            <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
+            <span>{product.warranty}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Right Purchase & Specs */}
+      <div className="min-w-0 lg:col-span-6 space-y-5 sm:space-y-6">
+        <div>
+          <Link
+            href={`/categories/${product.categorySlug}`}
+            className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-orange-700 hover:underline"
+          >
+            {product.categoryName}
+          </Link>
+          <h1 className="mt-1 text-xl font-bold text-slate-900 min-[480px]:text-2xl sm:text-3xl">
+            {product.name}
+          </h1>
+          <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            {product.shortDescription}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 border-y border-slate-200 py-3.5 sm:py-4">
+          <span className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            {formatINR(product.price)}
+          </span>
+          {product.compareAtPrice && (
+            <span className="text-xs sm:text-sm text-slate-400 line-through">
+              {formatINR(product.compareAtPrice)}
+            </span>
+          )}
+          {discountPercent > 0 && (
+            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
+              {discountPercent}% OFF
+            </span>
+          )}
+          <span className="text-xs text-slate-500">+ 18% GST</span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center rounded-lg border border-slate-300 bg-white">
+            <button
+              type="button"
+              onClick={() => setQty((q) => Math.max(1, q - 1))}
+              className="px-3 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50"
+            >
+              -
+            </button>
+            <span className="px-3.5 sm:px-4 py-2 text-sm font-semibold">{qty}</span>
+            <button
+              type="button"
+              onClick={() => setQty((q) => q + 1)}
+              className="px-3 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50"
+            >
+              +
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleAdd}
+            className={`flex flex-1 min-w-[140px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors ${
+              added ? "bg-emerald-600 text-white" : "bg-slate-900 text-white hover:bg-slate-800"
+            }`}
+          >
+            {added ? <Check className="h-4 w-4 shrink-0" /> : <ShoppingCart className="h-4 w-4 shrink-0" />}
+            <span>{added ? "Added to Cart" : "Add to Cart"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => toggleWishlist(product.id)}
+            className={`rounded-lg border px-3.5 py-2.5 text-sm font-semibold transition-colors ${
+              wishlisted
+                ? "border-red-300 bg-red-50 text-red-600"
+                : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+            }`}
+            aria-label="Wishlist"
+          >
+            <Heart className={`h-4 w-4 ${wishlisted ? "fill-current" : ""}`} />
+          </button>
+        </div>
+
+        <div>
+          <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wide text-slate-900 mb-2">
+            Key Features
+          </h2>
+          <ul className="space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+            {product.features.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wide text-slate-900 mb-2">
+            Technical Specifications
+          </h2>
+          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <table className="w-full text-xs sm:text-sm">
+              <tbody className="divide-y divide-slate-200">
+                <tr className="bg-slate-50/70">
+                  <td className="w-[42%] sm:w-[38%] px-3 sm:px-4 py-2.5 font-medium text-slate-600">
+                    Dimensions
+                  </td>
+                  <td className="px-3 sm:px-4 py-2.5 font-semibold text-slate-900 break-words">
+                    {product.dimensions}
+                  </td>
+                </tr>
+                <tr>
+                  <td className="w-[42%] sm:w-[38%] px-3 sm:px-4 py-2.5 font-medium text-slate-600">
+                    Construction
+                  </td>
+                  <td className="px-3 sm:px-4 py-2.5 font-semibold text-slate-900 break-words">
+                    {product.material}
+                  </td>
+                </tr>
+                {Object.entries(product.specs).map(([k, v]) => (
+                  <tr key={k}>
+                    <td className="w-[42%] sm:w-[38%] px-3 sm:px-4 py-2.5 font-medium text-slate-600">
+                      {k}
+                    </td>
+                    <td className="px-3 sm:px-4 py-2.5 font-semibold text-slate-900 break-words">
+                      {v}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
