@@ -111,7 +111,7 @@ export function WhatsAppCartModal() {
                 {highlight.name}
               </div>
               <div className="mt-0.5 text-xs font-bold text-[#8F471F]">
-                {formatINR(highlight.price)} &bull; {cartCount} item{cartCount === 1 ? "" : "s"} in cart
+                {cartCount} item{cartCount === 1 ? "" : "s"} in cart
               </div>
             </div>
           </div>
@@ -122,9 +122,6 @@ export function WhatsAppCartModal() {
                 <div key={product.id} className="flex items-center justify-between gap-2 py-1.5">
                   <span className="truncate text-slate-700">
                     {product.name} <span className="text-slate-400">× {quantity}</span>
-                  </span>
-                  <span className="shrink-0 font-semibold text-[#13233A]">
-                    {formatINR(product.price * quantity)}
                   </span>
                 </div>
               ))}
@@ -142,13 +139,6 @@ export function WhatsAppCartModal() {
               placeholder="e.g., Need delivery in Mumbai / GST billing required"
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#13233A] focus:outline-none"
             />
-          </div>
-
-          <div className="flex items-center justify-between rounded-lg bg-slate-50 px-3.5 py-2.5 text-xs">
-            <span className="text-slate-600 font-medium">Cart Subtotal (+18% GST)</span>
-            <span className="text-sm font-extrabold text-[#13233A]">
-              {formatINR(cartSubtotal)}
-            </span>
           </div>
 
           <div className="space-y-2.5">

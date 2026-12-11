@@ -36,7 +36,7 @@ export function KitchenBotWidget() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end gap-2.5 sm:gap-3">
       {open && (
         <div className="w-[calc(100vw-2rem)] sm:w-80 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -84,62 +84,14 @@ export function KitchenBotWidget() {
         </div>
       )}
 
-      {/* Bottom-right Vertical Dock: WhatsApp, Instagram, Facebook & KitchenBot */}
-      <div className="flex flex-col items-end gap-2">
-        {cartCount > 0 ? (
-          <button
-            type="button"
-            onClick={openWhatsAppCartModal}
-            aria-label="Send cart items on WhatsApp"
-            title={`Send ${cartCount} cart item(s) on WhatsApp`}
-            className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-[#25D366] bg-[#25D366] text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#1ebe5b]"
-          >
-            <WhatsAppIcon />
-            <span className="absolute -left-1.5 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#13233A] px-1 text-[9px] font-bold text-white shadow-sm">
-              {cartCount}
-            </span>
-          </button>
-        ) : (
-          <a
-            href="https://wa.me/919811077500"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="WhatsApp Hind Kitchen World"
-            title="WhatsApp Engineering & Sales"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#25D366] shadow-md transition-all hover:-translate-y-0.5 hover:border-[#25D366] hover:bg-emerald-50/40"
-          >
-            <WhatsAppIcon />
-          </a>
-        )}
-
-        <a
-          href="https://www.instagram.com/hindkitchenworld/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Instagram Hind Kitchen World"
-          title="Instagram"
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#E1306C] shadow-md transition-all hover:-translate-y-0.5 hover:border-[#E1306C] hover:bg-pink-50/40"
-        >
-          <InstagramIcon />
-        </a>
-
-        <a
-          href="https://www.facebook.com/hindkitchenworld/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Facebook Hind Kitchen World"
-          title="Facebook"
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#1877F2] shadow-md transition-all hover:-translate-y-0.5 hover:border-[#1877F2] hover:bg-blue-50/40"
-        >
-          <FacebookIcon />
-        </a>
-
+      {/* Bottom-right Dock: KitchenBot */}
+      <div className="flex flex-col items-end gap-1.5 sm:gap-2">
         <button
           type="button"
           onClick={() => setOpen(!open)}
           aria-label="Toggle KitchenBot"
           suppressHydrationWarning
-          className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 min-[480px]:px-4 text-[11px] font-bold uppercase tracking-wider text-[#13233A] shadow-md transition-all hover:-translate-y-0.5 hover:border-[#13233A] hover:bg-slate-50"
+          className="inline-flex h-9 sm:h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-2.5 sm:px-4 text-[11px] font-bold uppercase tracking-wider text-[#13233A] shadow-md transition-all hover:-translate-y-0.5 hover:border-[#13233A] hover:bg-slate-50"
         >
           <Bot className="h-4 w-4 text-[#8F471F]" />
           <span className="hidden min-[480px]:inline">KITCHENBOT</span>

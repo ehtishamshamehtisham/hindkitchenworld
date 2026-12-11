@@ -5,9 +5,9 @@
 :root {
   --bg-page: #ffffff;
   --bg-surface: #ffffff;
-  --ink-primary: #13233a;
+  --ink-primary: #13233A;
   --ink-muted: #526071;
-  --brand-navy: #13233a;
+  --brand-navy: #13233A;
   --brand-bronze: #8f471f;
   --navbar-height: 58px;
 }
@@ -26,7 +26,7 @@
 
 body {
   background-color: #ffffff;
-  color: #13233a;
+  color: #13233A;
   font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -37,7 +37,7 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 .font-mono,

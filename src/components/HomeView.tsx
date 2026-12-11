@@ -26,7 +26,7 @@ const HERO_MARQUEE_ITEMS = [
   "48-HR THERMAL BURN-IN TEST",
   "24/7 COMMERCIAL DUTY CYCLE",
   "ISO 9001:2015 CERTIFIED PLANT",
-  "PAN-INDIA CRATED FREIGHT",
+  "HYDERABAD PLANT • SOUTH INDIA SUPPLY",
 ];
 
 const EQUIPMENT_CATEGORIES_BASE = [
@@ -310,17 +310,17 @@ export function HomeView() {
             </h1>
 
             <p className="animate-fade-up-1 mx-auto max-w-2xl text-sm text-slate-600 leading-relaxed sm:text-[15px]">
-              Explore expertly manufactured heavy-duty equipment for high-throughput professional kitchens,
-              industrial bakeries, and multi-location culinary operations. Built with surgical precision and
-              certified AISI-304 stainless steel.
+              Manufactured in Hyderabad and supplied across South India — Telangana, Karnataka, Andhra
+              Pradesh, and beyond. Heavy-duty equipment for professional kitchens, industrial bakeries, and
+              multi-location culinary operations built with certified AISI-304 stainless steel.
             </p>
 
             <div className="animate-fade-up-2 flex flex-wrap items-center justify-center gap-3 pt-2">
               <Link
-                href="/collections"
+                href="/shop"
                 className="group inline-flex items-center gap-2 rounded-md bg-[#13233A] px-8 py-3.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-800 hover:shadow-md"
               >
-                <span>SHOP COLLECTIONS</span>
+                <span>EXPLORE PRODUCTS</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
@@ -474,51 +474,216 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* 5. BUILT WITH PRECISION. MADE FOR PERFORMANCE. */}
+      {/* 8. MANUFACTURING & CUSTOM FABRICATION */}
+      <section className="border-b border-slate-100 bg-white py-16">
+        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-14 space-y-8">
+          <Reveal>
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <div>
+                <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8F471F]">
+                  HYDERABAD WORKSHOP
+                </div>
+                <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#13233A] sm:text-3xl">
+                  Manufacturing &amp; Custom Fabrication
+                </h2>
+              </div>
+              <Link
+                href="/custom-kitchen-solutions"
+                className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#8F471F] hover:underline shrink-0"
+              >
+                <span>Explore Custom Solutions</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </Reveal>
+
+          <div className="grid gap-5 md:grid-cols-3">
+            {[
+              {
+                title: "AISI-304 Food-Grade Steel",
+                desc: "Heavy-gauge certified stainless steel sheets for corrosion resistance, hygiene, and 24/7 commercial durability.",
+              },
+              {
+                title: "Precision CNC & Argon TIG",
+                desc: "CAD-accurate laser cutting and continuous argon TIG seam welding for leak-proof, sanitary kitchen surfaces.",
+              },
+              {
+                title: "Bespoke Layout Sizing",
+                desc: "Custom dimensions, under-shelf configurations, and MEP-ready cutouts built to your exact floor plan.",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="rounded-xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#13233A]/35 hover:shadow-md"
+              >
+                <h3 className="text-base font-bold text-[#13233A]">{item.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-slate-600">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 9. PROJECT GALLERY */}
+      <section className="border-b border-slate-100 bg-white py-16">
+        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-14 space-y-8">
+          <Reveal>
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8F471F]">
+                  COMPLETED INSTALLATIONS
+                </div>
+                <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#13233A] sm:text-3xl">
+                  Project Gallery
+                </h2>
+              </div>
+              <Link
+                href="/gallery"
+                className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#8F471F] hover:underline shrink-0"
+              >
+                <span>View Full Gallery</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {[
+              {
+                title: "Commercial Kitchen Lineup",
+                image: "/images/categories/cooking-equipment.png",
+              },
+              {
+                title: "Industrial Bakery Setup",
+                image: "/images/categories/bakery-equipment.png",
+              },
+              {
+                title: "Stainless Fabrication Bay",
+                image: "/images/categories/stainless-steel-equipment.png",
+              },
+              {
+                title: "Display & Pastry Counters",
+                image: "/images/categories/food-display-equipment.png",
+              },
+            ].map((shot) => (
+              <Link
+                key={shot.title}
+                href="/gallery"
+                className="group overflow-hidden rounded-xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+              >
+                <div className="aspect-square w-full overflow-hidden bg-white">
+                  <img
+                    src={shot.image}
+                    alt={shot.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
+                </div>
+                <div className="px-3.5 py-3 text-xs font-bold text-[#13233A] group-hover:text-[#8F471F] transition-colors">
+                  {shot.title}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 10. HOW WE WORK */}
+      <section className="border-b border-slate-100 bg-white py-16">
+        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-14 space-y-8">
+          <Reveal>
+            <div className="mx-auto max-w-2xl text-center space-y-2">
+              <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8F471F]">
+                TURNKEY EXECUTION
+              </div>
+              <h2 className="text-2xl font-extrabold uppercase tracking-tight text-[#13233A] sm:text-3xl">
+                How We Work
+              </h2>
+            </div>
+          </Reveal>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                step: "01",
+                title: "Requirements",
+                desc: "Share your menu, capacity, and kitchen floor plan with our engineering team.",
+              },
+              {
+                step: "02",
+                title: "Planning",
+                desc: "We finalize equipment sizing, MEP/ventilation alignment, and fabrication drawings.",
+              },
+              {
+                step: "03",
+                title: "Manufacturing",
+                desc: "Fabricated in-house in Hyderabad with AISI-304 stainless steel and rigorous testing.",
+              },
+              {
+                step: "04",
+                title: "Delivery",
+                desc: "Timely dispatch, installation support, and after-sales service across South India.",
+              },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="rounded-xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#13233A]/35 hover:shadow-md"
+              >
+                <div className="text-2xl font-extrabold text-slate-200">{item.step}</div>
+                <h3 className="mt-3 text-base font-bold text-[#13233A]">{item.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-slate-600">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. FREQUENTLY ASKED QUESTIONS */}
       <section className="border-b border-slate-100 bg-white py-16">
         <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-14 space-y-10">
           <Reveal>
             <div className="mx-auto max-w-2xl text-center space-y-2">
               <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8F471F]">
-                FACTORY DIRECT FABRICATION
+                COMMON QUESTIONS
               </div>
               <h2 className="text-2xl font-extrabold uppercase tracking-tight text-[#13233A] sm:text-3xl">
-                BUILT WITH PRECISION. MADE FOR PERFORMANCE.
+                FREQUENTLY ASKED QUESTIONS
               </h2>
               <p className="text-xs text-slate-500 leading-relaxed sm:text-sm">
-                Every piece of equipment is designed, laser cut, welded, and rigorously benchmarked in our
-                dedicated manufacturing facility using virgin food-grade raw materials.
+                Everything you need to know about our Hyderabad manufacturing, South India delivery, custom sizing, and warranty.
               </p>
             </div>
           </Reveal>
 
-          <div className="grid gap-6 md:grid-cols-3">
-            {FABRICATION_STAGES.map((st, idx) => (
-              <Reveal key={st.stage} delay={idx * 90}>
-                <div className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-                  <div>
-                    <div className="overflow-hidden">
-                      <img
-                        src={st.image}
-                        alt={st.title}
-                        className="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </div>
-                    <div className="p-5 space-y-2">
-                      <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider">
-                        <span className="text-[#8F471F]">{st.stage}</span>
-                        <span className="text-slate-400">{st.metric}</span>
-                      </div>
-                      <h3 className="text-base font-bold text-[#13233A]">{st.title}</h3>
-                      <p className="text-xs text-slate-600 leading-relaxed">{st.desc}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between border-t border-slate-100 px-5 py-3 text-[10px] font-medium text-slate-500">
-                    <span>{st.footerLeft}</span>
-                    <span className="font-semibold text-[#13233A]">{st.footerRight}</span>
-                  </div>
-                </div>
-              </Reveal>
+          <div className="mx-auto max-w-3xl divide-y divide-slate-200 border-y border-slate-200">
+            {[
+              {
+                q: "Do you manufacture all equipment in-house in Hyderabad?",
+                a: "Yes. Every stainless steel table, sink, range, oven, and display counter is fabricated in our Hyderabad facility using certified AISI-304 food-grade stainless steel.",
+              },
+              {
+                q: "Which regions do you supply and install across?",
+                a: "We supply and support commercial kitchens across Telangana, Andhra Pradesh, Karnataka, Tamil Nadu, and pan-India for turnkey projects.",
+              },
+              {
+                q: "Can we order custom dimensions for our kitchen layout?",
+                a: "Yes. Share your floor plan or required dimensions on WhatsApp or via our Contact page, and our engineering team will fabricate equipment to your exact measurements.",
+              },
+              {
+                q: "What warranty and after-sales support do you provide?",
+                a: "All equipment includes a manufacturer warranty on fabrication and components, backed by dedicated service support across South India.",
+              },
+            ].map((item) => (
+              <details key={item.q} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[#13233A] transition-colors group-open:text-[#8F471F] sm:text-base">
+                  <span>{item.q}</span>
+                  <span className="shrink-0 text-lg font-normal text-[#8F471F] transition-transform duration-200 group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  {item.a}
+                </p>
+              </details>
             ))}
           </div>
         </div>
@@ -577,12 +742,6 @@ export function HomeView() {
                 </p>
 
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
-                  <Link
-                    href="/request-a-quote"
-                    className="rounded-md bg-[#8F471F] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.1em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#763918]"
-                  >
-                    REQUEST A QUOTE
-                  </Link>
                   <Link
                     href="/contact"
                     className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-6 py-3 text-[11px] font-bold uppercase tracking-[0.1em] text-[#13233A] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#13233A]"

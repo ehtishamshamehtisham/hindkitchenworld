@@ -21,7 +21,7 @@ import { formatINR, searchProducts } from "@/data/catalog";
 
 const MAIN_NAV = [
   { href: "/home", label: "HOME" },
-  { href: "/shop", label: "SHOP" },
+  { href: "/shop", label: "PRODUCTS" },
   { href: "/about-us", label: "ABOUT US" },
   { href: "/contact", label: "CONTACT" },
   { href: "/gallery", label: "GALLERY" },
@@ -181,23 +181,10 @@ export function Navbar() {
                             key={item.id}
                             href={`/products/${item.slug}`}
                             onClick={() => setSearchOpen(false)}
-                            className="flex items-start justify-between gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
+                            className="flex items-center px-4 py-2.5 hover:bg-slate-50 transition-colors"
                           >
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-2">
-                                <span className="truncate text-xs font-bold text-[#13233A]">
-                                  {item.name}
-                                </span>
-                                <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-600">
-                                  {item.sku}
-                                </span>
-                              </div>
-                              <div className="mt-0.5 truncate text-[11px] text-slate-500">
-                                {item.categoryName} &bull; {item.shortDescription}
-                              </div>
-                            </div>
-                            <span className="shrink-0 text-xs font-bold text-[#13233A]">
-                              {formatINR(item.price)}
+                            <span className="truncate text-xs font-bold text-[#13233A]">
+                              {item.name}
                             </span>
                           </Link>
                         ))}
@@ -383,7 +370,7 @@ export function Navbar() {
 
           <div className="grid grid-cols-2 gap-2 text-xs font-semibold text-slate-700">
             <Link href="/home" onClick={() => setMobileOpen(false)} className="rounded-md p-2 hover:bg-slate-50">HOME</Link>
-            <Link href="/shop" onClick={() => setMobileOpen(false)} className="rounded-md p-2 hover:bg-slate-50">SHOP</Link>
+            <Link href="/shop" onClick={() => setMobileOpen(false)} className="rounded-md p-2 hover:bg-slate-50">PRODUCTS</Link>
             <Link href="/collections" onClick={() => setMobileOpen(false)} className="rounded-md p-2 hover:bg-slate-50">COLLECTIONS</Link>
             <Link href="/about-us" onClick={() => setMobileOpen(false)} className="rounded-md p-2 hover:bg-slate-50">ABOUT US</Link>
             <Link href="/contact" onClick={() => setMobileOpen(false)} className="rounded-md p-2 hover:bg-slate-50">CONTACT</Link>

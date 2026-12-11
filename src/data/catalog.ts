@@ -170,6 +170,7 @@ type ProductSeed = {
   material?: string;
   inStock?: boolean;
   featured?: boolean;
+  images?: string[];
 };
 
 function slugify(text: string): string {
@@ -211,23 +212,12 @@ function buildProduct(seed: ProductSeed, index: number): ProductItem {
       "Construction": seed.material || "AISI 304 Stainless Steel",
     },
     featured: seed.featured,
+    images: seed.images,
   };
 }
 
 const PRODUCT_SEEDS: ProductSeed[] = [
   // === BAKERY EQUIPMENT & OVENS (Image 1) ===
-  {
-    sku: "HKW-BK-001",
-    name: "Triple Deck Oven",
-    categorySlug: "bakery-equipment",
-    collectionSlug: "artisan-bakery-suite",
-    price: 128500,
-    powerType: "Electric",
-    dimensions: "1310 x 850 x 1620 mm",
-    shortDescription:
-      "Three-tier commercial bakery deck oven with independent top and bottom digital temperature controls per chamber, tempered viewing glass, and heavy-duty castors.",
-    featured: true,
-  },
   {
     sku: "HKW-BK-002",
     name: "Double Deck Oven",
@@ -239,6 +229,13 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     shortDescription:
       "Two-chamber commercial deck oven on a heavy tubular stand, engineered for uniform heat distribution across breads, buns, cakes, and pastries.",
     featured: true,
+    images: [
+      "/images/products/double-deck-oven-1.jpg",
+      "/images/products/double-deck-oven-2.jpg",
+      "/images/products/double-deck-oven-3.jpg",
+      "/images/products/double-deck-oven-4.jpg",
+      "/images/products/double-deck-oven-5.jpg",
+    ],
   },
   {
     sku: "HKW-BK-003",
@@ -250,6 +247,13 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1310 x 850 x 640 mm",
     shortDescription:
       "Compact countertop single-deck baking oven ideal for boutique cafes, patisseries, and start-up bakeries requiring precise top/bottom heat control.",
+    images: [
+      "/images/products/single-deck-oven-1.jpg",
+      "/images/products/single-deck-oven-2.jpg",
+      "/images/products/single-deck-oven-3.jpg",
+      "/images/products/single-deck-oven-4.jpg",
+      "/images/products/single-deck-oven-5.jpg",
+    ],
   },
   {
     sku: "HKW-BK-004",
@@ -262,6 +266,13 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     shortDescription:
       "High-capacity rotating rack bakery oven with automated steam injection and uniform forced-air circulation for industrial bread and rusk production.",
     inStock: false,
+    images: [
+      "/images/products/rotary-oven-1.jpg",
+      "/images/products/rotary-oven-2.jpg",
+      "/images/products/rotary-oven-3.jpg",
+      "/images/products/rotary-oven-4.jpg",
+      "/images/products/rotary-oven-5.jpg",
+    ],
   },
   {
     sku: "HKW-BK-005",
@@ -273,6 +284,13 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "650 x 700 x 760 mm",
     shortDescription:
       "High-speed commercial loaf slicer with precision-ground stainless steel blades for clean, uniform bread slices without crushing.",
+    images: [
+      "/images/products/bread-slicer-1.jpg",
+      "/images/products/bread-slicer-2.jpg",
+      "/images/products/bread-slicer-3.jpg",
+      "/images/products/bread-slicer-4.jpg",
+      "/images/products/bread-slicer-5.jpg",
+    ],
   },
   {
     sku: "HKW-DP-006",
@@ -285,6 +303,13 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     shortDescription:
       "Tilting-bowl heavy-duty arm dough kneader designed for consistent mixing of chapathi, naan, parotta, and bakery dough batches.",
     featured: true,
+    images: [
+      "/images/products/dough-mixer-1.jpg",
+      "/images/products/dough-mixer-2.jpg",
+      "/images/products/dough-mixer-3.jpg",
+      "/images/products/dough-mixer-4.jpg",
+      "/images/products/dough-mixer-5.jpg",
+    ],
   },
   {
     sku: "HKW-DP-007",
@@ -296,6 +321,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "530 x 440 x 780 mm",
     shortDescription:
       "Three-speed gear-driven commercial planetary mixer supplied with stainless steel bowl, wire whisk, flat beater, and dough hook.",
+    images: [
+      "/images/products/planetary-mixer-1.jpg",
+      "/images/products/planetary-mixer-2.jpg",
+      "/images/products/planetary-mixer-3.jpg",
+    ],
   },
   {
     sku: "HKW-DP-008",
@@ -308,6 +338,13 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     shortDescription:
       "Dual-speed spiral dough kneader with rotating stainless bowl and safety guard interlock for artisan bread and high-hydration pizza dough.",
     featured: true,
+    images: [
+      "/images/products/spiral-mixer-1.jpg",
+      "/images/products/spiral-mixer-2.jpg",
+      "/images/products/spiral-mixer-3.jpg",
+      "/images/products/spiral-mixer-4.jpg",
+      "/images/products/spiral-mixer-5.jpg",
+    ],
   },
   {
     sku: "HKW-CK-009",
@@ -319,6 +356,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "580 x 480 x 370 mm",
     shortDescription:
       "Twin-tank commercial electric deep fryer with removable stainless oil vats, swing-up heating heads, and fast thermal recovery for fries and snacks.",
+    images: [
+      "/images/products/deep-fat-fryer-electric-1.jpg",
+      "/images/products/deep-fat-fryer-electric-2.jpg",
+      "/images/products/deep-fat-fryer-electric-3.jpg",
+      "/images/products/deep-fat-fryer-electric-4.jpg",
+    ],
   },
   {
     sku: "HKW-OV-010",
@@ -330,6 +373,13 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "560 x 520 x 440 mm",
     shortDescription:
       "Compact twin-chamber commercial pizza and sandwich grill oven with independent thermostatic dials and heavy-duty heating elements.",
+    images: [
+      "/images/products/double-deck-pizza-oven-1.jpg",
+      "/images/products/double-deck-pizza-oven-2.jpg",
+      "/images/products/double-deck-pizza-oven-3.jpg",
+      "/images/products/double-deck-pizza-oven-4.jpg",
+      "/images/products/double-deck-pizza-oven-5.jpg",
+    ],
   },
   {
     sku: "HKW-BK-011",
@@ -341,6 +391,13 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "500 x 380 x 260 mm",
     shortDescription:
       "Twin-head commercial Belgian waffle baker featuring non-stick cast plates, rotary temperature control, and stainless drip chassis.",
+    images: [
+      "/images/products/waffle-maker-1.jpg",
+      "/images/products/waffle-maker-2.jpg",
+      "/images/products/waffle-maker-3.jpg",
+      "/images/products/waffle-maker-4.jpg",
+      "/images/products/waffle-maker-5.jpg",
+    ],
   },
   {
     sku: "HKW-OV-012",
@@ -353,6 +410,13 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     shortDescription:
       "Dual-deck cordierite stone-base commercial pizza oven delivering crisp authentic crusts up to 350°C with viewing windows and chamber lighting.",
     featured: true,
+    images: [
+      "/images/products/double-deck-stone-base-pizza-oven-1.jpg",
+      "/images/products/double-deck-stone-base-pizza-oven-2.jpg",
+      "/images/products/double-deck-stone-base-pizza-oven-3.jpg",
+      "/images/products/double-deck-stone-base-pizza-oven-4.jpg",
+      "/images/products/double-deck-stone-base-pizza-oven-5.jpg",
+    ],
   },
   {
     sku: "HKW-DP-013",
@@ -386,6 +450,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "520 x 310 x 540 mm",
     shortDescription:
       "Multi-disc commercial vegetable processor for high-volume slicing, dicing, grating, and julienne prep in central kitchens.",
+    images: [
+      "/images/products/vegetable-cutter-1.jpg",
+      "/images/products/vegetable-cutter-2.jpg",
+      "/images/products/vegetable-cutter-3.jpg",
+      "/images/products/vegetable-cutter-4.jpg",
+    ],
   },
   {
     sku: "HKW-DP-016",
@@ -397,6 +467,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "500 x 500 x 880 mm",
     shortDescription:
       "Abrasive-drum commercial potato and root-vegetable peeler with built-in water inlet and peel trap for rapid bulk prep.",
+    images: [
+      "/images/products/potato-peeler-1.jpg",
+      "/images/products/potato-peeler-2.jpg",
+      "/images/products/potato-peeler-3.jpg",
+      "/images/products/potato-peeler-4.jpg",
+    ],
   },
   {
     sku: "HKW-FD-017",
@@ -408,6 +484,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1200 x 650 x 2100 mm",
     shortDescription:
       "Canopy-style stainless steel commercial tea and coffee service kiosk with insulated boiler recess, cup storage, and illuminated fascia.",
+    images: [
+      "/images/products/tea-counter-1.jpg",
+      "/images/products/tea-counter-2.jpg",
+      "/images/products/tea-counter-3.jpg",
+    ],
   },
   {
     sku: "HKW-FD-018",
@@ -433,7 +514,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
   },
   {
     sku: "HKW-SH-020",
-    name: "Shawarma with Grill Chicken",
+    name: "Shawarma",
     categorySlug: "shawarma-machines",
     collectionSlug: "qsr-shawarma-grill-line",
     price: 68500,
@@ -441,6 +522,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1500 x 700 x 1450 mm",
     shortDescription:
       "Combo curved-glass display counter integrating a vertical shawarma roaster and motorized multi-bird chicken grill for high-visibility outlets.",
+    images: [
+      "/images/products/shawarma-1.jpg",
+      "/images/products/shawarma-2.jpg",
+      "/images/products/shawarma-3.jpg",
+      "/images/products/shawarma-4.jpg",
+    ],
   },
 
   // === COOKING EQUIPMENTS (Image 2) ===

@@ -44,22 +44,28 @@ export function CategoryShowcaseGrid({
           <Reveal key={cat.slug} delay={(idx % 4) * 60}>
             <Link
               href={`/categories/${cat.slug}`}
-              onMouseEnter={() => {
-                if (!hovered) setHovered(cat);
+              onClick={(e) => {
+                e.preventDefault();
+                setHovered(cat);
               }}
-              className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[#13233A]/35 hover:shadow-md"
+              className="group flex h-full flex-col justify-between overflow-hidden rounded-none border border-slate-200/90 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[#13233A]/35 hover:shadow-md"
             >
-              <div className="overflow-hidden bg-white">
+              <div className="aspect-square w-full overflow-hidden bg-white">
                 <img
                   src={cat.image}
                   alt={cat.title}
-                  className="h-28 sm:h-32 md:h-36 w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
               </div>
               <div className="flex items-end justify-between gap-2 px-3.5 py-3 sm:px-4 sm:py-3.5">
-                <h3 className="text-[13px] sm:text-sm font-extrabold leading-snug text-[#13233A] group-hover:text-[#8F471F] transition-colors">
-                  {cat.title}
-                </h3>
+                <div className="min-w-0">
+                  <h3 className="text-[13px] sm:text-sm font-extrabold leading-snug text-[#13233A] group-hover:text-[#8F471F] transition-colors">
+                    {cat.title}
+                  </h3>
+                  <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-slate-500">
+                    {cat.description}
+                  </p>
+                </div>
                 <ArrowRight className="h-4 w-4 shrink-0 text-[#8F471F] transition-transform duration-300 group-hover:translate-x-1" />
               </div>
             </Link>

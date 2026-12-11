@@ -70,22 +70,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
         </div>
 
         <div className="mt-4 pt-3 border-t border-slate-100">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
-            <div className="flex flex-wrap items-baseline gap-1.5 whitespace-nowrap">
-              <span className="text-sm sm:text-base font-extrabold text-[#13233A]">
-                {formatINR(product.price)}
-              </span>
-              {product.compareAtPrice && (
-                <span className="text-[11px] sm:text-xs text-slate-400 line-through">
-                  {formatINR(product.compareAtPrice)}
-                </span>
-              )}
-              {discountPercent > 0 && (
-                <span className="rounded bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">
-                  {discountPercent}% OFF
-                </span>
-              )}
-            </div>
+          <div className="flex items-center justify-end">
             <span
               className={`whitespace-nowrap text-[10px] font-bold uppercase tracking-wider ${
                 product.inStock ? "text-emerald-700" : "text-[#8F471F]"

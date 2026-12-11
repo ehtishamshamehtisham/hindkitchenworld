@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import {
   Check,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Heart,
@@ -12,7 +13,8 @@ import {
   ShoppingCart,
   Truck,
 } from "lucide-react";
-import { formatINR, getDiscountPercent, ProductItem } from "@/data/catalog";
+import { formatINR, getDiscountPercent, ProductItem, PRODUCTS } from "@/data/catalog";
+import { ProductCard } from "@/components/ProductCard";
 import { useStore } from "@/context/StoreContext";
 
 const CATEGORY_PRIMARY_IMAGE: Record<string, string> = {
@@ -250,16 +252,20 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2.5 sm:gap-3 text-xs">
-          <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 sm:p-3.5">
-            <Truck className="h-4 w-4 text-orange-600 shrink-0" />
-            <span>{product.leadTime}</span>
-          </div>
-          <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 sm:p-3.5">
-            <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
-            <span>{product.warranty}</span>
-          </div>
-        </div>
+        <p className="rounded-lg border border-slate-200/80 bg-slate-50 px-3.5 py-2.5 text-[11px] leading-relaxed text-slate-600">
+          <span className="font-semibold text-[#13233A]">Note:</span> Studio images above are illustrative renders; actual fabricated units may vary slightly in finish or control layout. Scroll down for real workshop photos or{" "}
+          <a
+            href={`https://wa.me/919811077500?text=${encodeURIComponent(
+              `Hi Hind Kitchen World, please share real workshop photos/video of ${product.name}.`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-[#8F471F] underline hover:text-[#763918]"
+          >
+            contact the owner directly on WhatsApp
+          </a>{" "}
+          for live unit photos.
+        </p>
       </div>
 
       {/* Right Purchase & Specs */}
@@ -277,23 +283,6 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
           <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
             {product.shortDescription}
           </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 border-y border-slate-200 py-3.5 sm:py-4">
-          <span className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-            {formatINR(product.price)}
-          </span>
-          {product.compareAtPrice && (
-            <span className="text-xs sm:text-sm text-slate-400 line-through">
-              {formatINR(product.compareAtPrice)}
-            </span>
-          )}
-          {discountPercent > 0 && (
-            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
-              {discountPercent}% OFF
-            </span>
-          )}
-          <span className="text-xs text-slate-500">+ 18% GST</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
@@ -389,6 +378,198 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
           </div>
         </div>
       </div>
+
+      {/* Real Product & Workshop Photos (only shown when an actual unit photo exists) */}
+      {(product.slug === "triple-deck-commercial-bakery-oven" ||
+        product.slug === "triple-deck-bakery-oven" ||
+        product.slug === "double-deck-oven" ||
+        product.slug === "rotary-oven" ||
+        product.slug === "bread-slicer" ||
+        product.slug === "dough-mixer" ||
+        product.slug === "planetary-mixer" ||
+        product.slug === "spiral-mixer" ||
+        product.slug === "double-deck-pizza-oven" ||
+        product.slug === "waffle-maker" ||
+        product.slug === "double-deck-stone-base-pizza-oven") && (
+        <div className="lg:col-span-12 border-t border-slate-200 pt-10 space-y-5">
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8F471F]">
+              HYDERABAD WORKSHOP &amp; ACTUAL UNIT
+            </div>
+            <h2 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[#13233A]">
+              Real Product &amp; Workshop Photos
+            </h2>
+          </div>
+          <p className="text-xs text-slate-500">
+            Actual fabricated finish, welds, and controls for {product.name}.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
+            {(product.slug === "triple-deck-commercial-bakery-oven" ||
+            product.slug === "triple-deck-bakery-oven"
+              ? ["/images/products/triple-deck-oven-real.jpg"]
+              : product.slug === "double-deck-oven"
+                ? ["/images/products/double-deck-oven-real.jpg"]
+                : product.slug === "rotary-oven"
+                  ? ["/images/products/rotary-oven-real.jpg"]
+                  : product.slug === "bread-slicer"
+                    ? ["/images/products/bread-slicer-real.jpg"]
+                    : product.slug === "dough-mixer"
+                      ? ["/images/products/dough-mixer-real.jpg"]
+                      : product.slug === "planetary-mixer"
+                        ? ["/images/products/planetary-mixer-real.jpg"]
+                        : product.slug === "spiral-mixer"
+                          ? ["/images/products/spiral-mixer-real.jpg"]
+                          : product.slug === "double-deck-pizza-oven"
+                            ? ["/images/products/double-deck-pizza-oven-real.jpg"]
+                            : product.slug === "waffle-maker"
+                              ? ["/images/products/waffle-maker-real.jpg"]
+                              : product.slug === "double-deck-stone-base-pizza-oven"
+                                ? ["/images/products/double-deck-stone-base-pizza-oven-real.jpg"]
+                                : product.images ?? []
+            )
+              .slice(0, 1)
+              .map((img, i) => (
+                <div
+                  key={`${img}-${i}`}
+                  className="group overflow-hidden rounded-xl border border-slate-200 bg-white"
+                >
+                  <div className="aspect-square w-full overflow-hidden bg-slate-50">
+                    <img
+                      src={img}
+                      alt={`${product.name} real unit view ${i + 1}`}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="px-3 py-2 text-[11px] font-semibold text-slate-600">
+                    Actual Unit View {i + 1}
+                  </div>
+                </div>
+              ))}
+          </div>
+
+          <div className="lg:col-span-7 pt-1 lg:pl-4 space-y-5">
+            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#13233A] leading-tight">
+              {product.name} — Built for High-Throughput {product.categoryName}.
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Fabricated in our Hyderabad plant using {product.material} ({product.dimensions}), this {product.powerType} unit is engineered for non-stop commercial kitchens across Telangana, Andhra Pradesh, Karnataka, and Tamil Nadu—with zero dealer markups.
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2 text-xs font-semibold text-[#13233A]">
+              <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8F471F]" />
+                <span>Factory-Direct Hyderabad Pricing</span>
+              </div>
+              <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8F471F]" />
+                <span>{product.powerType} Commercial Grade</span>
+              </div>
+              <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8F471F]" />
+                <span>Custom {product.dimensions} Sizing</span>
+              </div>
+              <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8F471F]" />
+                <span>South India Delivery &amp; Support</span>
+              </div>
+            </div>
+            <div className="pt-1">
+              <a
+                href={`https://wa.me/919811077500?text=${encodeURIComponent(
+                  `Hi Hind Kitchen World, I want factory-direct pricing and details for ${product.name}.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-md bg-[#13233A] px-6 py-3 text-xs font-bold uppercase tracking-[0.1em] text-white transition-all hover:bg-slate-800"
+              >
+                <span>GET FACTORY-DIRECT QUOTE</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        </div>
+      )}
+
+      {/* Product-Specific FAQ */}
+      <div className="lg:col-span-12 border-t border-slate-200 pt-10 space-y-6">
+        <div className="mx-auto max-w-2xl text-center">
+          <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8F471F]">
+            PRODUCT QUESTIONS
+          </div>
+          <h2 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[#13233A]">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div className="mx-auto max-w-3xl divide-y divide-slate-200 border-y border-slate-200">
+          {[
+            {
+              q: `Can ${product.name} be customized to our kitchen dimensions?`,
+              a: `Yes. While the standard size is ${product.dimensions}, our Hyderabad workshop fabricates custom dimensions and utility cutouts to match your kitchen layout.`,
+            },
+            {
+              q: `What material grade is used in ${product.name}?`,
+              a: `It is built with ${product.material} for food-grade hygiene, corrosion resistance, and continuous commercial duty.`,
+            },
+            {
+              q: `Do you deliver and install ${product.name} across South India?`,
+              a: `Yes. We supply and support installations across Telangana, Andhra Pradesh, Karnataka, Tamil Nadu, and pan-India.`,
+            },
+            {
+              q: `How do I request pricing or technical drawings for ${product.name}?`,
+              a: `Add the unit to your inquiry cart or message us directly on WhatsApp for factory-direct pricing, MEP specs, and lead time.`,
+            },
+          ].map((faq) => (
+            <details key={faq.q} className="group py-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[#13233A] transition-colors group-open:text-[#8F471F]">
+                <span>{faq.q}</span>
+                <span className="shrink-0 text-lg font-normal text-[#8F471F] transition-transform duration-200 group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-slate-600">
+                {faq.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      {/* Other Equipment */}
+      {(() => {
+        const others = PRODUCTS.filter(
+          (p) => p.categorySlug !== product.categorySlug
+        ).slice(0, 4);
+        if (others.length === 0) return null;
+        return (
+          <div className="lg:col-span-12 border-t border-slate-200 pt-10 space-y-6">
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8F471F]">
+                  EXPLORE MORE CATEGORIES
+                </div>
+                <h2 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[#13233A]">
+                  Other Equipment
+                </h2>
+              </div>
+              <Link
+                href="/shop"
+                className="text-xs sm:text-sm font-bold text-[#8F471F] hover:underline shrink-0"
+              >
+                View All Products
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {others.map((item) => (
+                <ProductCard key={item.id} product={item} />
+              ))}
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }
