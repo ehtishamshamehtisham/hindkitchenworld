@@ -428,6 +428,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "580 x 460 x 820 mm",
     shortDescription:
       "Tilting granite-stone commercial wet grinder engineered for smooth idli, dosa, and vada batter grinding in bulk hotel and canteen kitchens.",
+    images: [
+      "/images/products/wet-grinder-1.jpg",
+      "/images/products/wet-grinder-2.jpg",
+      "/images/products/wet-grinder-3.jpg",
+      "/images/products/wet-grinder-4.jpg",
+    ],
   },
   {
     sku: "HKW-DP-014",
@@ -439,6 +445,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "620 x 480 x 1050 mm",
     shortDescription:
       "High-RPM stainless steel spice, masala, and dry grain pulverizer with interchangeable mesh sieves and easy-clean front door.",
+    images: [
+      "/images/products/pulverizer-1.jpg",
+      "/images/products/pulverizer-2.jpg",
+      "/images/products/pulverizer-3.jpg",
+    ],
   },
   {
     sku: "HKW-DP-015",
@@ -500,6 +511,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1500 x 700 x 2150 mm",
     shortDescription:
       "Front-of-house stainless steel chaat and snack serving counter with glass sneeze guard, GN pan wells, and overhead canopy lighting.",
+    images: [
+      "/images/products/chaat-counter-1.jpg",
+      "/images/products/chaat-counter-2.jpg",
+      "/images/products/chaat-counter-3.jpg",
+    ],
   },
   {
     sku: "HKW-FD-019",
@@ -511,6 +527,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1500 x 700 x 1950 mm",
     shortDescription:
       "Compact street-food and food-court Chinese fast food display and wok prep counter with glass showcase shelves and under-storage.",
+    images: [
+      "/images/products/chinese-fast-food-counter-1.jpg",
+      "/images/products/chinese-fast-food-counter-2.jpg",
+      "/images/products/chinese-fast-food-counter-3.jpg",
+    ],
   },
   {
     sku: "HKW-SH-020",
@@ -542,6 +563,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     shortDescription:
       "Heavy-duty three-burner Indian cooking range with high-BTU cast iron pan supports, splashback shelf, and undershelf storage.",
     featured: true,
+    images: [
+      "/images/products/3-burner-north-indian-range-1.jpg",
+      "/images/products/3-burner-north-indian-range-2.jpg",
+      "/images/products/3-burner-north-indian-range-3.jpg",
+      "/images/products/3-burner-north-indian-range-4.jpg",
+    ],
   },
   {
     sku: "HKW-CK-022",
@@ -553,6 +580,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1800 x 800 x 850+300 mm",
     shortDescription:
       "High-flame twin Chinese wok range integrated with a side stockpot burner, water cooling deck, and heavy cast-iron wok rings.",
+    images: [
+      "/images/products/2-1-burner-chinese-range-with-stockpot-1.jpg",
+      "/images/products/2-1-burner-chinese-range-with-stockpot-2.jpg",
+      "/images/products/2-1-burner-chinese-range-with-stockpot-3.jpg",
+    ],
   },
   {
     sku: "HKW-CK-023",
@@ -565,17 +597,28 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     shortDescription:
       "Modular four-burner continental gas cooking top paired with a full-size electric baking and roasting oven base.",
     featured: true,
+    images: [
+      "/images/products/4-burner-continental-range-with-underdeck-electrical-oven-1.jpg",
+      "/images/products/4-burner-continental-range-with-underdeck-electrical-oven-2.jpg",
+      "/images/products/4-burner-continental-range-with-underdeck-electrical-oven-3.jpg",
+      "/images/products/4-burner-continental-range-with-underdeck-electrical-oven-4.jpg",
+    ],
   },
   {
     sku: "HKW-CK-024",
-    name: "Single Burner Biryani Range",
+    name: "5 Burner Biryani Range",
     categorySlug: "cooking-equipment",
     collectionSlug: "hotel-banquet-heavy-duty",
     price: 21500,
     powerType: "Gas",
     dimensions: "750 x 750 x 550 mm",
     shortDescription:
-      "Low-height heavy-gauge stainless steel biryani stove engineered to support large handi vessels with high-output circular flame.",
+      "Low-height heavy-gauge stainless steel biryani stove with five high-efficiency burners and individual control knobs engineered for large handi vessels.",
+    images: [
+      "/images/products/5-burner-biryani-range-1.jpg",
+      "/images/products/5-burner-biryani-range-2.jpg",
+      "/images/products/5-burner-biryani-range-3.jpg",
+    ],
   },
   {
     sku: "HKW-CK-025",
@@ -587,6 +630,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "600 x 600 x 850 mm",
     shortDescription:
       "Compact single-burner commercial gas stove with cast-iron grid, pilot valve, and reinforced undershelf for tight kitchen bays.",
+    images: [
+      "/images/products/single-burner-1.jpg",
+      "/images/products/single-burner-2.jpg",
+      "/images/products/single-burner-3.jpg",
+    ],
   },
   {
     sku: "HKW-CK-026",
@@ -598,6 +646,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "700 x 700 x 550 mm",
     shortDescription:
       "Heavy stockpot burner fitted with a circular cast-iron ring-type grid for stable round-bottom kadai and deg cooking.",
+    images: [
+      "/images/products/single-burner-with-ring-type-grid-1.jpg",
+      "/images/products/single-burner-with-ring-type-grid-2.jpg",
+      "/images/products/single-burner-with-ring-type-grid-3.jpg",
+    ],
   },
   {
     sku: "HKW-CK-027",
@@ -609,6 +662,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1200 x 650 x 550 mm",
     shortDescription:
       "Low-profile twin-burner bulk cooking range built for large catering pots, dal boilers, and banquet prep.",
+    images: [
+      "/images/products/2-burner-bulk-cooking-range-1.jpg",
+      "/images/products/2-burner-bulk-cooking-range-2.jpg",
+      "/images/products/2-burner-bulk-cooking-range-3.jpg",
+    ],
   },
   {
     sku: "HKW-CK-028",
@@ -620,6 +678,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "750 x 750 x 500 mm",
     shortDescription:
       "Precision slow-heat dum biryani range with insulated top plate and controlled concentric burner for authentic aroma retention.",
+    images: [
+      "/images/products/dum-biryani-range-1.jpg",
+      "/images/products/dum-biryani-range-2.jpg",
+      "/images/products/dum-biryani-range-3.jpg",
+    ],
   },
   {
     sku: "HKW-CK-029",
@@ -628,9 +691,14 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     collectionSlug: "hotel-banquet-heavy-duty",
     price: 26500,
     powerType: "Gas",
-    dimensions: "800 x 800 x 900 mm",
+    dimensions: '30" x 30" x 34" / 36" x 36" x 34"',
     shortDescription:
-      "Square stainless steel commercial clay tandoor insulated with glass-wool, available in both charcoal and gas-fired configurations.",
+      "Square stainless steel commercial clay tandoor insulated with glass-wool, available in Electrical, Charcoal, and LPG Gas-fired configurations.",
+    images: [
+      "/images/products/tandoor-1.jpg",
+      "/images/products/tandoor-2.jpg",
+      "/images/products/tandoor-3.jpg",
+    ],
   },
   {
     sku: "HKW-CK-030",
@@ -642,6 +710,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1200 x 650 x 850 mm",
     shortDescription:
       "Combined mild-steel chapathi hot plate griddle and high-flame puffer unit for rapid roti and phulka production.",
+    images: [
+      "/images/products/hot-plate-with-puffer-1.jpg",
+      "/images/products/hot-plate-with-puffer-2.jpg",
+      "/images/products/hot-plate-with-puffer-3.jpg",
+    ],
   },
   {
     sku: "HKW-CK-031",
@@ -653,6 +726,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "650 x 650 x 1450 mm",
     shortDescription:
       "Multi-tray stainless steel commercial idly steamer box integrated with a rapid-boil steam generator for South Indian kitchens.",
+    images: [
+      "/images/products/idly-box-with-steam-generator-1.jpg",
+      "/images/products/idly-box-with-steam-generator-2.jpg",
+      "/images/products/idly-box-with-steam-generator-3.jpg",
+    ],
   },
   {
     sku: "HKW-CK-032",
@@ -664,6 +742,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1200 x 700 x 850+150 mm",
     shortDescription:
       "Heavy 16mm mild-steel polished tawa dosa griddle with uniform multi-pipe gas burners, grease trough, and SS undershelf.",
+    images: [
+      "/images/products/dosa-plate-1.jpg",
+      "/images/products/dosa-plate-2.jpg",
+      "/images/products/dosa-plate-3.jpg",
+      "/images/products/dosa-plate-4.jpg",
+    ],
   },
 
   // === WASHING EQUIPMENTS (Image 2) ===
@@ -677,6 +761,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "700 x 650 x 850+150 mm",
     shortDescription:
       "Deep seamless single-bowl stainless steel pot-wash sink unit with rear splashback and tubular cross-braced legs.",
+    images: [
+      "/images/products/single-sink-1.jpg",
+      "/images/products/single-sink-2.jpg",
+      "/images/products/single-sink-3.jpg",
+    ],
   },
   {
     sku: "HKW-SW-034",
@@ -689,6 +778,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     shortDescription:
       "Twin-compartment commercial stainless steel wash and rinse sink with heavy-duty basket strainers and splashback.",
     featured: true,
+    images: [
+      "/images/products/double-sink-1.jpg",
+      "/images/products/double-sink-2.jpg",
+      "/images/products/double-sink-3.jpg",
+    ],
   },
   {
     sku: "HKW-SW-035",
@@ -700,6 +794,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1800 x 700 x 850+150 mm",
     shortDescription:
       "Three-compartment HACCP-compliant wash, rinse, and sanitize scullery sink unit built from 16-gauge SS-304 steel.",
+    images: [
+      "/images/products/3-sink-unit-1.jpg",
+      "/images/products/3-sink-unit-2.jpg",
+      "/images/products/3-sink-unit-3.jpg",
+    ],
   },
   {
     sku: "HKW-SW-036",
@@ -711,6 +810,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1200 x 450 x 450 mm",
     shortDescription:
       "Wall-mounted multi-station stainless steel hygiene hand-wash trough with high splashback for kitchen prep zones.",
+    images: [
+      "/images/products/hand-wash-sink-1.jpg",
+      "/images/products/hand-wash-sink-2.jpg",
+      "/images/products/hand-wash-sink-3.jpg",
+    ],
   },
   {
     sku: "HKW-SS-037",
@@ -722,6 +826,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1200 x 500 x 1800 mm",
     shortDescription:
       "Four-tier heavy-duty stainless steel dry-store and utensil shelving rack with reinforced corner gussets.",
+    images: [
+      "/images/products/storage-rack-1.jpg",
+      "/images/products/storage-rack-2.jpg",
+      "/images/products/storage-rack-3.jpg",
+      "/images/products/storage-rack-4.jpg",
+    ],
   },
   {
     sku: "HKW-SS-038",
@@ -733,6 +843,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1200 x 550 x 1800 mm",
     shortDescription:
       "Five-tier ventilated tubular stainless steel pot and pan drying rack designed for commercial sculleries.",
+    images: [
+      "/images/products/pot-rack-1.jpg",
+      "/images/products/pot-rack-2.jpg",
+      "/images/products/pot-rack-3.jpg",
+      "/images/products/pot-rack-4.jpg",
+    ],
   },
   {
     sku: "HKW-SW-039",
@@ -744,6 +860,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1500 x 700 x 850+150 mm",
     shortDescription:
       "Single deep-bowl commercial sink integrated with an extended flat prep/drain deck and lower storage shelf.",
+    images: [
+      "/images/products/sink-table-1.jpg",
+      "/images/products/sink-table-2.jpg",
+      "/images/products/sink-table-3.jpg",
+    ],
   },
   {
     sku: "HKW-SW-040",
@@ -755,6 +876,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1800 x 700 x 850+150 mm",
     shortDescription:
       "Heavy-duty soiled dish landing table with integrated scrap chute, pre-rinse bowl, and overhead rack shelf.",
+    images: [
+      "/images/products/tark-type-dish-landing-table-1.jpg",
+      "/images/products/tark-type-dish-landing-table-2.jpg",
+      "/images/products/tark-type-dish-landing-table-3.jpg",
+    ],
   },
 
   // === DISPLAY COUNTERS (Image 2) ===
@@ -768,6 +894,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1200 x 700 x 1250 mm",
     shortDescription:
       "Architectural square-glass commercial bakery showcase with triple LED-lit shelves and rear sliding access doors.",
+    images: [
+      "/images/products/straight-glass-bakery-display-1.jpg",
+      "/images/products/straight-glass-bakery-display-2.jpg",
+      "/images/products/straight-glass-bakery-display-3.jpg",
+      "/images/products/straight-glass-bakery-display-4.jpg",
+    ],
   },
   {
     sku: "HKW-FD-042",
@@ -780,6 +912,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     shortDescription:
       "Ventilated refrigerated pastry and dessert display counter maintaining +2°C to +8°C with anti-fog glass.",
     featured: true,
+    images: [
+      "/images/products/cool-bakery-display-1.jpg",
+      "/images/products/cool-bakery-display-2.jpg",
+      "/images/products/cool-bakery-display-3.jpg",
+      "/images/products/cool-bakery-display-4.jpg",
+    ],
   },
   {
     sku: "HKW-FD-043",
@@ -791,10 +929,15 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1200 x 700 x 1250 mm",
     shortDescription:
       "Curved-glass heated holding showcase engineered to keep puffs, samosas, and savories crisp and warm at +65°C.",
+    images: [
+      "/images/products/hot-bakery-display-1.jpg",
+      "/images/products/hot-bakery-display-2.jpg",
+      "/images/products/hot-bakery-display-3.jpg",
+    ],
   },
   {
     sku: "HKW-FD-044",
-    name: "Cake Display Counter",
+    name: "Vertical Cake Display",
     categorySlug: "food-display-equipment",
     collectionSlug: "artisan-bakery-suite",
     price: 74500,
@@ -802,6 +945,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "680 x 680 x 1850 mm",
     shortDescription:
       "Vertical four-sided glass chilled tower showcase with rotating or tiered shelves for celebration cakes and desserts.",
+    images: [
+      "/images/products/vertical-cake-display-1.jpg",
+      "/images/products/vertical-cake-display-2.jpg",
+      "/images/products/vertical-cake-display-3.jpg",
+    ],
   },
 
   // === TABLES AND CHAIRS (Image 2) ===
@@ -815,6 +963,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1800 x 750 x 750 mm",
     shortDescription:
       "Collapsible stainless-frame banquet serving table designed for rapid hotel event setup and compact flat storage.",
+    images: [
+      "/images/products/banquet-foldable-table-1.jpg",
+      "/images/products/banquet-foldable-table-2.jpg",
+      "/images/products/banquet-foldable-table-3.jpg",
+      "/images/products/banquet-foldable-table-4.jpg",
+    ],
   },
   {
     sku: "HKW-SS-046",
@@ -826,18 +980,28 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1500 x 700 x 850+600 mm",
     shortDescription:
       "16-gauge SS-304 kitchen prep table fitted with a double-tier overshelf for plating pass and spice storage.",
+    images: [
+      "/images/products/work-table-with-overhead-shelf-1.jpg",
+      "/images/products/work-table-with-overhead-shelf-2.jpg",
+      "/images/products/work-table-with-overhead-shelf-3.jpg",
+    ],
   },
   {
     sku: "HKW-SS-047",
-    name: "Work Table",
+    name: "Work Table with 2 Under Shelves",
     categorySlug: "stainless-steel-equipment",
     collectionSlug: "cloud-kitchen-starter-pack",
     price: 18500,
     powerType: "Manual / SS304",
     dimensions: "1500 x 700 x 850+100 mm",
     shortDescription:
-      "Heavy-duty brushed AISI 304 stainless steel prep table with marine-backed top, undershelf, and adjustable bullet feet.",
+      "Heavy-duty brushed AISI 304 stainless steel prep table with marine-backed top, two undershelves, and adjustable bullet feet.",
     featured: true,
+    images: [
+      "/images/products/work-table-with-2-under-shelves-1.jpg",
+      "/images/products/work-table-with-2-under-shelves-2.jpg",
+      "/images/products/work-table-with-2-under-shelves-3.jpg",
+    ],
   },
   {
     sku: "HKW-SS-048",
@@ -849,6 +1013,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1500 x 700 x 850+650 mm",
     shortDescription:
       "Chef pass-through plating and food pick-up counter with sliding cabinet doors and double overhead gantry shelf.",
+    images: [
+      "/images/products/pick-up-counter-1.jpg",
+      "/images/products/pick-up-counter-2.jpg",
+      "/images/products/pick-up-counter-3.jpg",
+    ],
   },
   {
     sku: "HKW-SS-049",
@@ -860,6 +1029,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1200 x 750 x 750 mm",
     shortDescription:
       "Integrated four-seater stainless steel canteen dining table with swing-out stools for space-saving institutional cafeterias.",
+    images: [
+      "/images/products/4-sitting-folding-table-1.jpg",
+      "/images/products/4-sitting-folding-table-2.jpg",
+      "/images/products/4-sitting-folding-table-3.jpg",
+    ],
   },
   {
     sku: "HKW-SS-050",
@@ -871,6 +1045,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "2400 x 750 x 750 mm",
     shortDescription:
       "Heavy-duty eight-seater stainless steel canteen dining unit with attached folding stools for factories, schools, and hostels.",
+    images: [
+      "/images/products/8-sitting-folding-table-1.jpg",
+      "/images/products/8-sitting-folding-table-2.jpg",
+      "/images/products/8-sitting-folding-table-3.jpg",
+    ],
   },
   {
     sku: "HKW-SS-051",
@@ -882,6 +1061,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1200 x 750 x 750 mm",
     shortDescription:
       "Clean architectural stainless-frame restaurant dining table base engineered for granite, wood, or SS tabletops.",
+    images: [
+      "/images/products/restaurant-table-1.jpg",
+      "/images/products/restaurant-table-2.jpg",
+      "/images/products/restaurant-table-3.jpg",
+    ],
   },
   {
     sku: "HKW-SS-052",
@@ -893,6 +1077,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "600 Dia x 1050 mm",
     shortDescription:
       "Round brushed stainless steel standing cocktail and QSR bistro table with weighted floor pedestal.",
+    images: [
+      "/images/products/hi-rise-table-ss-top-1.jpg",
+      "/images/products/hi-rise-table-ss-top-2.jpg",
+      "/images/products/hi-rise-table-ss-top-3.jpg",
+    ],
   },
 
   // === COOLING SYSTEM (Image 2) ===
@@ -906,6 +1095,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "2400 x 750 x 900 mm",
     shortDescription:
       "Complete stainless steel commercial bar station with insulated ice bin, bottle rails, sink bowl, and undercounter chillers.",
+    images: [
+      "/images/products/bar-counter-1.jpg",
+      "/images/products/bar-counter-2.jpg",
+      "/images/products/bar-counter-3.jpg",
+    ],
   },
   {
     sku: "HKW-FD-054",
@@ -917,6 +1111,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "550 x 550 x 1350 mm",
     shortDescription:
       "Full stainless steel storage-type commercial drinking water cooler with twin push-taps and rapid cooling compressor.",
+    images: [
+      "/images/products/water-cooler-double-tap-1.jpg",
+      "/images/products/water-cooler-double-tap-2.jpg",
+      "/images/products/water-cooler-double-tap-3.jpg",
+    ],
   },
   {
     sku: "HKW-FD-055",
@@ -928,6 +1127,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1500 x 700 x 850 mm",
     shortDescription:
       "Three-door undercounter stainless steel chiller worktable combining refrigerated GN storage with a solid prep top.",
+    images: [
+      "/images/products/table-top-refrigerator-1.jpg",
+      "/images/products/table-top-refrigerator-2.jpg",
+      "/images/products/table-top-refrigerator-3.jpg",
+    ],
   },
   {
     sku: "HKW-FD-056",
@@ -939,6 +1143,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "700 x 800 x 2050 mm",
     shortDescription:
       "Reach-in vertical stainless steel commercial freezer (-18°C) with digital thermostat, self-closing doors, and adjustable shelves.",
+    images: [
+      "/images/products/vertical-deep-freezer-2-door-1.jpg",
+      "/images/products/vertical-deep-freezer-2-door-2.jpg",
+      "/images/products/vertical-deep-freezer-2-door-3.jpg",
+    ],
   },
   {
     sku: "HKW-FD-057",
@@ -950,6 +1159,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1050 x 800 x 2050 mm",
     shortDescription:
       "Three-door vertical reach-in stainless steel deep freezer engineered for high-capacity hotel and commissary cold storage.",
+    images: [
+      "/images/products/vertical-deep-freezer-3-doors-1.jpg",
+      "/images/products/vertical-deep-freezer-3-doors-2.jpg",
+      "/images/products/vertical-deep-freezer-3-doors-3.jpg",
+    ],
   },
   {
     sku: "HKW-FD-058",
@@ -961,6 +1175,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1350 x 800 x 2050 mm",
     shortDescription:
       "Four-door dual-zone commercial upright stainless steel freezer/chiller offering high volume GN 2/1 shelf capacity.",
+    images: [
+      "/images/products/vertical-deep-freezer-4-doors-1.jpg",
+      "/images/products/vertical-deep-freezer-4-doors-2.jpg",
+      "/images/products/vertical-deep-freezer-4-doors-3.jpg",
+    ],
   },
   {
     sku: "HKW-FD-059",
@@ -972,6 +1191,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1450 x 700 x 860 mm",
     shortDescription:
       "Heavy-duty top-opening commercial chest deep freezer with high-density PUF insulation and lockable lid.",
+    images: [
+      "/images/products/chest-freezer-1.jpg",
+      "/images/products/chest-freezer-2.jpg",
+      "/images/products/chest-freezer-3.jpg",
+    ],
   },
   {
     sku: "HKW-FD-060",
@@ -983,6 +1207,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1500 x 700 x 1050 mm",
     shortDescription:
       "Three-door refrigerated pizza, sandwich, and salad prep counter with chilled top GN pan rail and cutting board deck.",
+    images: [
+      "/images/products/salad-fridge-1.jpg",
+      "/images/products/salad-fridge-2.jpg",
+      "/images/products/salad-fridge-3.jpg",
+      "/images/products/salad-fridge-4.jpg",
+    ],
   },
 
   // === TROLLEYS (Image 2) ===
@@ -996,6 +1226,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "750 x 500 x 850 mm",
     shortDescription:
       "Mobile stainless steel spice and condiment trolley fitted with removable GN containers and smooth lockable castors.",
+    images: [
+      "/images/products/masala-trolley-1.jpg",
+      "/images/products/masala-trolley-2.jpg",
+      "/images/products/masala-trolley-3.jpg",
+    ],
   },
   {
     sku: "HKW-SS-062",
@@ -1007,6 +1242,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "900 x 500 x 900 mm",
     shortDescription:
       "Three-tier stainless steel bussing and utility service trolley with raised tray edges and silent swivel wheels.",
+    images: [
+      "/images/products/multi-purpose-trolley-1.jpg",
+      "/images/products/multi-purpose-trolley-2.jpg",
+      "/images/products/multi-purpose-trolley-3.jpg",
+      "/images/products/multi-purpose-trolley-4.jpg",
+    ],
   },
   {
     sku: "HKW-SS-063",
@@ -1018,6 +1259,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "850 x 550 x 850 mm",
     shortDescription:
       "Deep-tub stainless steel dish collection and clearing trolley built for banquet halls and large dining rooms.",
+    images: [
+      "/images/products/soiled-plate-trolley-1.jpg",
+      "/images/products/soiled-plate-trolley-2.jpg",
+      "/images/products/soiled-plate-trolley-3.jpg",
+    ],
   },
   {
     sku: "HKW-SS-064",
@@ -1029,6 +1275,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1000 x 600 x 900 mm",
     shortDescription:
       "Heavy-load stainless steel flatbed warehouse and ration transport trolley with tubular push handle and 500 kg castors.",
+    images: [
+      "/images/products/platform-trolley-1.jpg",
+      "/images/products/platform-trolley-2.jpg",
+      "/images/products/platform-trolley-3.jpg",
+      "/images/products/platform-trolley-4.jpg",
+    ],
   },
 
   // === ARABIAN FOODS & SERVING (Image 2) ===
@@ -1042,6 +1294,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1100 x 650 x 1650 mm",
     shortDescription:
       "Heavy-duty charcoal and gas Arabian Al Faham grill station with twin rotating mesh baskets and overhead exhaust canopy.",
+    images: [
+      "/images/products/al-faham-1.jpg",
+      "/images/products/al-faham-2.jpg",
+      "/images/products/al-faham-3.jpg",
+      "/images/products/al-faham-4.jpg",
+    ],
   },
   {
     sku: "HKW-SH-066",
@@ -1054,17 +1312,27 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     shortDescription:
       "Commercial vertical gas shawarma broiler with ceramic infrared burners, heavy-duty spit motor, and sliding burner carriage.",
     featured: true,
+    images: [
+      "/images/products/shawarma-machine-1.jpg",
+      "/images/products/shawarma-machine-2.jpg",
+      "/images/products/shawarma-machine-3.jpg",
+    ],
   },
   {
     sku: "HKW-SH-067",
-    name: "Grill Chicken 16 Birds",
+    name: "Grill Chicken 15 Birds",
     categorySlug: "shawarma-machines",
     collectionSlug: "qsr-shawarma-grill-line",
     price: 64500,
     powerType: "Gas",
     dimensions: "1050 x 550 x 1650 mm",
     shortDescription:
-      "Four-spit commercial rotisserie chicken grill accommodating 16 whole birds simultaneously with tempered glass front doors.",
+      "Commercial rotisserie chicken grill accommodating 15 whole birds simultaneously with tempered glass front doors.",
+    images: [
+      "/images/products/grill-chicken-15-birds-1.jpg",
+      "/images/products/grill-chicken-15-birds-2.jpg",
+      "/images/products/grill-chicken-15-birds-3.jpg",
+    ],
   },
   {
     sku: "HKW-SH-068",
@@ -1076,6 +1344,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1200 x 500 x 1950 mm",
     shortDescription:
       "Outdoor and kiosk stainless steel charcoal barbeque grill stand with skewer slots, ash drawer, and protective canopy.",
+    images: [
+      "/images/products/barbeque-1.jpg",
+      "/images/products/barbeque-2.jpg",
+      "/images/products/barbeque-3.jpg",
+      "/images/products/barbeque-4.jpg",
+    ],
   },
   {
     sku: "HKW-FD-069",
@@ -1087,6 +1361,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1500 x 700 x 850+450 mm",
     shortDescription:
       "Heated stainless steel buffet curry counter topped with a hygienic curved acrylic sneeze guard and bottom cabinet.",
+    images: [
+      "/images/products/curry-counter-with-acrylic-top-1.jpg",
+      "/images/products/curry-counter-with-acrylic-top-2.jpg",
+      "/images/products/curry-counter-with-acrylic-top-3.jpg",
+    ],
   },
   {
     sku: "HKW-FD-070",
@@ -1098,6 +1377,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1500 x 700 x 850+550 mm",
     shortDescription:
       "Thermostatic wet-heat food serving bain-marie counter with tray slide rail and overhead heat-lamp gantry.",
+    images: [
+      "/images/products/food-serving-bain-marie-1.jpg",
+      "/images/products/food-serving-bain-marie-2.jpg",
+      "/images/products/food-serving-bain-marie-3.jpg",
+    ],
   },
   {
     sku: "HKW-FD-071",
@@ -1109,6 +1393,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1350 x 700 x 900 mm",
     shortDescription:
       "Mobile insulated hot-food banquet transport trolley with thermostatic heating and sliding service doors.",
+    images: [
+      "/images/products/food-trolley-1.jpg",
+      "/images/products/food-trolley-2.jpg",
+      "/images/products/food-trolley-3.jpg",
+      "/images/products/food-trolley-4.jpg",
+    ],
   },
   {
     sku: "HKW-FD-072",
@@ -1120,6 +1410,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1500 x 700 x 1300 mm",
     shortDescription:
       "Curved-glass front-facing heated curry display counter with illuminated menu fascia for restaurants and takeaways.",
+    images: [
+      "/images/products/curry-counters-1.jpg",
+      "/images/products/curry-counters-2.jpg",
+      "/images/products/curry-counters-3.jpg",
+    ],
   },
   {
     sku: "HKW-FD-073",
@@ -1131,6 +1426,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1800 x 650 x 850 mm",
     shortDescription:
       "Extended linear bain-marie counter accommodating multiple round stainless curry vessels for high-volume canteens.",
+    images: [
+      "/images/products/long-body-round-container-bm-1.jpg",
+      "/images/products/long-body-round-container-bm-2.jpg",
+      "/images/products/long-body-round-container-bm-3.jpg",
+      "/images/products/long-body-round-container-bm-4.jpg",
+    ],
   },
   {
     sku: "HKW-FD-074",
@@ -1142,10 +1443,16 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1100 x 700 x 850 mm",
     shortDescription:
       "Six-pot round-container wet bain-marie warmer with stainless steel lids and lower storage shelf.",
+    images: [
+      "/images/products/6-round-container-bain-marie-1.jpg",
+      "/images/products/6-round-container-bain-marie-2.jpg",
+      "/images/products/6-round-container-bain-marie-3.jpg",
+      "/images/products/6-round-container-bain-marie-4.jpg",
+    ],
   },
   {
     sku: "HKW-FD-075",
-    name: "4 Round Container BM",
+    name: "ELECTRICAL & STEAM HOT BAIN MARIE",
     categorySlug: "food-display-equipment",
     collectionSlug: "cloud-kitchen-starter-pack",
     price: 21500,
@@ -1153,6 +1460,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "750 x 700 x 850 mm",
     shortDescription:
       "Compact four-pot round-container bain-marie server ideal for small canteens, mess halls, and cloud kitchens.",
+    images: [
+      "/images/products/electrical-steam-hot-bain-marie-1.jpg",
+      "/images/products/electrical-steam-hot-bain-marie-2.jpg",
+      "/images/products/electrical-steam-hot-bain-marie-3.jpg",
+      "/images/products/electrical-steam-hot-bain-marie-4.jpg",
+    ],
   },
   {
     sku: "HKW-FD-076",
@@ -1164,6 +1477,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "1200 x 550 x 450 mm",
     shortDescription:
       "Countertop stainless steel bain-marie food warmer with angled glass sneeze guard for buffet counters.",
+    images: [
+      "/images/products/table-top-bm-1.jpg",
+      "/images/products/table-top-bm-2.jpg",
+      "/images/products/table-top-bm-3.jpg",
+    ],
   },
   {
     sku: "HKW-CK-077",
@@ -1175,6 +1493,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "650 Dia x 950 mm",
     shortDescription:
       "Tilting bulk stainless steel rice cooking and starch-straining vessel mounted on a heavy tubular cradle stand.",
+    images: [
+      "/images/products/rice-vessels-1.jpg",
+      "/images/products/rice-vessels-2.jpg",
+      "/images/products/rice-vessels-3.jpg",
+      "/images/products/rice-vessels-4.jpg",
+    ],
   },
   {
     sku: "HKW-CK-078",
@@ -1186,6 +1510,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "700 x 700 x 1550 mm",
     shortDescription:
       "Multi-deck commercial steam cabinet engineered for bulk cooking of rice, idly, momos, and vegetables.",
+    images: [
+      "/images/products/steamer-1.jpg",
+      "/images/products/steamer-2.jpg",
+      "/images/products/steamer-3.jpg",
+    ],
   },
   {
     sku: "HKW-DP-079",
@@ -1198,6 +1527,11 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     shortDescription:
       "Automated commercial chapathi pressing and roasting machine producing up to 1,000 uniform rotis per hour.",
     inStock: false,
+    images: [
+      "/images/products/chapati-making-machine-1.jpg",
+      "/images/products/chapati-making-machine-2.jpg",
+      "/images/products/chapati-making-machine-3.jpg",
+    ],
   },
   {
     sku: "HKW-CK-080",
@@ -1209,6 +1543,12 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     dimensions: "650 Dia x 950 mm",
     shortDescription:
       "Double-jacketed insulated bulk commercial rice boiler and cooker with safety pressure valve and heavy side handles.",
+    images: [
+      "/images/products/commercial-rice-cooker-1.jpg",
+      "/images/products/commercial-rice-cooker-2.jpg",
+      "/images/products/commercial-rice-cooker-3.png",
+      "/images/products/commercial-rice-cooker-4.jpg",
+    ],
   },
 ];
 

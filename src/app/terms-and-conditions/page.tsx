@@ -17,7 +17,7 @@ export default function TermsAndConditionsPage() {
         },
         {
           heading: "Electrical & Gas Site Readiness",
-          body: "Buyers are responsible for providing certified 3-phase/single-phase electrical earthing, stabilized voltage, and licensed LPG/PNG manifolds prior to equipment commissioning.",
+          body: "Buyers are responsible for providing proper 3-phase/single-phase electrical earthing, stabilized voltage, and licensed LPG/PNG manifolds prior to equipment commissioning.",
         },
         {
           heading: "Warranty Scope",

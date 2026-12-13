@@ -106,39 +106,39 @@ export default function ContactPage() {
         {/* Direct Contact Channels */}
         <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-3 sm:gap-5">
           <a
-            href="tel:+911140892200"
+            href="tel:+918297181555"
             className="group rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 transition-all hover:border-[#13233A]/40 hover:shadow-sm"
           >
             <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-[#8F471F]">
               <Phone className="h-4 w-4" />
             </div>
             <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-              DIRECT FACTORY DESK
+              PRIMARY SALES &amp; FACTORY DESK
             </div>
             <div className="mt-1 text-sm sm:text-base font-extrabold text-[#13233A] group-hover:text-[#8F471F]">
-              +91 11 4089 2200
+              +91 82971 81555
             </div>
             <div className="mt-0.5 text-xs text-slate-500">New machine pricing &amp; bulk dispatch</div>
           </a>
 
           <a
-            href="tel:+919811077500"
+            href="tel:+919490908785"
             className="group rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 transition-all hover:border-[#13233A]/40 hover:shadow-sm"
           >
             <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-[#8F471F]">
               <MessageSquare className="h-4 w-4" />
             </div>
             <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-              WHATSAPP ENGINEERING
+              ENGINEERING &amp; SUPPORT
             </div>
             <div className="mt-1 text-sm sm:text-base font-extrabold text-[#13233A] group-hover:text-[#8F471F]">
-              +91 98110 77500
+              +91 94909 08785
             </div>
-            <div className="mt-0.5 text-xs text-slate-500">CAD dimensions, spares &amp; site visits</div>
+            <div className="mt-0.5 text-xs text-slate-500">AutoCAD layouts, custom sizing &amp; installation</div>
           </a>
 
           <a
-            href="mailto:sales@hindkitchenworld.com"
+            href="mailto:info.hckem@gmail.com"
             className="group rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 transition-all hover:border-[#13233A]/40 hover:shadow-sm"
           >
             <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-[#8F471F]">
@@ -148,9 +148,9 @@ export default function ContactPage() {
               EMAIL QUOTATIONS
             </div>
             <div className="mt-1 truncate text-sm sm:text-base font-extrabold text-[#13233A] group-hover:text-[#8F471F]">
-              sales@hindkitchenworld.com
+              info.hckem@gmail.com
             </div>
-            <div className="mt-0.5 text-xs text-slate-500">Project BOQs &amp; hospitality tenders</div>
+            <div className="mt-0.5 truncate text-xs text-slate-500">Also: info.hindkitchen@gmail.com</div>
           </a>
         </section>
 
@@ -171,7 +171,7 @@ export default function ContactPage() {
               <div className="space-y-3 text-xs sm:text-sm text-slate-600">
                 <div className="flex items-start gap-3">
                   <MapPin className="h-4 w-4 text-[#8F471F] mt-0.5 shrink-0" />
-                  <span>Plot 18, Okhla Industrial Area Phase II, New Delhi 110020, India</span>
+                  <span>Balanagar, Hyderabad, Telangana - 500018, India</span>
                 </div>
                 <div className="flex items-start gap-3">
                   <Clock className="h-4 w-4 text-[#8F471F] mt-0.5 shrink-0" />
@@ -179,7 +179,39 @@ export default function ContactPage() {
                 </div>
                 <div className="flex items-start gap-3">
                   <Building2 className="h-4 w-4 text-[#8F471F] mt-0.5 shrink-0" />
-                  <span>Live oven trials and SS-304 weld inspection available by appointment.</span>
+                  <span>AutoCAD kitchen planning, SS-304 fabrication &amp; live equipment inspection.</span>
+                </div>
+              </div>
+
+              <div className="border-t border-slate-100 pt-4">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                  CONNECT ON SOCIAL &amp; WHATSAPP
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href="https://www.facebook.com/mirza.alibaig.3386"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#13233A] hover:border-[#1877F2] hover:text-[#1877F2] transition-colors"
+                  >
+                    Facebook
+                  </a>
+                  <a
+                    href="https://www.instagram.com/hind_kitchenworld"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#13233A] hover:border-[#E4405F] hover:text-[#E4405F] transition-colors"
+                  >
+                    Instagram
+                  </a>
+                  <a
+                    href="https://wa.me/918297181555"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#13233A] hover:border-[#25D366] hover:text-[#1EB954] transition-colors"
+                  >
+                    WhatsApp
+                  </a>
                 </div>
               </div>
 
@@ -212,10 +244,10 @@ export default function ContactPage() {
                 utility loads, and bundled pricing.
               </p>
               <Link
-                href="/custom-kitchen-solutions"
+                href="/request-a-quote"
                 className="inline-flex items-center gap-1.5 pt-1 text-xs font-bold uppercase tracking-wider text-orange-300 hover:underline"
               >
-                <span>Explore Turnkey Solutions</span>
+                <span>Request Turnkey Quote</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>

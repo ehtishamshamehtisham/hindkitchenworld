@@ -57,7 +57,7 @@ export function ProductSlugClient({
           </Link>
           <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
           <Link href="/shop" className="hover:text-[#13233A]">
-            Shop
+            Products
           </Link>
           <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
           <Link href={`/categories/${product.categorySlug}`} className="hover:text-[#13233A]">

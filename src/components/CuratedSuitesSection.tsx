@@ -71,19 +71,13 @@ function SpecIcon({ name }: { name: SuiteSpecIcon }) {
 
 export function CuratedSuitesSection({ suites }: { suites: CuratedSuiteItem[] }) {
   return (
-    <section className="border-b border-slate-100 bg-white py-12 sm:py-16">
+    <section className="border-b border-slate-100 bg-white py-6 sm:py-9">
       <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-14 space-y-6 sm:space-y-8">
         <Reveal>
-          <div>
-            <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8F471F]">
-              ARCHITECTURAL LOOKBOOK
-            </div>
-            <h2 className="mt-1 text-xl font-extrabold tracking-tight text-[#13233A] sm:text-2xl lg:text-3xl">
+          <div className="text-center">
+            <h2 className="text-xl font-extrabold tracking-tight text-[#13233A] sm:text-2xl lg:text-3xl">
               Curated Heavy Equipment Suites
             </h2>
-            <p className="mt-1 text-xs text-slate-500">
-              Modular lines configured to integrate seamlessly with kitchen MEP and ventilation drawings.
-            </p>
           </div>
         </Reveal>
 
@@ -92,7 +86,7 @@ export function CuratedSuitesSection({ suites }: { suites: CuratedSuiteItem[] })
           {suites.map((suite) => (
             <Reveal key={suite.slug}>
               <Link
-                href={`/collections/${suite.slug}`}
+                href={`/${suite.slug}`}
                 className="group flex items-center gap-3 min-[480px]:gap-4 rounded-2xl border border-slate-200 bg-white p-2.5 min-[480px]:p-3.5 transition-all duration-300 hover:border-[#13233A]/35 hover:shadow-md"
               >
                 <div className="h-20 w-20 min-[480px]:h-28 min-[480px]:w-36 sm:w-44 shrink-0 overflow-hidden rounded-xl bg-white">
@@ -122,7 +116,7 @@ export function CuratedSuitesSection({ suites }: { suites: CuratedSuiteItem[] })
                   </p>
 
                   <div className="hidden min-[480px]:inline-flex items-center gap-1.5 pt-0.5 text-[11px] font-bold text-[#8F471F]">
-                    <span>View Collection</span>
+                    <span>View</span>
                     <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" />
                   </div>
                 </div>
@@ -178,10 +172,10 @@ export function CuratedSuitesSection({ suites }: { suites: CuratedSuiteItem[] })
 
                 <div className="mt-3.5 pt-1">
                   <Link
-                    href={`/collections/${suite.slug}`}
+                    href={`/${suite.slug}`}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8F471F] hover:underline"
                   >
-                    <span>View Collection</span>
+                    <span>View</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                 </div>
@@ -235,10 +229,10 @@ export function CuratedSuitesSection({ suites }: { suites: CuratedSuiteItem[] })
 
                   <div className="pt-2">
                     <Link
-                      href={`/collections/${suite.slug}`}
+                      href={`/${suite.slug}`}
                       className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#8F471F] hover:underline"
                     >
-                      <span>VIEW COLLECTION</span>
+                      <span>VIEW</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                     </Link>
                   </div>

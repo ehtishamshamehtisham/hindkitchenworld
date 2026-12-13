@@ -35,7 +35,7 @@ export function CategoryDetailView({ slug }: { slug: string }) {
         description={category.description}
         badge={category.badge}
         crumbs={[
-          { label: "Shop", href: "/shop" },
+          { label: "Products", href: "/shop" },
           { label: category.name },
         ]}
         action={
@@ -82,10 +82,10 @@ export function CategoryDetailView({ slug }: { slug: string }) {
                 Custom fabricated SKUs available on request for {category.name}.
               </p>
               <Link
-                href="/custom-kitchen-solutions"
+                href="/request-a-quote"
                 className="mt-4 inline-block rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white"
               >
-                Explore Custom Fabrication
+                Request Custom Quote
               </Link>
             </div>
           )}

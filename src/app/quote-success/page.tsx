@@ -37,10 +37,10 @@ export default async function QuoteSuccessPage({
             Continue Browsing Catalog
           </Link>
           <Link
-            href="/custom-kitchen-solutions"
+            href="/home"
             className="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
           >
-            View Turnkey Solutions
+            Back to Home
           </Link>
         </div>
       </div>

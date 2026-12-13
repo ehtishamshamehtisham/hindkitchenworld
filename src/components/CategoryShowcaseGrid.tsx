@@ -44,10 +44,6 @@ export function CategoryShowcaseGrid({
           <Reveal key={cat.slug} delay={(idx % 4) * 60}>
             <Link
               href={`/categories/${cat.slug}`}
-              onClick={(e) => {
-                e.preventDefault();
-                setHovered(cat);
-              }}
               className="group flex h-full flex-col justify-between overflow-hidden rounded-none border border-slate-200/90 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[#13233A]/35 hover:shadow-md"
             >
               <div className="aspect-square w-full overflow-hidden bg-white">

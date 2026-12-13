@@ -347,26 +347,10 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
           <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
             <table className="w-full text-xs sm:text-sm">
               <tbody className="divide-y divide-slate-200">
-                <tr className="bg-slate-50/70">
-                  <td className="w-[42%] sm:w-[38%] px-3 sm:px-4 py-2.5 font-medium text-slate-600">
-                    Dimensions
-                  </td>
-                  <td className="px-3 sm:px-4 py-2.5 font-semibold text-slate-900 break-words">
-                    {product.dimensions}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="w-[42%] sm:w-[38%] px-3 sm:px-4 py-2.5 font-medium text-slate-600">
-                    Construction
-                  </td>
-                  <td className="px-3 sm:px-4 py-2.5 font-semibold text-slate-900 break-words">
-                    {product.material}
-                  </td>
-                </tr>
-                {Object.entries(product.specs).map(([k, v]) => (
-                  <tr key={k}>
+                {Object.entries(product.specs).map(([k, v], idx) => (
+                  <tr key={k} className={idx % 2 === 0 ? "bg-slate-50/70" : "bg-white"}>
                     <td className="w-[42%] sm:w-[38%] px-3 sm:px-4 py-2.5 font-medium text-slate-600">
-                      {k}
+                      {k === "Dimensions" ? "Dimensions (Approx.)" : k}
                     </td>
                     <td className="px-3 sm:px-4 py-2.5 font-semibold text-slate-900 break-words">
                       {v}
@@ -375,6 +359,23 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
                 ))}
               </tbody>
             </table>
+          </div>
+
+          <div className="mt-3 flex flex-col gap-3 rounded-xl border border-[#8F471F]/20 bg-[#8F471F]/5 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[11px] sm:text-xs leading-relaxed text-slate-700">
+              <span className="font-bold text-[#13233A]">Custom Sizing Available:</span>{" "}
+              Listed dimensions are indicative reference sizes and may vary slightly. We custom-fabricate to match your exact kitchen space and utility layout.
+            </p>
+            <a
+              href={`https://wa.me/919811077500?text=${encodeURIComponent(
+                `Hi Hind Kitchen World, I have a query / custom dimension requirement for ${product.name} (${product.sku}).`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#25D366] px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-[#1EB954]"
+            >
+              <span>WhatsApp Query</span>
+            </a>
           </div>
         </div>
       </div>
@@ -390,7 +391,32 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
         product.slug === "spiral-mixer" ||
         product.slug === "double-deck-pizza-oven" ||
         product.slug === "waffle-maker" ||
-        product.slug === "double-deck-stone-base-pizza-oven") && (
+        product.slug === "double-deck-stone-base-pizza-oven" ||
+        product.slug === "3-burner-north-indian-range" ||
+        product.slug === "2-1-burner-chinese-range-with-stockpot" ||
+        product.slug === "4-burner-continental-range-with-underdeck-electrical-oven" ||
+        product.slug === "tandoor-char-coal-tandoor-gas" ||
+        product.slug === "hot-plate-with-puffer" ||
+        product.slug === "idly-box-with-steam-generator" ||
+        product.slug === "straight-glass-bakery-display" ||
+        product.slug === "cool-bakery-display" ||
+        product.slug === "hot-bakery-display" ||
+        product.slug === "work-table-with-overhead-shelf" ||
+        product.slug === "work-table-with-2-under-shelves" ||
+        product.slug === "4-sitting-folding-table" ||
+        product.slug === "hi-rise-table-ss-top" ||
+        product.slug === "multi-purpose-trolley" ||
+        product.slug === "platform-trolley" ||
+        product.slug === "electrical-steam-hot-bain-marie" ||
+        product.slug === "commercial-rice-cooker" ||
+        product.slug === "rice-vessels" ||
+        product.slug === "vertical-deep-freezer-2-doors" ||
+        product.slug === "vertical-deep-freezer-3-doors" ||
+        product.slug === "vertical-deep-freezer-4-doors" ||
+        product.slug === "chest-freezer" ||
+        product.slug === "salad-fridge" ||
+        product.slug === "8-sitting-folding-table" ||
+        product.slug === "restaurant-table") && (
         <div className="lg:col-span-12 border-t border-slate-200 pt-10 space-y-5">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -429,9 +455,63 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
                               ? ["/images/products/waffle-maker-real.jpg"]
                               : product.slug === "double-deck-stone-base-pizza-oven"
                                 ? ["/images/products/double-deck-stone-base-pizza-oven-real.jpg"]
-                                : product.images ?? []
+                                : product.slug === "3-burner-north-indian-range"
+                                  ? ["/images/products/3-burner-north-indian-range-real.jpg"]
+                                  : product.slug === "2-1-burner-chinese-range-with-stockpot"
+                                    ? ["/images/products/2-1-burner-chinese-range-with-stockpot-real.jpg"]
+                                    : product.slug === "4-burner-continental-range-with-underdeck-electrical-oven"
+                                      ? ["/images/products/4-burner-continental-range-with-underdeck-electrical-oven-real.jpg"]
+                                      : product.slug === "tandoor-char-coal-tandoor-gas"
+                                        ? [
+                                            "/images/products/tandoor-real-1.jpg",
+                                            "/images/products/tandoor-real-2.jpg",
+                                            "/images/products/tandoor-real-3.jpg",
+                                          ]
+                                        : product.slug === "hot-plate-with-puffer"
+                                          ? ["/images/products/hot-plate-with-puffer-real.jpg"]
+                                          : product.slug === "idly-box-with-steam-generator"
+                                            ? ["/images/products/idly-box-with-steam-generator-real.jpg"]
+                                            : product.slug === "straight-glass-bakery-display"
+                                              ? ["/images/products/straight-glass-bakery-display-real.jpg"]
+                                              : product.slug === "cool-bakery-display"
+                                                ? ["/images/products/cool-bakery-display-real.jpg"]
+                                                : product.slug === "hot-bakery-display"
+                                                  ? ["/images/products/hot-bakery-display-real.jpg"]
+                                                  : product.slug === "work-table-with-overhead-shelf"
+                                                    ? ["/images/products/work-table-with-overhead-shelf-real.jpg"]
+                                                    : product.slug === "work-table-with-2-under-shelves"
+                                                      ? ["/images/products/work-table-with-2-under-shelves-real.jpg"]
+                                                      : product.slug === "4-sitting-folding-table"
+                                                        ? ["/images/products/4-sitting-folding-table-real.jpg"]
+                                                        : product.slug === "hi-rise-table-ss-top"
+                                                          ? ["/images/products/hi-rise-table-ss-top-real.jpg"]
+                                                          : product.slug === "multi-purpose-trolley"
+                                                            ? ["/images/products/multi-purpose-trolley-real.jpg"]
+                                                            : product.slug === "platform-trolley"
+                                                              ? ["/images/products/platform-trolley-real.jpg"]
+                                                              : product.slug === "electrical-steam-hot-bain-marie"
+                                                                ? ["/images/products/electrical-steam-hot-bain-marie-real.jpg"]
+                                                                : product.slug === "commercial-rice-cooker"
+                                                                  ? ["/images/products/commercial-rice-cooker-real.jpg"]
+                                                                  : product.slug === "rice-vessels"
+                                                                    ? ["/images/products/rice-vessels-real.jpg"]
+                                                                  : product.slug === "vertical-deep-freezer-2-doors"
+                                                                    ? ["/images/products/vertical-deep-freezer-2-door-real.jpg"]
+                                                                    : product.slug === "vertical-deep-freezer-3-doors"
+                                                                      ? ["/images/products/vertical-deep-freezer-3-doors-real.jpg"]
+                                                                      : product.slug === "vertical-deep-freezer-4-doors"
+                                                                        ? ["/images/products/vertical-deep-freezer-4-doors-real.jpg"]
+                                                                        : product.slug === "chest-freezer"
+                                                                          ? ["/images/products/chest-freezer-real.png"]
+                                                                          : product.slug === "salad-fridge"
+                                                                            ? ["/images/products/salad-fridge-real.jpg"]
+                                                                            : product.slug === "8-sitting-folding-table"
+                                                                              ? ["/images/products/8-sitting-folding-table-real.jpg"]
+                                                                              : product.slug === "restaurant-table"
+                                                                                ? ["/images/products/restaurant-table-real.jpg"]
+                                                                                : product.images ?? []
             )
-              .slice(0, 1)
+              .slice(0, 3)
               .map((img, i) => (
                 <div
                   key={`${img}-${i}`}

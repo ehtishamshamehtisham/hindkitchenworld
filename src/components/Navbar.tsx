@@ -83,24 +83,20 @@ export function Navbar() {
     <header className="animate-fade-down sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
       <div ref={headerChromeRef}>
         {/* Top Institutional Micro-Strip (Hidden <= 1100px, moved to Footer) */}
-      <div className="hidden min-[1101px]:block border-b border-slate-100 bg-white text-[10px] font-medium tracking-[0.12em] text-slate-500 uppercase">
+      <div className="hidden min-[1101px]:block border-b border-[#1E3352] bg-[#13233A] text-[10px] font-medium tracking-[0.12em] text-slate-200 uppercase">
         <div className="flex w-full flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-8 lg:px-12 xl:px-14">
           <div className="flex flex-wrap items-center gap-3">
             <span>DIRECT MANUFACTURER</span>
-            <span className="text-slate-300">&bull;</span>
+            <span className="text-slate-500">&bull;</span>
             <span className="hidden sm:inline">COMMERCIAL KITCHEN EQUIPMENT</span>
-            <span className="hidden sm:inline text-slate-300">&bull;</span>
-            <Link href="/custom-kitchen-solutions" className="hover:text-[#13233A] transition-colors">
-              CUSTOM SOLUTIONS
-            </Link>
+            <span className="hidden sm:inline text-slate-500">&bull;</span>
+            <span>CUSTOM SOLUTIONS</span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              ISO 9001:2015 CERTIFIED
+            <span className="hidden md:inline-flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              EXPORT GRADE HEAVY FABRICATION
             </span>
-            <span className="hidden md:inline text-slate-300">&bull;</span>
-            <span className="hidden md:inline">EXPORT GRADE HEAVY FABRICATION</span>
           </div>
         </div>
       </div>
@@ -371,7 +367,6 @@ export function Navbar() {
           <div className="grid grid-cols-2 gap-2 text-xs font-semibold text-slate-700">
             <Link href="/home" onClick={() => setMobileOpen(false)} className="rounded-md p-2 hover:bg-slate-50">HOME</Link>
             <Link href="/shop" onClick={() => setMobileOpen(false)} className="rounded-md p-2 hover:bg-slate-50">PRODUCTS</Link>
-            <Link href="/collections" onClick={() => setMobileOpen(false)} className="rounded-md p-2 hover:bg-slate-50">COLLECTIONS</Link>
             <Link href="/about-us" onClick={() => setMobileOpen(false)} className="rounded-md p-2 hover:bg-slate-50">ABOUT US</Link>
             <Link href="/contact" onClick={() => setMobileOpen(false)} className="rounded-md p-2 hover:bg-slate-50">CONTACT</Link>
             <Link href="/gallery" onClick={() => setMobileOpen(false)} className="rounded-md p-2 hover:bg-slate-50">GALLERY</Link>
