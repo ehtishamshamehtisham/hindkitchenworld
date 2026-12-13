@@ -58,7 +58,7 @@ export default function AboutUsPage() {
       <div className="w-full px-4 py-8 sm:px-8 sm:py-12 lg:px-12 xl:px-14 space-y-10 sm:space-y-12">
         {/* Company Overview + Founder Profile */}
         <section className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-stretch">
-          <div className="lg:col-span-7 flex flex-col justify-center space-y-4">
+          <div className="order-2 lg:order-1 lg:col-span-7 flex flex-col justify-center space-y-4">
             <div>
               <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8F471F]">
                 OUR COMPANY
@@ -103,7 +103,7 @@ export default function AboutUsPage() {
           </div>
 
           {/* Leadership Profile */}
-          <div className="lg:col-span-5 flex flex-col justify-center">
+          <div className="order-1 lg:order-2 lg:col-span-5 flex flex-col justify-center">
             <div className="p-4 sm:p-6 flex items-center justify-center">
               <img
                 src="/images/founder-profile.jpg"

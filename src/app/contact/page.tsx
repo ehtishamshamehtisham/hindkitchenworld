@@ -91,15 +91,6 @@ export default function ContactPage() {
         title="Contact Hind Kitchen World"
         description="Reach our commercial sales engineers, custom fabrication desk, or pan-India spares team."
         crumbs={[{ label: "Contact" }]}
-        action={
-          <Link
-            href="/request-a-quote"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#13233A] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm hover:bg-slate-800 transition-colors"
-          >
-            <span>Request Commercial Quote</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        }
       />
 
       <div className="w-full px-4 py-8 sm:px-8 sm:py-12 lg:px-12 xl:px-14 space-y-8 sm:space-y-10">
@@ -230,26 +221,6 @@ export default function ContactPage() {
                   ))}
                 </div>
               </div>
-            </div>
-
-            <div className="rounded-2xl bg-[#13233A] p-5 sm:p-6 text-white space-y-3">
-              <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-orange-300">
-                PLANNING A FULL KITCHEN?
-              </div>
-              <h3 className="text-base sm:text-lg font-extrabold">
-                Need Custom Stainless Dimensions or MEP Blueprints?
-              </h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                Send us your floor plan and appliance list — our team shares equipment footprints,
-                utility loads, and bundled pricing.
-              </p>
-              <Link
-                href="/request-a-quote"
-                className="inline-flex items-center gap-1.5 pt-1 text-xs font-bold uppercase tracking-wider text-orange-300 hover:underline"
-              >
-                <span>Request Turnkey Quote</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
             </div>
           </div>
 
