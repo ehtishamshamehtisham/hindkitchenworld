@@ -507,10 +507,10 @@ export function HomeView() {
       </section>
 
       {/* 9. PROJECT GALLERY */}
-      <section className="border-b border-slate-100 bg-white py-16">
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-14 space-y-8">
+      <section className="border-b border-slate-100 bg-white py-14">
+        <div className="w-full px-2 sm:px-3 space-y-6">
           <Reveal>
-            <div className="flex flex-col items-center gap-2 text-center">
+            <div className="flex flex-col items-center gap-2 text-center px-2">
               <h2 className="text-2xl font-extrabold tracking-tight text-[#13233A] sm:text-3xl">
                 Project Gallery
               </h2>
@@ -518,46 +518,58 @@ export function HomeView() {
                 href="/gallery"
                 className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#8F471F] hover:underline"
               >
-                <span>View Full Gallery</span>
+                <span>View Full Gallery (40 Photos)</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+          <div className="columns-2 md:columns-4 gap-2 space-y-2">
             {[
               {
-                title: "Commercial Kitchen Lineup",
-                image: "/images/categories/cooking-equipment.png",
+                alt: "3-burner commercial range live flame test",
+                image: "/images/gallery/factory-3.jpg",
               },
               {
-                title: "Industrial Bakery Setup",
-                image: "/images/categories/bakery-equipment.png",
+                alt: "Hind Commercial Kitchen Solutions refrigerated display counter",
+                image: "/images/gallery/factory-9.jpg",
               },
               {
-                title: "Stainless Fabrication Bay",
-                image: "/images/categories/stainless-steel-equipment.png",
+                alt: "Stainless steel buffet and bain-marie service line",
+                image: "/images/gallery/factory-10.jpg",
               },
               {
-                title: "Display & Pastry Counters",
-                image: "/images/categories/food-display-equipment.png",
+                alt: "Curved glass LED illuminated bakery display counters",
+                image: "/images/gallery/factory-23.jpg",
+              },
+              {
+                alt: "Commercial rotary rack bakery oven",
+                image: "/images/gallery/factory-5.jpg",
+              },
+              {
+                alt: "Full commercial kitchen setup with exhaust hood and storage racks",
+                image: "/images/gallery/factory-29.jpg",
+              },
+              {
+                alt: "3-burner heavy-duty Chinese wok range",
+                image: "/images/gallery/factory-6.jpg",
+              },
+              {
+                alt: "Fresh Juice Point stainless steel glass display counter",
+                image: "/images/gallery/factory-40.jpg",
               },
             ].map((shot) => (
               <Link
-                key={shot.title}
+                key={shot.image}
                 href="/gallery"
-                className="group overflow-hidden rounded-xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                className="group block w-full break-inside-avoid overflow-hidden bg-slate-100 transition-opacity duration-300 hover:opacity-95"
               >
-                <div className="aspect-square w-full overflow-hidden bg-white">
-                  <img
-                    src={shot.image}
-                    alt={shot.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                  />
-                </div>
-                <div className="px-3.5 py-3 text-xs font-bold text-[#13233A] group-hover:text-[#8F471F] transition-colors">
-                  {shot.title}
-                </div>
+                <img
+                  src={shot.image}
+                  alt={shot.alt}
+                  loading="lazy"
+                  className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]"
+                />
               </Link>
             ))}
           </div>

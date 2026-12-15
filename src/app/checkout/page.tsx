@@ -148,25 +148,18 @@ export default function CheckoutPage() {
                       <div className="font-semibold text-slate-900">{product.name}</div>
                       <div className="text-slate-500">Qty: {quantity} &bull; {product.sku}</div>
                     </div>
-                    <div className="font-bold text-slate-900 shrink-0">
-                      {formatINR(product.price * quantity)}
-                    </div>
                   </div>
                 ))}
               </div>
 
               <div className="border-t border-slate-200 pt-3 space-y-2 text-sm">
                 <div className="flex justify-between text-slate-600">
-                  <span>Subtotal</span>
-                  <span>{formatINR(cartSubtotal)}</span>
+                  <span>Selected SKUs</span>
+                  <span>{items.length}</span>
                 </div>
                 <div className="flex justify-between text-slate-600">
-                  <span>GST (18%)</span>
-                  <span>{formatINR(gst)}</span>
-                </div>
-                <div className="flex justify-between text-base font-bold text-slate-900 pt-1">
-                  <span>Payable Total</span>
-                  <span>{formatINR(total)}</span>
+                  <span>Total Units</span>
+                  <span>{items.reduce((acc, item) => acc + item.quantity, 0)}</span>
                 </div>
               </div>
 

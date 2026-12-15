@@ -139,11 +139,6 @@ export function Footer() {
                   +91 94909 08785 / WhatsApp
                 </a>
               </div>
-              <div className="flex items-center gap-3 pt-1 text-[11px] font-semibold text-slate-600">
-                <Link href="/track-order" className="hover:text-[#13233A]">Track Order</Link>
-                <span className="text-slate-300">&bull;</span>
-                <Link href="/admin" className="hover:text-[#13233A]">Admin Console</Link>
-              </div>
             </div>
           </div>
         </div>

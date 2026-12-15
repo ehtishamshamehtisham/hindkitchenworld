@@ -370,7 +370,6 @@ export function Navbar() {
             <Link href="/about-us" onClick={() => setMobileOpen(false)} className="rounded-md p-2 hover:bg-slate-50">ABOUT US</Link>
             <Link href="/contact" onClick={() => setMobileOpen(false)} className="rounded-md p-2 hover:bg-slate-50">CONTACT</Link>
             <Link href="/gallery" onClick={() => setMobileOpen(false)} className="rounded-md p-2 hover:bg-slate-50">GALLERY</Link>
-            <Link href="/admin" onClick={() => setMobileOpen(false)} className="rounded-md p-2 hover:bg-slate-50">ADMIN</Link>
           </div>
 
           <div className="border-t border-slate-100 pt-3 flex items-center gap-2">

@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, CheckCircle2, ShoppingBag, X } from "lucide-react";
-import { formatINR, ProductItem } from "@/data/catalog";
+import { ProductItem } from "@/data/catalog";
 import { useStore } from "@/context/StoreContext";
 
 const WHATSAPP_NUMBER = "919811077500";
 
 export function buildCartWhatsAppUrl(
   items: Array<{ product: ProductItem; quantity: number }>,
-  subtotal: number,
+  _subtotal?: number,
   note?: string
 ): string {
   const lines = [
@@ -18,16 +18,12 @@ export function buildCartWhatsAppUrl(
     "",
     ...items.map(
       ({ product, quantity }, idx) =>
-        `${idx + 1}. ${product.name} (SKU: ${product.sku}) x ${quantity} — ${formatINR(
-          product.price * quantity
-        )}`
+        `${idx + 1}. ${product.name} (SKU: ${product.sku}) x ${quantity}`
     ),
-    "",
-    `Estimated Subtotal: ${formatINR(subtotal)} (+ 18% GST)`,
   ];
 
   if (note && note.trim()) {
-    lines.push(`Delivery City / Note: ${note.trim()}`);
+    lines.push("", `Delivery City / Note: ${note.trim()}`);
   }
 
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;

@@ -1,23 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, FileText, MessageCircle, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
+import { MessageCircle, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
-import { formatINR } from "@/data/catalog";
 import { PageHeader } from "@/components/PageHeader";
 import { buildCartWhatsAppUrl } from "@/components/WhatsAppCartModal";
 
 export default function CartPage() {
-  const { getCartItemsDetailed, cartSubtotal, updateCartQty, removeFromCart } = useStore();
+  const { getCartItemsDetailed, cartCount, updateCartQty, removeFromCart } = useStore();
   const items = getCartItemsDetailed();
-  const gst = Math.round(cartSubtotal * 0.18);
-  const grandTotal = cartSubtotal + gst;
 
   return (
     <div>
       <PageHeader
         title="Equipment Cart"
-        description="Review your selected commercial kitchen machinery, quantities, and GST estimate before checkout or quote request."
+        description="Review your selected commercial kitchen machinery and quantities, then send your order directly on WhatsApp."
         crumbs={[{ label: "Cart" }]}
       />
 
@@ -76,13 +73,6 @@ export default function CartPage() {
                       </button>
                     </div>
 
-                    <div className="text-right min-w-24">
-                      <div className="text-sm font-bold text-slate-900">
-                        {formatINR(product.price * quantity)}
-                      </div>
-                      <div className="text-[11px] text-slate-500">{formatINR(product.price)} each</div>
-                    </div>
-
                     <button
                       type="button"
                       onClick={() => removeFromCart(product.id)}
@@ -101,49 +91,24 @@ export default function CartPage() {
                 <h2 className="text-lg font-bold text-slate-900">Order Summary</h2>
                 <div className="space-y-2 text-sm border-b border-slate-100 pb-4">
                   <div className="flex justify-between text-slate-600">
-                    <span>Equipment Subtotal</span>
-                    <span className="font-semibold text-slate-900">{formatINR(cartSubtotal)}</span>
+                    <span>Selected Products</span>
+                    <span className="font-semibold text-slate-900">{items.length}</span>
                   </div>
                   <div className="flex justify-between text-slate-600">
-                    <span>Estimated GST (18%)</span>
-                    <span className="font-semibold text-slate-900">{formatINR(gst)}</span>
-                  </div>
-                  <div className="flex justify-between text-slate-600">
-                    <span>Crating &amp; Freight</span>
-                    <span className="font-medium text-emerald-700">Calculated at Checkout</span>
+                    <span>Total Units</span>
+                    <span className="font-semibold text-slate-900">{cartCount}</span>
                   </div>
                 </div>
-
-                <div className="flex justify-between text-base font-bold text-slate-900">
-                  <span>Estimated Total</span>
-                  <span>{formatINR(grandTotal)}</span>
-                </div>
-
-                <Link
-                  href="/checkout"
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800"
-                >
-                  <span>Proceed to Checkout</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
 
                 <a
-                  href={buildCartWhatsAppUrl(items, cartSubtotal)}
+                  href={buildCartWhatsAppUrl(items)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#1ebe5b] transition-colors"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-3 text-sm font-bold text-white hover:bg-[#1ebe5b] transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Send Order on WhatsApp</span>
                 </a>
-
-                <Link
-                  href="/request-a-quote"
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-orange-600 px-4 py-2.5 text-sm font-semibold text-orange-700 hover:bg-orange-50"
-                >
-                  <FileText className="h-4 w-4" />
-                  <span>Convert Cart to Formal B2B Quote</span>
-                </Link>
               </div>
             </div>
           </div>
