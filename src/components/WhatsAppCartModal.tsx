@@ -71,7 +71,7 @@ export function WhatsAppCartModal() {
         <div className="flex items-center justify-between border-b border-slate-100 bg-emerald-50/70 px-5 py-3.5">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-            <span className="text-xs font-extrabold uppercase tracking-wider text-[#13233A]">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#18181B]">
               Added to Cart &bull; Quick WhatsApp Order
             </span>
           </div>
@@ -79,7 +79,7 @@ export function WhatsAppCartModal() {
             type="button"
             onClick={closeWhatsAppCartModal}
             aria-label="Close popup"
-            className="rounded-lg p-1 text-slate-500 hover:bg-white hover:text-[#13233A]"
+            className="rounded-lg p-1 text-slate-500 hover:bg-white hover:text-[#18181B]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -95,18 +95,18 @@ export function WhatsAppCartModal() {
                 className="h-14 w-16 shrink-0 rounded-lg border border-slate-200 object-cover bg-white"
               />
             ) : (
-              <div className="flex h-14 w-16 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-[#13233A]">
-                <ShoppingBag className="h-5 w-5 text-[#8F471F]" />
+              <div className="flex h-14 w-16 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-[#18181B]">
+                <ShoppingBag className="h-5 w-5 text-[#18181B]" />
               </div>
             )}
             <div className="min-w-0 flex-1">
               <div className="text-[10px] font-mono font-bold text-slate-500">
                 {highlight.sku}
               </div>
-              <div className="truncate text-sm font-extrabold text-[#13233A]">
+              <div className="truncate text-sm font-extrabold text-[#18181B]">
                 {highlight.name}
               </div>
-              <div className="mt-0.5 text-xs font-bold text-[#8F471F]">
+              <div className="mt-0.5 text-xs font-bold text-[#18181B]">
                 {cartCount} item{cartCount === 1 ? "" : "s"} in cart
               </div>
             </div>
@@ -125,7 +125,7 @@ export function WhatsAppCartModal() {
           )}
 
           <div>
-            <label className="block text-[11px] font-bold text-[#13233A] mb-1">
+            <label className="block text-[11px] font-bold text-[#18181B] mb-1">
               Delivery City or Quick Note (Optional)
             </label>
             <input
@@ -133,7 +133,7 @@ export function WhatsAppCartModal() {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="e.g., Need delivery in Mumbai / GST billing required"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#13233A] focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#18181B] focus:outline-none"
             />
           </div>
 
@@ -153,7 +153,7 @@ export function WhatsAppCartModal() {
               <Link
                 href="/cart"
                 onClick={closeWhatsAppCartModal}
-                className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-center text-xs font-bold text-[#13233A] hover:border-[#13233A]"
+                className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-center text-xs font-bold text-[#18181B] hover:border-[#18181B]"
               >
                 View Cart ({cartCount})
               </Link>

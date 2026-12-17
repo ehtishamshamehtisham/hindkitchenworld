@@ -39,17 +39,17 @@ export function CookieBanner() {
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-2.5">
-          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-[#8F471F]">
+          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-[#18181B]">
             <Cookie className="h-4 w-4" />
           </div>
           <div>
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#13233A]">
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#18181B]">
               Cookies &amp; Privacy Notice
             </h2>
             <p className="mt-1 text-xs text-slate-600 leading-relaxed">
               We use essential browser storage and cookies to preserve your shopping cart, wishlist,
               and catalog preferences. Review our{" "}
-              <Link href="/privacy-policy" className="font-semibold text-[#8F471F] hover:underline">
+              <Link href="/privacy-policy" className="font-semibold text-[#18181B] hover:underline">
                 Privacy Policy
               </Link>{" "}
               for details.
@@ -61,7 +61,7 @@ export function CookieBanner() {
           type="button"
           onClick={() => handleChoice("essential")}
           aria-label="Dismiss cookie notice"
-          className="shrink-0 rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-[#13233A]"
+          className="shrink-0 rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-[#18181B]"
         >
           <X className="h-4 w-4" />
         </button>
@@ -78,7 +78,7 @@ export function CookieBanner() {
         <button
           type="button"
           onClick={() => handleChoice("accepted")}
-          className="rounded-lg bg-[#13233A] px-4 py-1.5 text-xs font-bold text-white hover:bg-slate-800 transition-colors"
+          className="rounded-lg bg-[#18181B] px-4 py-1.5 text-xs font-bold text-white hover:bg-slate-800 transition-colors"
         >
           Accept Cookies
         </button>

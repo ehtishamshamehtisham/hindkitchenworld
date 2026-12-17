@@ -428,13 +428,13 @@ export default function GalleryPage() {
       {/* Scroll Milestone Popup */}
       {!popupDismissed && (
         <div
-          className={`fixed bottom-4 left-3 sm:left-5 z-40 max-w-[calc(100vw-1.5rem)] transition-all duration-300 ${
+          className={`fixed bottom-[72px] md:bottom-4 left-3 sm:left-5 z-40 max-w-[calc(100vw-1.5rem)] transition-all duration-300 ${
             showScrollPopup
               ? "translate-y-0 scale-100 opacity-100"
               : "pointer-events-none translate-y-4 scale-95 opacity-0"
           }`}
         >
-          <div className="flex items-center gap-3 rounded-2xl border border-slate-700/60 bg-[#13233A]/95 px-4 py-3 text-white shadow-2xl backdrop-blur-md">
+          <div className="flex items-center gap-3 rounded-2xl border border-slate-700/60 bg-[#18181B]/95 px-4 py-3 text-white shadow-2xl backdrop-blur-md">
             <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-bold">
               <span>
                 <strong className="text-[#E08E55]">2K+</strong> Products Sold

@@ -215,7 +215,7 @@ export function KitchenBotWidget() {
   };
 
   return (
-    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end gap-2.5 sm:gap-3">
+    <div className="fixed bottom-5 right-4 md:bottom-5 md:right-5 z-50 flex flex-col items-end gap-2.5 sm:gap-3">
       {open && (
         <div
           className={`flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl transition-all ${
@@ -225,9 +225,9 @@ export function KitchenBotWidget() {
           }`}
         >
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-slate-200 bg-[#13233A] px-4 py-3 text-white shrink-0">
+          <div className="flex items-center justify-between border-b border-slate-200 bg-[#012D1D] px-4 py-3 text-white shrink-0">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#8F471F] text-white">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#012D1D] text-white">
                 <Bot className="h-4 w-4" />
               </div>
               <div>
@@ -276,25 +276,25 @@ export function KitchenBotWidget() {
             <button
               type="button"
               onClick={() => handleSendQuery("show categories")}
-              className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-[#13233A] hover:border-[#8F471F] hover:text-[#8F471F]"
+              className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-[#012D1D] hover:border-[#012D1D] hover:text-[#012D1D]"
             >
-              <Sparkles className="h-3 w-3 text-[#8F471F]" />
+              <Sparkles className="h-3 w-3 text-[#012D1D]" />
               Catalog
             </button>
             <button
               type="button"
               onClick={() => handleChipClick({ label: "Quote", action: "open_quote" })}
-              className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-[#13233A] hover:border-[#8F471F] hover:text-[#8F471F]"
+              className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-[#012D1D] hover:border-[#012D1D] hover:text-[#012D1D]"
             >
-              <FileText className="h-3 w-3 text-[#8F471F]" />
+              <FileText className="h-3 w-3 text-[#012D1D]" />
               Quote
             </button>
             <button
               type="button"
               onClick={() => handleChipClick({ label: "Support", action: "open_support" })}
-              className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-[#13233A] hover:border-[#8F471F] hover:text-[#8F471F]"
+              className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-[#012D1D] hover:border-[#012D1D] hover:text-[#012D1D]"
             >
-              <Headphones className="h-3 w-3 text-[#8F471F]" />
+              <Headphones className="h-3 w-3 text-[#012D1D]" />
               Support
             </button>
           </div>
@@ -309,7 +309,7 @@ export function KitchenBotWidget() {
                 <div
                   className={`max-w-[92%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-line ${
                     msg.sender === "user"
-                      ? "bg-[#13233A] text-white rounded-br-sm"
+                      ? "bg-[#012D1D] text-white rounded-br-sm"
                       : "border border-slate-200 bg-white text-slate-700 shadow-sm rounded-bl-sm"
                   }`}
                 >
@@ -343,7 +343,7 @@ export function KitchenBotWidget() {
                               <Link
                                 href={`/products/${product.slug}`}
                                 onClick={() => setOpen(false)}
-                                className="truncate text-xs font-bold text-[#13233A] hover:text-[#8F471F]"
+                                className="truncate text-xs font-bold text-[#012D1D] hover:text-[#012D1D]"
                               >
                                 {product.name}
                               </Link>
@@ -378,7 +378,7 @@ export function KitchenBotWidget() {
                               <Link
                                 href={`/products/${product.slug}`}
                                 onClick={() => setOpen(false)}
-                                className="rounded-md bg-[#8F471F] px-2.5 py-1 text-[10px] font-bold text-white hover:bg-[#763916]"
+                                className="rounded-md bg-[#012D1D] px-2.5 py-1 text-[10px] font-bold text-white hover:bg-[#763916]"
                               >
                                 View
                               </Link>
@@ -397,9 +397,9 @@ export function KitchenBotWidget() {
                         key={cat.slug}
                         type="button"
                         onClick={() => handleCategorySelect(cat.slug, cat.name)}
-                        className="rounded-xl border border-slate-200 bg-white p-2.5 text-left shadow-sm transition hover:border-[#8F471F]"
+                        className="rounded-xl border border-slate-200 bg-white p-2.5 text-left shadow-sm transition hover:border-[#012D1D]"
                       >
-                        <div className="text-[11px] font-bold text-[#13233A]">{cat.name}</div>
+                        <div className="text-[11px] font-bold text-[#012D1D]">{cat.name}</div>
                         <div className="mt-0.5 line-clamp-1 text-[10px] text-slate-500">{cat.tagline}</div>
                       </button>
                     ))}
@@ -413,7 +413,7 @@ export function KitchenBotWidget() {
                         key={col.slug}
                         className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm"
                       >
-                        <div className="text-xs font-bold text-[#13233A]">{col.name}</div>
+                        <div className="text-xs font-bold text-[#012D1D]">{col.name}</div>
                         <div className="mt-0.5 text-[11px] text-slate-600">{col.subtitle}</div>
                         <div className="mt-2 flex flex-wrap gap-1">
                           {col.benefits.map((b) => (
@@ -429,7 +429,7 @@ export function KitchenBotWidget() {
                           <button
                             type="button"
                             onClick={() => handleChipClick({ label: "Quote", action: "open_quote" })}
-                            className="rounded-md bg-[#13233A] px-2.5 py-1 text-[10px] font-bold text-white hover:bg-slate-800"
+                            className="rounded-md bg-[#012D1D] px-2.5 py-1 text-[10px] font-bold text-white hover:bg-slate-800"
                           >
                             Request Suite Quote
                           </button>
@@ -497,7 +497,7 @@ export function KitchenBotWidget() {
                           key={chip.label}
                           href={chip.href}
                           onClick={() => setOpen(false)}
-                          className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold tracking-wide text-[#13233A] hover:border-[#8F471F] hover:text-[#8F471F]"
+                          className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold tracking-wide text-[#012D1D] hover:border-[#012D1D] hover:text-[#012D1D]"
                         >
                           {chip.label}
                         </Link>
@@ -506,7 +506,7 @@ export function KitchenBotWidget() {
                           key={chip.label}
                           type="button"
                           onClick={() => handleChipClick(chip)}
-                          className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold tracking-wide text-[#13233A] hover:border-[#8F471F] hover:text-[#8F471F]"
+                          className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold tracking-wide text-[#012D1D] hover:border-[#012D1D] hover:text-[#012D1D]"
                         >
                           {chip.label}
                         </button>
@@ -535,12 +535,12 @@ export function KitchenBotWidget() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about ovens, specs, quotes, support..."
-              className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-[#13233A] placeholder:text-slate-400 focus:border-[#8F471F] focus:bg-white focus:outline-none"
+              className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-[#012D1D] placeholder:text-slate-400 focus:border-[#012D1D] focus:bg-white focus:outline-none"
             />
             <button
               type="submit"
               aria-label="Send message"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#13233A] text-white transition hover:bg-[#8F471F]"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#012D1D] text-white transition hover:bg-[#012D1D]"
             >
               <Send className="h-3.5 w-3.5" />
             </button>
@@ -548,17 +548,17 @@ export function KitchenBotWidget() {
         </div>
       )}
 
-      {/* Bottom-right Dock: KitchenBot */}
+      {/* Bottom-right Dock: KitchenBot (Orange Pill from Mockup) */}
       <div className="flex flex-col items-end gap-1.5 sm:gap-2">
         <button
           type="button"
           onClick={() => setOpen(!open)}
           aria-label="Toggle KitchenBot"
           suppressHydrationWarning
-          className="inline-flex h-9 sm:h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-2.5 sm:px-4 text-[11px] font-bold uppercase tracking-wider text-[#13233A] shadow-md transition-all hover:-translate-y-0.5 hover:border-[#13233A] hover:bg-slate-50"
+          className="inline-flex h-10 items-center gap-2 rounded-full bg-[#012D1D] px-3.5 sm:px-4 text-xs font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:bg-[#023E29]"
         >
-          <Bot className="h-4 w-4 text-[#8F471F]" />
-          <span className="hidden min-[480px]:inline">KITCHENBOT</span>
+          <Bot className="h-4 w-4 text-white" />
+          <span className="hidden min-[480px]:inline">KitchenBot</span>
         </button>
       </div>
     </div>
@@ -589,7 +589,7 @@ function BotWishlistCard({
             <Link
               href={`/products/${p.slug}`}
               onClick={onCloseWidget}
-              className="block truncate text-[11px] font-bold text-[#13233A] hover:text-[#8F471F]"
+              className="block truncate text-[11px] font-bold text-[#012D1D] hover:text-[#012D1D]"
             >
               {p.name}
             </Link>
@@ -599,7 +599,7 @@ function BotWishlistCard({
             <Link
               href={`/products/${p.slug}`}
               onClick={onCloseWidget}
-              className="rounded-md bg-[#8F471F] px-2 py-1 text-[10px] font-bold text-white"
+              className="rounded-md bg-[#012D1D] px-2 py-1 text-[10px] font-bold text-white"
             >
               View
             </Link>
@@ -668,7 +668,7 @@ function BotQuoteFormCard({
       onSubmit={handleSubmit}
       className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-3 shadow-sm space-y-2"
     >
-      <div className="text-[11px] font-bold uppercase tracking-wider text-[#13233A]">
+      <div className="text-[11px] font-bold uppercase tracking-wider text-[#012D1D]">
         Quick BOQ Quote Request
       </div>
       <div className="grid grid-cols-2 gap-1.5">
@@ -722,7 +722,7 @@ function BotQuoteFormCard({
       />
       <button
         type="submit"
-        className="w-full rounded-lg bg-[#8F471F] py-1.5 text-[11px] font-bold text-white hover:bg-[#763916]"
+        className="w-full rounded-lg bg-[#012D1D] py-1.5 text-[11px] font-bold text-white hover:bg-[#763916]"
       >
         Submit BOQ Quote Request
       </button>
@@ -773,7 +773,7 @@ function BotSupportFormCard({
       onSubmit={handleSubmit}
       className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-3 shadow-sm space-y-2"
     >
-      <div className="text-[11px] font-bold uppercase tracking-wider text-[#13233A]">
+      <div className="text-[11px] font-bold uppercase tracking-wider text-[#012D1D]">
         Custom CAD / Technical Support
       </div>
       <div className="grid grid-cols-2 gap-1.5">
@@ -812,7 +812,7 @@ function BotSupportFormCard({
       />
       <button
         type="submit"
-        className="w-full rounded-lg bg-[#13233A] py-1.5 text-[11px] font-bold text-white hover:bg-slate-800"
+        className="w-full rounded-lg bg-[#012D1D] py-1.5 text-[11px] font-bold text-white hover:bg-slate-800"
       >
         Send Request
       </button>

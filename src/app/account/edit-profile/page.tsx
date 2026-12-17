@@ -85,7 +85,7 @@ export default function EditProfilePage() {
 
         <button
           type="submit"
-          className="rounded-lg bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-700"
+          className="rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800"
         >
           Save Changes
         </button>

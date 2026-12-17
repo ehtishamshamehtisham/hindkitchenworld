@@ -127,8 +127,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         if (parsed.productOverrides && typeof parsed.productOverrides === "object") {
           setProductOverrides(parsed.productOverrides);
         }
-        if (Array.isArray(parsed.cart)) setCart(parsed.cart);
-        if (Array.isArray(parsed.wishlist)) setWishlist(parsed.wishlist);
+        const isExpired =
+          typeof parsed.cartWishlistExpiresAt === "number" &&
+          Date.now() > parsed.cartWishlistExpiresAt;
+        if (!isExpired) {
+          if (Array.isArray(parsed.cart)) setCart(parsed.cart);
+          if (Array.isArray(parsed.wishlist)) setWishlist(parsed.wishlist);
+        }
         if (parsed.user !== undefined) setUser(parsed.user);
         if (Array.isArray(parsed.addresses)) setAddresses(parsed.addresses);
         if (Array.isArray(parsed.inquiries)) setInquiries(parsed.inquiries);
@@ -142,9 +147,19 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!hydrated) return;
     try {
+      const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ customProducts, productOverrides, cart, wishlist, user, addresses, inquiries })
+        JSON.stringify({
+          customProducts,
+          productOverrides,
+          cart,
+          wishlist,
+          cartWishlistExpiresAt: Date.now() + THIRTY_DAYS_MS,
+          user,
+          addresses,
+          inquiries,
+        })
       );
     } catch {
       // Ignore storage quota errors

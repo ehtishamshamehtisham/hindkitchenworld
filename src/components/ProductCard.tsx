@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Check, Heart, ShoppingCart } from "lucide-react";
 import { useState } from "react";
 import { formatINR, getDiscountPercent, ProductItem } from "@/data/catalog";
 import { useStore } from "@/context/StoreContext";
 
 export function ProductCard({ product }: { product: ProductItem }) {
+  const router = useRouter();
   const { addToCart, toggleWishlist, isWishlisted } = useStore();
   const [added, setAdded] = useState(false);
   const wishlisted = isWishlisted(product.id);
@@ -16,12 +18,14 @@ export function ProductCard({ product }: { product: ProductItem }) {
   const handleAdd = () => {
     addToCart(product.id, 1);
     setAdded(true);
-    setTimeout(() => setAdded(false), 1400);
+    const msg = `Hello Hind Kitchen World, I would like to order / get a quote for ${product.name} (SKU: ${product.sku}).`;
+    window.open(`https://wa.me/919949656440?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    router.push("/cart");
   };
 
   return (
-    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:border-[#13233A]/40 hover:shadow-md">
-      <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-slate-100 bg-slate-50/70">
+    <div className="card-luxury group flex h-full flex-col overflow-hidden rounded-2xl">
+      <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#F1EFEA] bg-[#FBF9F6]">
         <Link href={`/products/${product.slug}`} className="block h-full w-full">
           {thumbSrc ? (
             <img
@@ -42,6 +46,10 @@ export function ProductCard({ product }: { product: ProductItem }) {
           )}
         </Link>
 
+        <span className="absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 backdrop-blur-xs border border-slate-200 px-2 py-0.5 text-[9px] font-mono font-bold uppercase tracking-wider text-[#111827] shadow-xs">
+          {product.powerType}
+        </span>
+
         <button
           type="button"
           onClick={() => toggleWishlist(product.id)}
@@ -61,12 +69,12 @@ export function ProductCard({ product }: { product: ProductItem }) {
         <div>
           <Link
             href={`/categories/${product.categorySlug}`}
-            className="block truncate text-[10px] font-bold uppercase tracking-wider text-[#8F471F] hover:underline"
+            className="block truncate text-[10px] font-bold uppercase tracking-wider text-[#012D1D] hover:underline"
           >
             {product.categoryName}
           </Link>
           <Link href={`/products/${product.slug}`} className="mt-1 block">
-            <h3 className="text-sm font-bold leading-snug text-[#13233A] group-hover:text-[#8F471F] transition-colors line-clamp-2 min-h-[2.5rem]">
+            <h3 className="text-sm font-bold leading-snug text-[#012D1D] group-hover:text-[#012D1D] transition-colors line-clamp-2 min-h-[2.5rem]">
               {product.name}
             </h3>
           </Link>
@@ -77,22 +85,22 @@ export function ProductCard({ product }: { product: ProductItem }) {
           <div className="flex items-center justify-end">
             <span
               className={`whitespace-nowrap text-[10px] font-bold uppercase tracking-wider ${
-                product.inStock ? "text-emerald-700" : "text-[#8F471F]"
+                product.inStock ? "text-emerald-700" : "text-[#012D1D]"
               }`}
             >
               {product.inStock ? "In Stock" : "Made to Order"}
             </span>
           </div>
 
-          <div className="mt-3 flex items-center gap-2">
+          <div className="mt-3 flex items-center gap-1.5">
             <button
               type="button"
               onClick={handleAdd}
               suppressHydrationWarning
-              className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2.5 sm:px-3 py-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider transition-colors ${
+              className={`flex flex-1 min-h-[40px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 sm:px-3 py-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider transition-colors ${
                 added
                   ? "bg-emerald-600 text-white"
-                  : "bg-[#13233A] text-white hover:bg-slate-800"
+                  : "bg-[#012D1D] text-white hover:bg-[#023E29]"
               }`}
             >
               {added ? <Check className="h-3.5 w-3.5 shrink-0" /> : <ShoppingCart className="h-3.5 w-3.5 shrink-0" />}
@@ -100,7 +108,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
             </button>
             <Link
               href={`/products/${product.slug}`}
-              className="shrink-0 whitespace-nowrap rounded-md border border-slate-200 bg-white px-2.5 sm:px-3 py-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#13233A] hover:border-[#13233A]"
+              className="shrink-0 min-h-[40px] inline-flex items-center whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 sm:px-3 py-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#111827] hover:border-[#012D1D] hover:text-[#012D1D]"
             >
               Specs
             </Link>

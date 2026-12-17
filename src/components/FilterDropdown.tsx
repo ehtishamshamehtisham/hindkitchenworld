@@ -63,16 +63,16 @@ export function FilterDropdown({
         aria-expanded={open}
         aria-controls={listboxId}
         onClick={() => setOpen((prev) => !prev)}
-        className={`flex w-full items-center justify-between gap-2.5 rounded-lg border bg-white px-3 py-2 sm:py-1.5 text-left text-xs font-semibold text-[#13233A] transition-all duration-150 focus:outline-none ${
+        className={`flex w-full items-center justify-between gap-2.5 rounded-lg border bg-white px-3 py-2 sm:py-1.5 text-left text-xs font-semibold text-[#18181B] transition-all duration-150 focus:outline-none ${
           open
-            ? "border-[#13233A] ring-2 ring-[#13233A]/10 shadow-sm"
+            ? "border-[#18181B] ring-2 ring-[#18181B]/10 shadow-sm"
             : "border-slate-200 hover:border-slate-400"
         }`}
       >
         <span className="truncate">{selected?.label}</span>
         <ChevronDown
           className={`h-3.5 w-3.5 shrink-0 text-slate-500 transition-transform duration-200 ${
-            open ? "rotate-180 text-[#8F471F]" : ""
+            open ? "rotate-180 text-[#18181B]" : ""
           }`}
         />
       </button>
@@ -101,8 +101,8 @@ export function FilterDropdown({
                   }}
                   className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-xs transition-colors ${
                     isSelected
-                      ? "bg-[#13233A] font-semibold text-white"
-                      : "font-medium text-slate-700 hover:bg-slate-100 hover:text-[#13233A]"
+                      ? "bg-[#18181B] font-semibold text-white"
+                      : "font-medium text-slate-700 hover:bg-slate-100 hover:text-[#18181B]"
                   }`}
                 >
                   <span className="truncate">{opt.label}</span>

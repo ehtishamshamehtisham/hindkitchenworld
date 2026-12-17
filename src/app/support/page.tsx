@@ -26,7 +26,7 @@ export default function SupportPage() {
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-5 space-y-4">
           <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-3">
-            <Headphones className="h-6 w-6 text-orange-600" />
+            <Headphones className="h-6 w-6 text-zinc-900" />
             <h2 className="text-lg font-bold text-slate-900">Service Helpline</h2>
             <p className="text-sm text-slate-600">
               Speak directly with an electrical or gas technician for troubleshooting and spares dispatch.

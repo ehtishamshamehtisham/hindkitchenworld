@@ -21,20 +21,20 @@ export function ProductSlugClient({
     return (
       <div className="bg-white">
         <div className="mx-auto max-w-2xl px-4 py-20 text-center">
-          <h1 className="text-2xl font-bold text-[#13233A]">Product Not Found</h1>
+          <h1 className="text-2xl font-bold text-[#18181B]">Product Not Found</h1>
           <p className="mt-2 text-sm text-slate-600">
             This equipment SKU could not be found in the catalog or local admin inventory.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               href="/shop"
-              className="rounded-lg bg-[#13233A] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800"
+              className="rounded-lg bg-[#18181B] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800"
             >
               Browse Shop
             </Link>
             <Link
               href="/admin/products"
-              className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#13233A] hover:border-[#13233A]"
+              className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#18181B] hover:border-[#18181B]"
             >
               Admin Products
             </Link>
@@ -52,19 +52,19 @@ export function ProductSlugClient({
     <div className="bg-white">
       <div className="w-full px-4 py-5 sm:px-8 sm:py-8 lg:px-12 xl:px-14 space-y-6 sm:space-y-8">
         <nav className="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs text-slate-500">
-          <Link href="/home" className="hover:text-[#13233A]">
+          <Link href="/home" className="hover:text-[#18181B]">
             Home
           </Link>
           <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-          <Link href="/shop" className="hover:text-[#13233A]">
+          <Link href="/shop" className="hover:text-[#18181B]">
             Products
           </Link>
           <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-          <Link href={`/categories/${product.categorySlug}`} className="hover:text-[#13233A]">
+          <Link href={`/categories/${product.categorySlug}`} className="hover:text-[#18181B]">
             {product.categoryName}
           </Link>
           <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-          <span className="font-semibold text-[#13233A]">{product.sku}</span>
+          <span className="font-semibold text-[#18181B]">{product.sku}</span>
         </nav>
 
         <ProductDetailClient product={product} />
@@ -77,7 +77,7 @@ export function ProductSlugClient({
               </h2>
               <Link
                 href={`/categories/${product.categorySlug}`}
-                className="text-xs font-semibold text-orange-700 hover:underline"
+                className="text-xs font-semibold text-zinc-900 hover:underline"
               >
                 View Category &rarr;
               </Link>

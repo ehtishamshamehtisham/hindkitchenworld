@@ -11,24 +11,29 @@ export default function CartPage() {
   const items = getCartItemsDetailed();
 
   return (
-    <div>
+    <div className="bg-[#FAF9F6] text-[#171717]">
       <PageHeader
         title="Equipment Cart"
         description="Review your selected commercial kitchen machinery and quantities, then send your order directly on WhatsApp."
         crumbs={[{ label: "Cart" }]}
       />
 
-      <div className="w-full px-4 py-10 sm:px-8 lg:px-12 xl:px-14">
+      <div className="mx-auto w-full max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
         {items.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-            <ShoppingBag className="mx-auto h-10 w-10 text-slate-400 mb-3" />
-            <h2 className="text-lg font-bold text-slate-900">Your equipment cart is empty</h2>
-            <p className="mt-1 text-sm text-slate-600">
+          <div className="rounded-[2px] border border-[#D2D0C9] bg-white p-12 text-center">
+            <ShoppingBag className="mx-auto h-10 w-10 text-[#806A45] mb-3" />
+            <h2
+              className="text-[22px] font-semibold text-[#171717]"
+              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            >
+              Your equipment cart is empty
+            </h2>
+            <p className="mt-1.5 text-sm text-[#626262]">
               Explore commercial ovens, dough mixers, and SS-304 fabrication units.
             </p>
             <Link
-              href="/shop"
-              className="mt-5 inline-block rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white"
+              href="/products"
+              className="mt-5 inline-flex h-[44px] items-center justify-center rounded-[2px] bg-[#003522] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#002618]"
             >
               Browse Equipment
             </Link>
@@ -39,13 +44,13 @@ export default function CartPage() {
               {items.map(({ product, quantity }) => (
                 <div
                   key={product.id}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[2px] border border-[#D2D0C9] bg-white p-5"
                 >
                   <div className="space-y-1">
                     <div className="text-xs font-mono text-slate-500">{product.sku} &bull; {product.powerType}</div>
                     <Link
                       href={`/products/${product.slug}`}
-                      className="text-base font-bold text-slate-900 hover:text-orange-700"
+                      className="text-base font-bold text-slate-900 hover:text-zinc-900"
                     >
                       {product.name}
                     </Link>

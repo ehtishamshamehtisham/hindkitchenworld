@@ -1,22 +1,25 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Building2,
-  ChefHat,
-  CheckCircle2,
-  Cpu,
-  Factory,
+  BedDouble,
+  CakeSlice,
+  Calendar,
+  Coffee,
+  CookingPot,
+  Croissant,
+  FileText,
+  Layers,
+  MapPin,
   MessageSquare,
-  ShieldCheck,
   Star,
-  Store,
-  Truck,
   Utensils,
+  Wrench,
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { CategoryShowcaseGrid } from "@/components/CategoryShowcaseGrid";
 import { CuratedSuitesSection, CuratedSuiteItem } from "@/components/CuratedSuitesSection";
 import { TopSellingCarousel } from "@/components/TopSellingCarousel";
+import { GsapHomeEffects } from "@/components/GsapHomeEffects";
 import { PRODUCTS, getCategoryBySlug, getProductsByCategory } from "@/data/catalog";
 
 const TOP_SELLING_PRODUCTS = [
@@ -75,6 +78,11 @@ const EQUIPMENT_CATEGORIES_BASE = [
     slug: "sinks-wash-stations",
     image: "/images/cat-sinks.jpg",
   },
+  {
+    title: "Chinese & Fast Food Equipment",
+    slug: "chinese-fast-food-equipment",
+    image: "/images/cat-chinese-fast-food.jpg",
+  },
 ];
 
 const EQUIPMENT_CATEGORIES = EQUIPMENT_CATEGORIES_BASE.map((item) => {
@@ -91,111 +99,87 @@ const EQUIPMENT_CATEGORIES = EQUIPMENT_CATEGORIES_BASE.map((item) => {
 
 const CURATED_SUITES: CuratedSuiteItem[] = [
   {
-    badge: "24 CONFIGURATIONS",
-    tag: "Thermal Efficiency A+",
-    shortTag: "Thermal A+",
-    title: "Artisan Bakery Suite",
+    eyebrow: "SUITE 01 · ARTISAN BOULANGERIE",
+    title: "Artisan Sourdough & Hearth Suite",
     slug: "artisan-bakery-suite",
-    image: "/images/suites/suite-bakery.jpg",
+    image: "/images/hero-bakery-editorial.jpg",
     reverse: false,
     description:
-      "Engineered for industrial crust development, moisture retention, and uniform heat dispersion across large artisan bread batches and high-output pastry production.",
-    shortDescription: "Industrial crust development and uniform heat dispersion for large batches.",
+      "Complete stone-hearth baking line pairing a 3-deck steam oven, 60kg spiral mixer, and 2-door retarder proofer.",
     specs: [
-      { label: "Hearth Base:", value: "Cordierite Stone Plates", icon: "flame" },
-      { label: "Temperature Variance:", shortLabel: "Temp. Variance:", value: "±1.5°C Digital Stability", icon: "thermometer" },
-      { label: "Deck Capacity:", value: "Up to 12 Trays (400×600mm)", icon: "layers" },
+      { label: "OUTPUT", value: "180 Loaves / Hr" },
+      { label: "FOOTPRINT", value: "4.2m × 2.8m" },
     ],
+    techInfo: "3-PHASE · 24.5 KW",
   },
   {
-    badge: "32 CONFIGURATIONS",
-    tag: "High BTU Thermal Core",
-    shortTag: "High BTU Core",
+    eyebrow: "SUITE 02 · PATISSERIE & VIENNOISERIE",
+    title: "High-Volume Patisserie & Lamination Line",
+    slug: "patisserie-lamination-suite",
+    image: "/images/products/rotary-oven-1.jpg",
+    reverse: true,
+    description:
+      "Matched 16-tray rotary rack oven, honed marble lamination table, and precision humidity proofer for laminated pastries.",
+    specs: [
+      { label: "CAPACITY", value: "16 Trays / Batch" },
+      { label: "SURFACE", value: "30mm Honed Marble" },
+    ],
+    techInfo: "ELECTRIC / DIESEL · 32 KW",
+  },
+  {
+    eyebrow: "SUITE 03 · HOSPITALITY HOT LINE",
     title: "Hotel & Banquet Cooking Suite",
     slug: "hotel-banquet-heavy-duty",
     image: "/images/suites/suite-cooking.jpg",
-    reverse: true,
-    description:
-      "Built to withstand intense restaurant rush-hour demands. Heavy cast-iron pan rests, pilot-controlled brass burners, and easy-clean removable grease troughs.",
-    shortDescription: "Built for intensive restaurant demands with heavy-duty cast-iron burners.",
-    specs: [
-      { label: "Burner Rating:", value: "Up to 35,000 BTU/hr per Head", icon: "flame" },
-      { label: "Gas Compatibility:", value: "LPG & Piped Natural Gas (PNG)", shortValue: "LPG & PNG", icon: "fuel" },
-      { label: "Safety System:", value: "Thermocouple Flame Failure Protection", shortValue: "Thermocouple Flame Protection", icon: "shield" },
-    ],
-  },
-  {
-    badge: "18 CONFIGURATIONS",
-    tag: "Thermal & Chill Wells",
-    shortTag: "Thermal & Chill",
-    title: "QSR & Food Display Suite",
-    slug: "qsr-shawarma-grill-line",
-    image: "/images/suites/suite-food-service.jpg",
     reverse: false,
     description:
-      "Designed for luxury hotel banquets, executive cafeteria lines, and front-of-house servery spaces requiring pristine architectural aesthetics with steady thermal control.",
-    shortDescription: "Designed for hotel banquets and front-of-house service lines.",
+      "Built to withstand intense restaurant rush-hour demands. Heavy cast-iron pan rests, pilot-controlled brass burners, and easy-clean removable grease troughs.",
     specs: [
-      { label: "Temperature Range:", shortLabel: "Temp. Range:", value: "+2°C to +8°C / +65°C to +85°C", icon: "thermometer" },
-      { label: "Glass Profile:", value: "8mm Toughened Clear Float", icon: "layers" },
-      { label: "Insulation:", value: "High-Density CFC-Free Polyurethane", icon: "snowflake" },
+      { label: "BURNER RATING", value: "35,000 BTU/hr per Head" },
+      { label: "GAS COMPATIBILITY", value: "LPG & PNG" },
     ],
+    techInfo: "THERMOCOUPLE FLAME PROTECTION",
   },
   {
-    badge: "CUSTOM BUILT",
-    tag: "AISI 304 / 316 Heavy",
-    shortTag: "AISI 304 / 316",
+    eyebrow: "SUITE 04 · AISI-304 FABRICATION",
     title: "SS Fabrication & Cloud Kitchen Suite",
     slug: "cloud-kitchen-starter-pack",
     image: "/images/suites/suite-stainless.jpg",
     reverse: true,
     description:
       "The hygienic backbone of every serious kitchen. Custom fabricated preparation tables, continuous perimeter sinks, overhead exhaust hoods, and heavy-load storage racking.",
-    shortDescription: "Custom fabricated prep tables, sinks, hoods, and storage systems.",
     specs: [
-      { label: "Material Grade:", value: "Virgin Prime SS-304 Coil", icon: "award" },
-      { label: "Corner Finish:", value: "Sanitary Coved Radius Welds", shortValue: "Sanitary Coved Welds", icon: "gauge" },
-      { label: "Load Capacity:", value: "500kg+ Distributed Deck Load", icon: "weight" },
+      { label: "MATERIAL GRADE", value: "Virgin Prime SS-304" },
+      { label: "LOAD CAPACITY", value: "500kg+ Deck Load" },
     ],
+    techInfo: "SANITARY COVED RADIUS WELDS",
   },
 ];
 
 const INDUSTRIES = [
   {
-    icon: Building2,
-    title: "Hotels & Resorts",
-    desc: "Bespoke banquet cooking lines, heavy cold suites, and 24-hr room service batteries.",
-    tag: "BANQUET READY",
+    icon: Croissant,
+    title: "Artisan Bakeries",
+  },
+  {
+    icon: BedDouble,
+    title: "5-Star Hotels",
+  },
+  {
+    icon: CakeSlice,
+    title: "Patisserie Chains",
+  },
+  {
+    icon: CookingPot,
+    title: "Cloud Kitchens",
+  },
+  {
+    icon: Coffee,
+    title: "QSR & Cafés",
   },
   {
     icon: Utensils,
-    title: "Restaurants & Cafes",
-    desc: "Compact high-output cooking blocks, undercounter cold tables, and speed ranges.",
-    tag: "FAST TURNAROUND",
-  },
-  {
-    icon: ChefHat,
-    title: "Bakeries",
-    desc: "Multi-deck stone ovens, continuous spiral kneaders, and precision humidity proofers.",
-    tag: "ARTISAN SCALE",
-  },
-  {
-    icon: Store,
-    title: "Cloud Kitchens",
-    desc: "High-density modular cooking bays, efficient ducting lines, and rugged fabrication.",
-    tag: "MODULAR FOOTPRINT",
-  },
-  {
-    icon: Truck,
-    title: "Catering Services",
-    desc: "Heavy portable bulk cooking ranges, insulated food transport, and volume fryers.",
-    tag: "MOBILE ROBUSTNESS",
-  },
-  {
-    icon: Factory,
-    title: "Food Production",
-    desc: "Continuous automated slicing, industrial paste grinders, and bulk kettle cookers.",
-    tag: "INDUSTRIAL BATCH",
+    title: "Central Commissaries",
   },
 ];
 
@@ -231,28 +215,24 @@ const FABRICATION_STAGES = [
 
 const ADVANTAGES = [
   {
-    num: "01",
-    title: "Direct Manufacturer",
-    desc: "Zero middleman margins, direct engineering accountability, and straightforward factory-level warranty enforcement on every component.",
-    tag: "DIRECT PLANT SUPPLY",
+    label: "ADVANTAGE 01",
+    title: "1.6mm SS-304 Steel",
+    desc: "Zero thin-gauge shortcuts. Food-grade austenitic stainless steel resists steam, salt, and acid corrosion.",
   },
   {
-    num: "02",
-    title: "Heavy-Duty Duty Cycle",
-    desc: "Engineered for grueling 18-to-24 hour nonstop shifts in fast-paced commercial kitchens without thermal decay or structural fatigue.",
-    tag: "24/7 COMMERCIAL DUTY",
+    label: "ADVANTAGE 02",
+    title: "72-Hour Burn-In",
+    desc: "Every oven, combi steamer, and range is thermally stress-tested prior to crating for dispatch.",
   },
   {
-    num: "03",
-    title: "Custom Fabrication",
-    desc: "Bespoke dimensions tailored to match architectural blueprints, existing ventilation duct drops, and specific gas utility lines.",
-    tag: "CAD & BIM COMPATIBLE",
+    label: "ADVANTAGE 03",
+    title: "Standardized Spares",
+    desc: "European thermostats, brass gas valves, and modular heating elements stocked for 24-hour dispatch.",
   },
   {
-    num: "04",
-    title: "Dedicated Spares & Support",
-    desc: "In-stock heating elements, thermostats, motors, and trained technicians ready for rapid dispatch to prevent kitchen downtime.",
-    tag: "PRIORITY AMC COVERAGE",
+    label: "ADVANTAGE 04",
+    title: "24-Month Warranty",
+    desc: "Backed by direct factory service engineers across metro hubs and regional culinary centers.",
   },
 ];
 
@@ -303,56 +283,97 @@ const CLIENT_REVIEWS = [
 
 export function HomeView() {
   return (
-    <div className="bg-white text-[#13233A]">
-      {/* 1. PURE WHITE ARCHITECTURAL HERO WITH ANIMATION */}
-      <section className="relative overflow-hidden border-b border-slate-100 bg-white">
-        <div aria-hidden="true" className="hero-blueprint-grid pointer-events-none absolute inset-0" />
-
-        <div className="relative w-full px-4 py-14 min-[480px]:py-20 sm:px-8 lg:px-12 lg:py-28 xl:px-14">
-          <div className="mx-auto max-w-4xl text-center space-y-5 min-[480px]:space-y-6">
-            <h1 className="animate-fade-up text-[26px] min-[480px]:text-4xl font-extrabold uppercase tracking-tight text-[#13233A] sm:text-5xl xl:text-[58px] leading-[1.08] min-[480px]:leading-[1.05]">
-              EVERYTHING YOUR COMMERCIAL KITCHEN NEEDS.
-            </h1>
-
-            <p className="animate-fade-up-1 mx-auto max-w-2xl text-sm text-slate-600 leading-relaxed sm:text-[15px]">
-              Manufactured in Hyderabad and supplied across South India — Telangana, Karnataka, Andhra
-              Pradesh, and beyond. Heavy-duty equipment for professional kitchens, industrial bakeries, and
-              multi-location culinary operations built with food-grade AISI-304 stainless steel.
+    <div className="bg-[#FAF9F6] text-[#171717]">
+      <GsapHomeEffects />
+      {/* 1. EDITORIAL HERO (#FAF9F6 SURFACE + #00452F CTA) */}
+      <section className="border-b border-[#E5E2DC] bg-[#FAF9F6]">
+        <div className="mx-auto max-w-[1280px] px-[14px] pt-6 pb-6 sm:px-6 md:pt-12 md:pb-10 lg:px-8 lg:pt-14">
+          <div className="mx-auto max-w-[820px] text-center">
+            <p
+              className="text-[9.5px] md:text-[11px] font-medium uppercase text-[#806A45]"
+              style={{
+                fontFamily: "var(--font-mono), var(--font-inter), monospace",
+                letterSpacing: "1.2px",
+              }}
+            >
+              MANUFACTURED IN HYDERABAD &middot; SS-304 COMMERCIAL GRADE
             </p>
 
-            <div className="animate-fade-up-2 flex flex-wrap items-center justify-center gap-3 pt-2">
+            <h1
+              className="mx-auto mt-3.5 md:mt-6 max-w-[820px] text-[28px] md:text-[48px] lg:text-[62px] font-semibold text-[#171717] leading-[1.12] md:leading-[1.06] tracking-normal"
+              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            >
+              Complete Commercial
+              <br />
+              Kitchen Equipment
+              <br />
+              Built for Scale
+            </h1>
+
+            <p
+              className="mx-auto mt-3.5 md:mt-5 max-w-[600px] text-[13px] md:text-[15px] lg:text-[16px] font-normal leading-[1.55] text-[#626262]"
+              style={{ fontFamily: "var(--font-inter), sans-serif" }}
+            >
+              Hind Kitchen World manufactures heavy-duty cooking ranges, stone hearth deck ovens,
+              spiral mixers, and custom SS-304 fabrication for hotels, bakeries, cloud kitchens,
+              and institutional cafeterias.
+            </p>
+
+            <div
+              className="mt-5 md:mt-7 flex w-full flex-col items-stretch justify-center gap-2 md:w-auto md:flex-row md:flex-wrap md:items-center md:gap-3"
+              style={{ fontFamily: "var(--font-inter), sans-serif" }}
+            >
               <Link
-                href="/shop"
-                className="group inline-flex items-center gap-2 rounded-md bg-[#13233A] px-8 py-3.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-800 hover:shadow-md"
+                href="/products"
+                className="inline-flex h-[44px] w-full md:w-auto md:h-[46px] lg:h-[48px] items-center justify-center rounded-[2px] bg-[#003522] md:bg-[#00452F] px-5 md:px-7 text-[13px] md:text-[14px] font-medium text-white transition-colors duration-200 hover:bg-[#003423]"
               >
-                <span>EXPLORE PRODUCTS</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                Browse Equipment
+              </Link>
+              <Link
+                href="/request-a-quote"
+                className="inline-flex h-[44px] w-full md:w-auto md:h-[46px] lg:h-[48px] items-center justify-center rounded-[2px] border border-[#87958C] bg-white md:bg-transparent px-5 md:px-7 text-[13px] md:text-[14px] font-medium text-[#173C2D] transition-colors duration-200 hover:border-[#00452F] hover:text-[#00452F]"
+              >
+                Request Custom Quote
               </Link>
             </div>
           </div>
-        </div>
 
-        {/* Continuous Spec Marquee */}
-        <div className="animate-fade-up-3 relative overflow-hidden border-t border-slate-100 bg-white py-3.5">
-          <div className="animate-marquee items-center gap-10 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
-            {[...HERO_MARQUEE_ITEMS, ...HERO_MARQUEE_ITEMS].map((item, idx) => (
-              <span key={idx} className="inline-flex items-center gap-3 whitespace-nowrap">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#8F471F]" />
-                <span>{item}</span>
-              </span>
-            ))}
+          <div className="mt-6 md:mt-9 w-full overflow-hidden">
+            <img
+              src="/images/hero-bakery-editorial.jpg"
+              alt="Commercial bakery with stainless-steel multi-deck oven, copper exhaust hood, and arched windows"
+              className="block h-[200px] md:h-[400px] lg:h-[540px] w-full object-cover object-center"
+            />
           </div>
         </div>
       </section>
 
-      {/* 2. SHOP BY EQUIPMENT CATEGORY (2-col mobile, 4x2 grid tablet/desktop) */}
-      <section className="border-b border-slate-100 bg-white py-6 sm:py-9">
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-14 space-y-4 sm:space-y-5">
+      {/* 2. SHOP BY EQUIPMENT CATEGORY */}
+      <section className="border-b border-[#E5E2DC] bg-[#F5F4F0] py-8 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-[1280px] px-[12px] sm:px-6 lg:px-8 space-y-6 sm:space-y-12">
           <Reveal>
-            <div className="text-center">
-              <h2 className="text-xl font-extrabold uppercase tracking-tight text-[#13233A] sm:text-2xl md:text-3xl">
-                SHOP BY EQUIPMENT CATEGORY
+            <div className="mx-auto max-w-[650px] text-center">
+              <p
+                className="text-[9.5px] sm:text-[11px] font-medium uppercase text-[#806A45]"
+                style={{
+                  fontFamily: "var(--font-inter), sans-serif",
+                  letterSpacing: "1px",
+                }}
+              >
+                EQUIPMENT TAXONOMY
+              </p>
+              <h2
+                className="mt-2 sm:mt-3 text-[24px] sm:text-[36px] lg:text-[40px] font-semibold text-[#171717] leading-[1.15]"
+                style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+              >
+                Shop by Equipment Category
               </h2>
+              <p
+                className="mx-auto mt-2 sm:mt-3.5 max-w-[650px] text-[12px] sm:text-[16px] font-normal leading-[1.5] sm:leading-[1.6] text-[#626262]"
+                style={{ fontFamily: "var(--font-inter), sans-serif" }}
+              >
+                Eight specialized fabrication lines engineered for bakeries, patisseries, and commercial kitchens.
+              </p>
             </div>
           </Reveal>
 
@@ -360,14 +381,32 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* 2B. TOP SELLING PRODUCTS (7:10 Carousel: 2 mobile, 3-4 iPad, 4 desktop, total 15) */}
-      <section className="border-b border-slate-100 bg-white py-6 sm:py-9">
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-14 space-y-4 sm:space-y-5">
+      {/* 2B. TOP SELLING PRODUCTS */}
+      <section className="border-b border-[#E5E2DC] bg-[#FAF9F6] py-8 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-[1280px] px-[12px] sm:px-6 lg:px-8 space-y-5 sm:space-y-10">
           <Reveal>
-            <div className="text-center">
-              <h2 className="text-xl font-extrabold uppercase tracking-tight text-[#13233A] sm:text-2xl md:text-3xl">
-                TOP SELLING PRODUCTS
+            <div className="mx-auto max-w-[680px] text-center">
+              <p
+                className="text-[9.5px] sm:text-[11px] font-medium uppercase text-[#806A45]"
+                style={{
+                  fontFamily: "var(--font-inter), sans-serif",
+                  letterSpacing: "1px",
+                }}
+              >
+                BESTSELLING MACHINERY
+              </p>
+              <h2
+                className="mt-2 sm:mt-3 text-[24px] sm:text-[36px] lg:text-[40px] font-semibold text-[#171717] leading-[1.15]"
+                style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+              >
+                Top Selling Products
               </h2>
+              <p
+                className="mx-auto mt-2 sm:mt-3.5 max-w-[680px] text-[12px] sm:text-[16px] font-normal leading-[1.5] sm:leading-[1.6] text-[#626262]"
+                style={{ fontFamily: "var(--font-inter), sans-serif" }}
+              >
+                Fifteen high-demand commercial units stocked for rapid dispatch across India and export markets.
+              </p>
             </div>
           </Reveal>
 
@@ -375,37 +414,53 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* 2C. WIDE EDITORIAL STUDIO SHOWCASE BANNER (Sample-Inspired, Responsive) */}
-      <section className="border-b border-slate-100 bg-white py-6 sm:py-8">
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-14">
-          <div className="relative h-[250px] w-full overflow-hidden border border-slate-200/80 bg-[#F7F7F5] sm:h-[340px] md:h-[400px] lg:h-[460px]">
-            <img
-              src="/images/banners/studio-showcase-banner.jpg"
-              alt="Hind Kitchen World — Commercial Kitchen & Bakery Equipment"
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover object-center"
-            />
-            <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
-              <div className="px-2 py-2">
-                <p
-                  className="text-xl font-semibold italic tracking-tight text-[#8F471F] sm:text-4xl lg:text-5xl"
-                  style={{ fontFamily: "var(--font-display), serif" }}
-                >
-                  Hind Kitchen World
-                </p>
-                <p className="mt-0.5 text-xs font-medium tracking-wide text-[#13233A] sm:text-xl lg:text-2xl">
-                  Built For Every Kitchen
-                </p>
-                <Link
-                  href="/shop"
-                  className="mt-2.5 inline-flex items-center justify-center rounded-md bg-[#13233A] px-5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-sm transition-colors hover:bg-[#8F471F] sm:mt-4 sm:px-7 sm:py-2.5 sm:text-xs"
-                >
-                  SHOP NOW
-                </Link>
-              </div>
-            </div>
-          </div>
+      {/* 2C. THE STUDIO SHOWROOM — FULL-WIDTH EDITORIAL OVERLAY */}
+      <section
+        className="relative flex min-h-[320px] w-full flex-col items-center justify-center overflow-hidden px-5 py-10 text-center md:min-h-[480px] md:px-6 md:py-14 lg:min-h-[580px]"
+        style={{
+          backgroundImage: "url('/images/banners/studio-showcase-banner.jpg')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{ backgroundColor: "rgba(0, 55, 39, 0.78)" }}
+        />
+
+        <div className="relative z-10 flex w-full max-w-[900px] flex-col items-center text-center">
+          <p
+            className="text-[10px] md:text-[12px] font-semibold uppercase tracking-[1px] text-white"
+            style={{ fontFamily: "var(--font-mono), ui-monospace, monospace" }}
+          >
+            THE STUDIO SHOWROOM
+          </p>
+
+          <h2
+            className="mt-3 md:mt-[32px] max-w-[750px] text-[26px] font-semibold leading-[1.08] text-white md:text-[40px] lg:text-[52px]"
+            style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+          >
+            Engineered for Live Service
+            <br />
+            &amp; High-Output Bakeries
+          </h2>
+
+          <p
+            className="mt-3 md:mt-[30px] max-w-[850px] text-[13px] font-normal leading-[1.6] md:leading-[1.7] text-[#F4F4F0] md:text-[19px]"
+            style={{ fontFamily: "var(--font-inter), sans-serif" }}
+          >
+            Test our deck ovens, spiral mixers, and brass-valve ranges in person before specifying your floor plan.
+          </p>
+
+          <Link
+            href="/products"
+            className="mt-5 md:mt-[32px] inline-flex h-[44px] md:h-[66px] items-center justify-center gap-2.5 md:gap-3 rounded-[2px] bg-white px-7 md:px-[40px] text-[13px] md:text-[16px] font-semibold text-[#003927] transition-colors hover:bg-[#F5F4F0]"
+            style={{ fontFamily: "var(--font-inter), sans-serif" }}
+          >
+            <span>SHOP NOW</span>
+            <ArrowRight className="h-4 w-4" strokeWidth={2.2} />
+          </Link>
         </div>
       </section>
 
@@ -413,162 +468,198 @@ export function HomeView() {
       <CuratedSuitesSection suites={CURATED_SUITES} />
 
       {/* 4. INDUSTRIES WE SERVE */}
-      <section className="border-b border-slate-100 bg-white py-16">
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-14 space-y-8">
-          <Reveal>
-            <div className="text-center">
-              <h2 className="text-2xl font-extrabold tracking-tight text-[#13233A] sm:text-3xl">
-                Industries We Serve
-              </h2>
-            </div>
-          </Reveal>
+      <section className="w-full bg-[#F5F4F0] pt-14 pb-14 lg:pt-[80px] lg:pb-[75px]">
+        <div className="mx-auto w-full max-w-[1520px] px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <p
+              className="text-[12px] font-medium uppercase tracking-[1px] text-[#806A45]"
+              style={{ fontFamily: "var(--font-mono), ui-monospace, monospace" }}
+            >
+              SECTORS
+            </p>
+            <h2
+              className="mt-3 text-[32px] font-semibold leading-[1.15] text-[#171717] lg:text-[42px]"
+              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            >
+              Industries We Serve
+            </h2>
+          </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
-            {INDUSTRIES.map((ind, idx) => {
+          <div className="mt-9 grid grid-cols-2 gap-4 sm:gap-[20px] md:grid-cols-3 lg:mt-[55px] lg:grid-cols-6">
+            {INDUSTRIES.map((ind) => {
               const Icon = ind.icon;
               return (
-                <Reveal key={ind.title} delay={idx * 60}>
-                  <Link
-                    href="/industries"
-                    className="group flex h-full flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#13233A]/40 hover:shadow-md"
+                <Link
+                  key={ind.title}
+                  href="/industries"
+                  className="flex h-[145px] flex-col items-center justify-center rounded-[2px] border border-[#D2D0C9] bg-white p-4 text-center transition-colors hover:border-[#806A45] sm:p-[24px] md:h-[164px]"
+                >
+                  <Icon className="h-[28px] w-[28px] shrink-0 text-[#00452F]" strokeWidth={2.5} />
+                  <h3
+                    className="mt-[16px] text-[15px] font-medium leading-[1.5] text-[#171717] sm:text-[17px] lg:text-[19px]"
+                    style={{ fontFamily: "var(--font-inter), sans-serif" }}
                   >
-                    <div>
-                      <div className="mb-4 flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-[#13233A] transition-colors group-hover:border-[#8F471F] group-hover:text-[#8F471F]">
-                        <Icon className="h-4 w-4" />
-                      </div>
-                      <h3 className="text-sm font-bold text-[#13233A]">{ind.title}</h3>
-                      <p className="mt-2 text-[11px] text-slate-500 leading-relaxed">{ind.desc}</p>
-                    </div>
-                    <div className="mt-5 border-t border-slate-100 pt-3 text-[9px] font-bold uppercase tracking-wider text-slate-400 group-hover:text-[#8F471F]">
-                      {ind.tag}
-                    </div>
-                  </Link>
-                </Reveal>
+                    {ind.title}
+                  </h3>
+                </Link>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* 4B. CLIENT REVIEWS (CONTINUOUS MOVING MARQUEE) */}
-      <section className="overflow-hidden border-b border-slate-100 bg-white py-12 sm:py-16">
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-14">
-          <Reveal>
-            <div className="flex flex-col items-center gap-3 text-center">
-              <h2 className="text-xl font-extrabold tracking-tight text-[#13233A] sm:text-2xl lg:text-3xl">
-                Trusted by Commercial Kitchens
-              </h2>
-              <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#13233A]">
-                <span className="flex items-center gap-0.5 text-amber-500">
-                  {[0, 1, 2, 3, 4].map((n) => (
-                    <Star key={n} className="h-3.5 w-3.5 fill-current" />
-                  ))}
-                </span>
-                <span>4.9 / 5 Rating &bull; 1,800+ Kitchens</span>
-              </div>
+      {/* 4B. CLIENT TESTIMONIALS */}
+      <section className="w-full overflow-hidden bg-[#FAF9F6] py-16 md:py-20 lg:py-24">
+        <div className="mx-auto w-full px-4 text-center sm:px-6">
+          <p
+            className="text-[12px] font-medium uppercase tracking-[1px] text-[#806A45]"
+            style={{ fontFamily: "var(--font-mono), ui-monospace, monospace" }}
+          >
+            CLIENT TESTIMONIALS
+          </p>
+
+          <h2
+            className="mt-3 text-[30px] font-semibold leading-[1.15] text-[#171717] sm:text-[34px] lg:text-[42px]"
+            style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+          >
+            Trusted by Commercial Kitchens
+          </h2>
+
+          <div className="mt-5 flex justify-center">
+            <div
+              className="inline-flex items-center gap-2 rounded-[24px] border border-[#D2D0C9] bg-transparent px-[18px] py-[7px] text-[12px] text-[#171717] sm:text-[13px]"
+              style={{ fontFamily: "var(--font-mono), ui-monospace, monospace" }}
+            >
+              <Star className="h-3.5 w-3.5 fill-[#A67C35] text-[#A67C35]" />
+              <span>4.9 / 5.0 &middot; 1,800+ COMMERCIAL KITCHENS</span>
             </div>
-          </Reveal>
+          </div>
         </div>
 
-        <div className="relative mt-6 sm:mt-8 w-full overflow-hidden">
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 sm:w-14 bg-gradient-to-r from-white to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 sm:w-14 bg-gradient-to-l from-white to-transparent" />
-
-          <div className="animate-reviews-marquee items-stretch gap-4 sm:gap-5 px-4 sm:px-6">
+        <div
+          role="region"
+          aria-label="Client testimonials carousel"
+          className="mt-10 w-full overflow-hidden pb-2 lg:mt-14"
+        >
+          <div className="animate-reviews-marquee items-stretch gap-5 pr-5 sm:gap-[30px] sm:pr-[30px]">
             {[...CLIENT_REVIEWS, ...CLIENT_REVIEWS].map((rev, idx) => (
-              <div
+              <article
                 key={`${rev.name}-${idx}`}
-                className="flex w-[275px] sm:w-[320px] lg:w-[345px] shrink-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition-all duration-300 hover:border-[#13233A]/35 hover:shadow-md"
+                aria-hidden={idx >= CLIENT_REVIEWS.length ? true : undefined}
+                className="flex min-h-[240px] w-[calc(100vw-48px)] max-w-[400px] shrink-0 flex-col justify-between rounded-[2px] border border-[#D2D0C9] bg-white p-[22px] lg:h-[263px] lg:w-[400px] lg:p-[30px]"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center gap-0.5 text-amber-500">
-                    {[0, 1, 2, 3, 4].map((n) => (
-                      <Star key={n} className="h-3.5 w-3.5 fill-current" />
-                    ))}
-                  </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    &ldquo;{rev.quote}&rdquo;
-                  </p>
-                </div>
+                <p
+                  className="line-clamp-4 text-left text-[15px] font-normal leading-[1.7] text-[#626262] lg:text-[17px] lg:leading-[1.75]"
+                  style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                >
+                  &ldquo;{rev.quote}&rdquo;
+                </p>
 
-                <div className="mt-5 space-y-2.5 border-t border-slate-100 pt-3.5">
-                  <span className="inline-block rounded bg-orange-50 px-2 py-0.5 text-[10px] font-bold text-[#8F471F]">
-                    {rev.equipment}
-                  </span>
-                  <div>
-                    <div className="text-xs font-extrabold text-[#13233A]">{rev.name}</div>
-                    <div className="text-[11px] text-slate-500">{rev.company}</div>
+                <div className="mt-[20px] border-t border-[#D8D6D0] pt-[14px] text-left">
+                  <div
+                    className="text-[17px] font-medium text-[#171717] lg:text-[19px]"
+                    style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                  >
+                    {rev.name}
+                  </div>
+                  <div
+                    className="mt-1 text-[12px] font-medium uppercase tracking-[0.5px] text-[#806A45]"
+                    style={{ fontFamily: "var(--font-mono), ui-monospace, monospace" }}
+                  >
+                    {rev.company.replace(/,\s*/g, " · ")}
                   </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
       {/* 9. PROJECT GALLERY */}
-      <section className="border-b border-slate-100 bg-white py-14">
-        <div className="w-full px-2 sm:px-3 space-y-6">
-          <Reveal>
-            <div className="flex flex-col items-center gap-2 text-center px-2">
-              <h2 className="text-2xl font-extrabold tracking-tight text-[#13233A] sm:text-3xl">
-                Project Gallery
-              </h2>
+      <section className="w-full bg-[#F5F4F0] py-16 md:py-20 lg:py-24">
+        <div className="mx-auto w-full max-w-[1520px] px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <p
+              className="text-[12px] font-medium uppercase tracking-[1px] text-[#806A45]"
+              style={{ fontFamily: "var(--font-mono), ui-monospace, monospace" }}
+            >
+              COMMISSIONED SITES
+            </p>
+            <h2
+              className="mt-3 text-[32px] font-semibold leading-[1.15] text-[#171717] lg:text-[42px]"
+              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            >
+              Project Gallery
+            </h2>
+            <div className="mt-4 flex justify-center">
               <Link
                 href="/gallery"
-                className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#8F471F] hover:underline"
+                className="group inline-flex items-center gap-2 text-[15px] font-medium text-[#00452F] transition-opacity hover:opacity-80 sm:text-[16px]"
+                style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
-                <span>View Full Gallery (40 Photos)</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <span>Request Full Installation Portfolio</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                  strokeWidth={2}
+                />
               </Link>
             </div>
-          </Reveal>
+          </div>
 
-          <div className="columns-2 md:columns-4 gap-2 space-y-2">
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:gap-[20px] lg:mt-[60px] lg:grid-cols-4 lg:auto-rows-[110px]">
             {[
               {
                 alt: "3-burner commercial range live flame test",
                 image: "/images/gallery/factory-3.jpg",
+                gridClass: "lg:col-start-1 lg:row-start-1 lg:row-span-2",
               },
               {
                 alt: "Hind Commercial Kitchen Solutions refrigerated display counter",
                 image: "/images/gallery/factory-9.jpg",
+                gridClass: "lg:col-start-2 lg:row-start-1 lg:row-span-2",
               },
               {
                 alt: "Stainless steel buffet and bain-marie service line",
                 image: "/images/gallery/factory-10.jpg",
+                gridClass: "lg:col-start-3 lg:row-start-1 lg:row-span-3",
               },
               {
                 alt: "Curved glass LED illuminated bakery display counters",
                 image: "/images/gallery/factory-23.jpg",
+                gridClass: "lg:col-start-4 lg:row-start-1 lg:row-span-3",
               },
               {
                 alt: "Commercial rotary rack bakery oven",
                 image: "/images/gallery/factory-5.jpg",
+                gridClass: "lg:col-start-1 lg:row-start-3 lg:row-span-2",
               },
               {
                 alt: "Full commercial kitchen setup with exhaust hood and storage racks",
                 image: "/images/gallery/factory-29.jpg",
+                gridClass: "lg:col-start-2 lg:row-start-3 lg:row-span-2",
               },
               {
                 alt: "3-burner heavy-duty Chinese wok range",
                 image: "/images/gallery/factory-6.jpg",
+                gridClass: "lg:col-start-3 lg:row-start-4 lg:row-span-2",
               },
               {
                 alt: "Fresh Juice Point stainless steel glass display counter",
                 image: "/images/gallery/factory-40.jpg",
+                gridClass: "lg:col-start-4 lg:row-start-4 lg:row-span-2",
               },
             ].map((shot) => (
               <Link
                 key={shot.image}
                 href="/gallery"
-                className="group block w-full break-inside-avoid overflow-hidden bg-slate-100 transition-opacity duration-300 hover:opacity-95"
+                className={`group block h-[170px] w-full overflow-hidden rounded-[2px] bg-[#E8E6E0] sm:h-[220px] md:h-[260px] lg:h-auto ${shot.gridClass}`}
               >
                 <img
                   src={shot.image}
                   alt={shot.alt}
                   loading="lazy"
-                  className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]"
+                  decoding="async"
+                  className="h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.02]"
                 />
               </Link>
             ))}
@@ -577,46 +668,68 @@ export function HomeView() {
       </section>
 
       {/* 10. HOW WE WORK */}
-      <section className="border-b border-slate-100 bg-white py-16">
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-14 space-y-8">
-          <Reveal>
-            <div className="mx-auto max-w-2xl text-center space-y-2">
-              <h2 className="text-2xl font-extrabold uppercase tracking-tight text-[#13233A] sm:text-3xl">
-                How We Work
-              </h2>
-            </div>
-          </Reveal>
+      <section className="w-full bg-[#FAF9F6] py-16 md:py-20 lg:py-24">
+        <div className="mx-auto w-full max-w-[1520px] px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <p
+              className="text-[12px] font-medium uppercase tracking-[1px] text-[#806A45]"
+              style={{ fontFamily: "var(--font-mono), ui-monospace, monospace" }}
+            >
+              COMMISSIONING PROCESS
+            </p>
+            <h2
+              className="mt-3 text-[32px] font-semibold leading-[1.15] text-[#171717] lg:text-[42px]"
+              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            >
+              How We Work
+            </h2>
+          </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:gap-[30px] md:grid-cols-2 lg:mt-[58px] lg:grid-cols-4">
             {[
               {
                 step: "01",
-                title: "Requirements",
-                desc: "Share your menu, capacity, and kitchen floor plan with our engineering team.",
+                title: "Site & Menu Audit",
+                desc: "We review your daily output targets, utility loads, and floor dimensions to size every oven and prep station.",
               },
               {
                 step: "02",
-                title: "Planning",
-                desc: "We finalize equipment sizing, MEP/ventilation alignment, and fabrication drawings.",
+                title: "CAD & MEP Blueprint",
+                desc: "Receive 2D/3D equipment layouts with exact electrical, gas, drainage, and exhaust hood coordinates.",
               },
               {
                 step: "03",
-                title: "Manufacturing",
-                desc: "Fabricated in-house in Hyderabad with AISI-304 stainless steel and rigorous testing.",
+                title: "Precision Fabrication",
+                desc: "Laser-cut 16-gauge SS-304 assembly, TIG-welded seams, and 72-hour thermal burn-in testing on our floor.",
               },
               {
                 step: "04",
-                title: "Delivery",
-                desc: "Timely dispatch, installation support, and after-sales service across South India.",
+                title: "On-Site Commissioning",
+                desc: "Factory engineers install, calibrate burners and PID controllers, and train your culinary brigade.",
               },
             ].map((item) => (
               <div
                 key={item.step}
-                className="rounded-xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#13233A]/35 hover:shadow-md"
+                className="flex h-full flex-col rounded-[2px] border border-[#D2D0C9] bg-white p-[26px] text-left md:p-8 lg:min-h-[385px] lg:p-[40px]"
               >
-                <div className="text-2xl font-extrabold text-slate-200">{item.step}</div>
-                <h3 className="mt-3 text-base font-bold text-[#13233A]">{item.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">{item.desc}</p>
+                <div
+                  className="mb-[24px] text-[38px] font-semibold leading-none text-[#8A601C] lg:text-[44px]"
+                  style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+                >
+                  {item.step}
+                </div>
+                <h3
+                  className="mb-[18px] text-[26px] font-semibold leading-[1.3] text-[#171717] lg:text-[30px]"
+                  style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+                >
+                  {item.title}
+                </h3>
+                <p
+                  className="text-[15px] font-normal leading-[1.75] text-[#626262] lg:text-[17px]"
+                  style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                >
+                  {item.desc}
+                </p>
               </div>
             ))}
           </div>
@@ -624,54 +737,78 @@ export function HomeView() {
       </section>
 
       {/* 5. THE MANUFACTURING ADVANTAGE */}
-      <section className="border-b border-slate-100 bg-white py-12 sm:py-16">
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-14 space-y-6">
-          <Reveal>
-            <div className="text-center">
-              <h2 className="text-2xl font-extrabold tracking-tight text-[#13233A] sm:text-3xl">
-                The Manufacturing Advantage
-              </h2>
-            </div>
-          </Reveal>
+      <section className="w-full bg-[#F5F4F0] py-16 md:py-20 lg:py-24">
+        <div className="mx-auto w-full max-w-[1520px] px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <p
+              className="text-[12px] font-medium uppercase tracking-[1px] text-[#806A45]"
+              style={{ fontFamily: "var(--font-mono), ui-monospace, monospace" }}
+            >
+              FACTORY STANDARDS
+            </p>
+            <h2
+              className="mt-3 text-[32px] font-semibold leading-[1.15] text-[#171717] lg:text-[42px]"
+              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            >
+              The Manufacturing Advantage
+            </h2>
+          </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {ADVANTAGES.map((adv, idx) => (
-              <Reveal key={adv.num} delay={idx * 75}>
-                <div className="flex h-full flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#13233A]/35 hover:shadow-md">
-                  <div>
-                    <div className="text-2xl font-extrabold text-slate-200">{adv.num}</div>
-                    <h3 className="mt-3 text-base font-bold text-[#13233A]">{adv.title}</h3>
-                    <p className="mt-2 text-xs text-slate-600 leading-relaxed">{adv.desc}</p>
-                  </div>
-                  <div className="mt-6 flex items-center gap-1.5 border-t border-slate-100 pt-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                    {adv.num === "01" && <Factory className="h-3.5 w-3.5 text-[#8F471F]" />}
-                    {adv.num === "02" && <Cpu className="h-3.5 w-3.5 text-[#8F471F]" />}
-                    {adv.num === "03" && <ShieldCheck className="h-3.5 w-3.5 text-[#8F471F]" />}
-                    {adv.num === "04" && <CheckCircle2 className="h-3.5 w-3.5 text-[#8F471F]" />}
-                    <span>{adv.tag}</span>
-                  </div>
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:gap-[30px] md:grid-cols-2 lg:mt-[58px] lg:grid-cols-4">
+            {ADVANTAGES.map((adv) => (
+              <div
+                key={adv.label}
+                className="flex h-full flex-col rounded-[2px] border border-[#D2D0C9] bg-white p-[26px] text-left md:p-8 lg:min-h-[342px] lg:p-[40px]"
+              >
+                <div
+                  className="mb-[24px] text-[11px] font-medium uppercase tracking-[0.5px] text-[#806A45] lg:text-[12px]"
+                  style={{ fontFamily: "var(--font-mono), ui-monospace, monospace" }}
+                >
+                  {adv.label}
                 </div>
-              </Reveal>
+                <h3
+                  className="mb-[18px] text-[25px] font-semibold leading-[1.35] text-[#171717] lg:text-[29px]"
+                  style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+                >
+                  {adv.title}
+                </h3>
+                <p
+                  className="text-[15px] font-normal leading-[1.75] text-[#626262] lg:text-[17px]"
+                  style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                >
+                  {adv.desc}
+                </p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* 6. FREQUENTLY ASKED QUESTIONS */}
-      <section className="border-b border-slate-100 bg-white py-12 sm:py-16">
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-14 space-y-10">
-          <Reveal>
-            <div className="mx-auto max-w-2xl text-center space-y-2">
-              <h2 className="text-2xl font-extrabold uppercase tracking-tight text-[#13233A] sm:text-3xl">
-                FREQUENTLY ASKED QUESTIONS
-              </h2>
-              <p className="text-xs text-slate-500 leading-relaxed sm:text-sm">
-                Everything you need to know about our Hyderabad manufacturing, South India delivery, custom sizing, and warranty.
-              </p>
-            </div>
-          </Reveal>
+      <section className="w-full bg-[#FAF9F6] py-16 md:py-20 lg:py-24">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[680px] text-center">
+            <p
+              className="text-[12px] font-medium uppercase tracking-[1px] text-[#806A45]"
+              style={{ fontFamily: "var(--font-mono), ui-monospace, monospace" }}
+            >
+              TECHNICAL &amp; LOGISTICS
+            </p>
+            <h2
+              className="mt-3 text-[32px] font-semibold leading-[1.15] text-[#171717] lg:text-[42px]"
+              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            >
+              Frequently Asked Questions
+            </h2>
+            <p
+              className="mt-3.5 text-[15px] font-normal leading-[1.6] text-[#626262] md:text-[16px]"
+              style={{ fontFamily: "var(--font-inter), sans-serif" }}
+            >
+              Everything you need to know about our Hyderabad manufacturing, South India delivery, custom sizing, and warranty.
+            </p>
+          </div>
 
-          <div className="mx-auto max-w-3xl divide-y divide-slate-200 border-y border-slate-200">
+          <div className="mx-auto mt-10 max-w-[880px] divide-y divide-[#D8D6D0] rounded-[2px] border border-[#D2D0C9] bg-white lg:mt-[52px]">
             {[
               {
                 q: "Do you manufacture all equipment in-house in Hyderabad?",
@@ -690,14 +827,20 @@ export function HomeView() {
                 a: "All equipment includes a manufacturer warranty on fabrication and components, backed by dedicated service support across South India.",
               },
             ].map((item) => (
-              <details key={item.q} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[#13233A] transition-colors group-open:text-[#8F471F] sm:text-base">
+              <details key={item.q} className="group px-5 py-5 sm:px-8 sm:py-6">
+                <summary
+                  className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-[16px] font-medium leading-[1.4] text-[#171717] sm:text-[18px]"
+                  style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                >
                   <span>{item.q}</span>
-                  <span className="shrink-0 text-lg font-normal text-[#8F471F] transition-transform duration-200 group-open:rotate-45">
+                  <span className="shrink-0 text-[22px] font-light leading-none text-[#00452F] transition-transform duration-200 group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <p className="mt-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                <p
+                  className="mt-3.5 text-[14px] font-normal leading-[1.7] text-[#626262] sm:text-[16px]"
+                  style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                >
                   {item.a}
                 </p>
               </details>
@@ -706,39 +849,53 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* 7. TURNKEY CONSULTATION CTA BOX (PURE WHITE) */}
-      <section className="bg-white py-12 sm:py-16">
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-14">
-          <Reveal>
-            <div className="rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center shadow-sm sm:px-12">
-              <div className="mx-auto max-w-2xl space-y-4">
-                <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8F471F]">
-                  TURNKEY ENGINEERING CONSULTATION
-                </div>
-                <h2 className="text-2xl font-extrabold uppercase tracking-tight text-[#13233A] sm:text-4xl">
-                  LET&apos;S BUILD YOUR PROFESSIONAL KITCHEN.
-                </h2>
-                <p className="text-xs text-slate-600 leading-relaxed sm:text-sm">
-                  Whether you are launching a flagship restaurant or upgrading an industrial bakery line, our
-                  engineering team manufactures custom equipment built to your exact layout specifications.
-                </p>
+      {/* 7. TURNKEY CONSULTATION CTA BOX */}
+      <section className="w-full bg-[#F5F4F0] px-4 py-14 sm:px-6 md:py-20 lg:py-24">
+        <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center justify-center rounded-[2px] bg-[#003522] px-[22px] py-[55px] text-center md:px-10 md:py-14 lg:min-h-[482px] lg:px-[50px] lg:py-[70px]">
+          <p
+            className="text-[13px] font-semibold uppercase tracking-[0.8px] text-white"
+            style={{ fontFamily: "var(--font-mono), ui-monospace, monospace" }}
+          >
+            DIRECT FACTORY DESK
+          </p>
 
-                <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-6 py-3 text-[11px] font-bold uppercase tracking-[0.1em] text-[#13233A] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#13233A]"
-                  >
-                    <MessageSquare className="h-3.5 w-3.5" />
-                    <span>CONTACT ON WHATSAPP</span>
-                  </Link>
-                </div>
+          <h2
+            className="mt-6 text-[32px] font-semibold leading-[1.15] text-white md:text-[40px] lg:mt-[34px] lg:whitespace-nowrap lg:text-[52px]"
+            style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+          >
+            Turnkey Engineering Consultation
+          </h2>
 
-                <div className="pt-2 text-[11px] text-slate-400">
-                  Send your kitchen layout plan (.DWG, .PDF, or CAD sketch) for an engineering quote within 24 hours.
-                </div>
-              </div>
-            </div>
-          </Reveal>
+          <p
+            className="mt-5 max-w-[850px] text-[15px] font-normal leading-[1.7] text-[#F4F4F0] md:text-[18px] lg:mt-[24px] lg:text-[20px]"
+            style={{ fontFamily: "var(--font-inter), sans-serif" }}
+          >
+            Planning a new artisan bakery, hotel kitchen, or central commissary? Speak directly with our fabrication engineers for custom sizing and factory-direct pricing.
+          </p>
+
+          <div className="mt-8 flex w-full flex-col items-stretch justify-center gap-4 sm:w-auto sm:flex-row sm:items-center sm:gap-[20px] lg:mt-[40px]">
+            <a
+              href={`https://wa.me/918297181555?text=${encodeURIComponent(
+                "Hello Hind Kitchen World, I would like a turnkey commercial kitchen consultation."
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-[66px] items-center justify-center gap-3 rounded-[2px] bg-[#956019] px-[40px] text-[16px] font-semibold text-white transition-colors hover:bg-[#7F5114]"
+              style={{ fontFamily: "var(--font-inter), sans-serif" }}
+            >
+              <MessageSquare className="h-4 w-4 shrink-0" />
+              <span>CONTACT ON WHATSAPP</span>
+            </a>
+
+            <Link
+              href="/request-a-quote"
+              className="inline-flex h-[66px] items-center justify-center gap-3 rounded-[2px] bg-white px-[40px] text-[16px] font-semibold text-[#003522] transition-colors hover:bg-[#F5F4F0]"
+              style={{ fontFamily: "var(--font-inter), sans-serif" }}
+            >
+              <span>REQUEST B2B QUOTE</span>
+              <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2.2} />
+            </Link>
+          </div>
         </div>
       </section>
     </div>

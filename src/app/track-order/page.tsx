@@ -58,7 +58,7 @@ export default function TrackOrderPage() {
             <div>
               <div className="text-xs font-semibold uppercase text-slate-500">Order &amp; Docket</div>
               <div className="text-xl font-bold text-slate-900">
-                {order.id} &bull; <span className="text-orange-700">{order.trackingNumber}</span>
+                {order.id} &bull; <span className="text-zinc-900">{order.trackingNumber}</span>
               </div>
               <div className="text-xs text-slate-500 mt-0.5">Destination: {order.shippingAddress}</div>
             </div>

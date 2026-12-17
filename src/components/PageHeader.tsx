@@ -20,22 +20,25 @@ export function PageHeader({
   action?: React.ReactNode;
 }) {
   return (
-    <section className="border-b border-slate-200 bg-white">
-      <div className="w-full px-4 py-6 sm:py-8 sm:px-8 lg:px-12 xl:px-14">
+    <section className="border-b border-[#D2D0C9] bg-[#FAF9F6]">
+      <div className="mx-auto w-full max-w-[1280px] px-4 py-8 sm:px-6 sm:py-11 lg:px-8">
         {crumbs && crumbs.length > 0 && (
-          <nav className="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
-            <Link href="/home" className="hover:text-slate-900">
+          <nav
+            className="mb-3 flex flex-wrap items-center gap-1.5 text-[11px] uppercase tracking-[0.8px] text-[#626262]"
+            style={{ fontFamily: "var(--font-mono), ui-monospace, monospace" }}
+          >
+            <Link href="/home" className="transition-colors hover:text-[#003522]">
               Home
             </Link>
             {crumbs.map((c, idx) => (
               <span key={idx} className="flex items-center gap-1.5">
-                <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+                <ChevronRight className="h-3.5 w-3.5 text-[#806A45]" />
                 {c.href ? (
-                  <Link href={c.href} className="hover:text-slate-900">
+                  <Link href={c.href} className="transition-colors hover:text-[#003522]">
                     {c.label}
                   </Link>
                 ) : (
-                  <span className="font-medium text-slate-800">{c.label}</span>
+                  <span className="font-semibold text-[#171717]">{c.label}</span>
                 )}
               </span>
             ))}
@@ -44,13 +47,26 @@ export function PageHeader({
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             {badge && (
-              <span className="mb-2 inline-block rounded-full bg-orange-100 px-3 py-0.5 text-xs font-semibold text-orange-800">
+              <span
+                className="mb-2.5 inline-flex items-center rounded-[2px] border border-[#D2D0C9] bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[1px] text-[#806A45]"
+                style={{ fontFamily: "var(--font-mono), ui-monospace, monospace" }}
+              >
                 {badge}
               </span>
             )}
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{title}</h1>
+            <h1
+              className="text-[28px] font-semibold tracking-tight text-[#171717] sm:text-[36px] lg:text-[42px] leading-[1.12]"
+              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            >
+              {title}
+            </h1>
             {description && (
-              <p className="mt-2 max-w-2xl text-sm text-slate-600 leading-relaxed">{description}</p>
+              <p
+                className="mt-2.5 max-w-2xl text-[14px] sm:text-[15px] text-[#626262] leading-[1.6]"
+                style={{ fontFamily: "var(--font-inter), sans-serif" }}
+              >
+                {description}
+              </p>
             )}
           </div>
           {action && <div className="shrink-0">{action}</div>}

@@ -47,7 +47,7 @@ const SECTORS_SERVED = [
 
 export default function AboutUsPage() {
   return (
-    <div className="bg-white text-[#13233A]">
+    <div className="bg-[#FAF9F6] text-[#171717]">
       <PageHeader
         badge="HIND COMMERCIAL KITCHEN EQUIPMENT • HYDERABAD"
         title="About Hind Kitchen World"
@@ -55,22 +55,28 @@ export default function AboutUsPage() {
         crumbs={[{ label: "About Us" }]}
       />
 
-      <div className="w-full px-4 py-8 sm:px-8 sm:py-12 lg:px-12 xl:px-14 space-y-10 sm:space-y-12">
+      <div className="mx-auto w-full max-w-[1280px] px-4 py-10 sm:px-6 sm:py-12 lg:px-8 space-y-10 sm:space-y-12">
         {/* Company Overview + Founder Profile */}
-        <section className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-stretch">
+        <section className="grid gap-6 sm:gap-8 rounded-[2px] border border-[#D2D0C9] bg-white p-6 sm:p-8 lg:p-10 lg:grid-cols-12 lg:items-stretch">
           <div className="order-2 lg:order-1 lg:col-span-7 flex flex-col justify-center space-y-4">
             <div>
-              <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8F471F]">
+              <div
+                className="text-[11px] font-medium uppercase tracking-[1px] text-[#806A45]"
+                style={{ fontFamily: "var(--font-mono), ui-monospace, monospace" }}
+              >
                 OUR COMPANY
               </div>
-              <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#13233A] sm:text-3xl leading-tight">
+              <h2
+                className="mt-2 text-[24px] font-semibold tracking-tight text-[#171717] sm:text-[32px] leading-[1.2]"
+                style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+              >
                 Precision Commercial Kitchen Equipment Manufacturer in Hyderabad
               </h2>
             </div>
 
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Based in Balanagar, Hyderabad (Telangana),{" "}
-              <span className="font-semibold text-[#13233A]">Hind Commercial Kitchen Equipment</span>{" "}
+              <span className="font-semibold text-[#18181B]">Hind Commercial Kitchen Equipment</span>{" "}
               manufactures and supplies stainless steel commercial kitchen machinery—from Chinese
               and Indian burners, hot plates, and idly machines to deck ovens, tilting braising
               pans, pastry chillers, food display counters, sinks, and exhaust systems.
@@ -107,33 +113,39 @@ export default function AboutUsPage() {
             <div className="p-4 sm:p-6 flex items-center justify-center">
               <img
                 src="/images/founder-profile.jpg"
-                alt="Founder — Hind Commercial Kitchen Equipment"
-                className="h-64 w-64 sm:h-72 sm:w-72 rounded-2xl object-cover object-top"
+                alt="Mirza Ali Baig — Founder, Hind Kitchen World"
+                className="h-64 w-64 sm:h-72 sm:w-72 rounded-[2px] border border-[#D2D0C9] object-cover object-top"
               />
             </div>
             <div className="px-5 pb-5 sm:px-6 sm:pb-6 space-y-3 text-center lg:text-left">
               <div>
-                <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8F471F]">
-                  LEADERSHIP &amp; ENGINEERING
+                <div
+                  className="text-[10px] font-medium uppercase tracking-[1px] text-[#806A45]"
+                  style={{ fontFamily: "var(--font-mono), ui-monospace, monospace" }}
+                >
+                  FOUNDER &amp; LEADERSHIP
                 </div>
-                <h3 className="mt-1 text-lg font-extrabold text-[#13233A]">
-                  Hind Commercial Kitchen Equipment
+                <h3
+                  className="mt-1 text-[22px] font-semibold text-[#171717]"
+                  style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+                >
+                  Mirza Ali Baig
                 </h3>
-                <p className="mt-0.5 text-xs text-slate-500">
-                  Direct Manufacturer • Balanagar, Hyderabad, Telangana - 18
+                <p className="mt-0.5 text-xs text-[#626262]">
+                  Founder, Hind Kitchen World &bull; Balanagar, Hyderabad, Telangana - 18
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-semibold text-slate-700">
                 <a
                   href="tel:+918297181555"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 hover:border-[#13233A] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 hover:border-[#18181B] transition-colors"
                 >
-                  <Phone className="h-3.5 w-3.5 text-[#8F471F]" />
+                  <Phone className="h-3.5 w-3.5 text-[#18181B]" />
                   <span>+91 82971 81555</span>
                 </a>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#13233A] px-3.5 py-2 text-white hover:bg-[#8F471F] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#18181B] px-3.5 py-2 text-white hover:bg-[#18181B] transition-colors"
                 >
                   <MapPin className="h-3.5 w-3.5" />
                   <span>Contact Us</span>
@@ -150,12 +162,12 @@ export default function AboutUsPage() {
             return (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 transition-all hover:border-[#13233A]/35 hover:shadow-sm"
+                className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 transition-all hover:border-[#18181B]/35 hover:shadow-sm"
               >
-                <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-[#8F471F]">
+                <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-[#18181B]">
                   <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                 </div>
-                <div className="text-lg sm:text-xl font-extrabold tracking-tight text-[#13233A]">
+                <div className="text-lg sm:text-xl font-extrabold tracking-tight text-[#18181B]">
                   {stat.value}
                 </div>
                 <div className="mt-1 text-xs font-bold text-slate-700">{stat.label}</div>

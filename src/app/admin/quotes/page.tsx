@@ -21,7 +21,7 @@ export default function AdminQuotesPage() {
           <div key={q.id} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <span className="font-mono text-xs font-bold text-orange-700">{q.id}</span>
+                <span className="font-mono text-xs font-bold text-zinc-900">{q.id}</span>
                 <h2 className="text-base font-bold text-slate-900">
                   {q.company} — {q.projectType}
                 </h2>

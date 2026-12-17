@@ -34,7 +34,7 @@ export default function AdminOverviewPage() {
               href={kpi.href}
               className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-orange-500 transition-colors"
             >
-              <Icon className="h-5 w-5 text-orange-600 mb-2" />
+              <Icon className="h-5 w-5 text-zinc-900 mb-2" />
               <div className="text-xl font-bold text-slate-900">{kpi.value}</div>
               <div className="text-xs font-semibold text-slate-700 mt-0.5">{kpi.label}</div>
               <div className="text-[11px] text-slate-500">{kpi.sub}</div>
@@ -47,7 +47,7 @@ export default function AdminOverviewPage() {
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold text-slate-900">Recent Commercial Orders</h2>
-            <Link href="/admin/orders" className="text-xs font-semibold text-orange-700 hover:underline">
+            <Link href="/admin/orders" className="text-xs font-semibold text-zinc-900 hover:underline">
               View All
             </Link>
           </div>
@@ -67,7 +67,7 @@ export default function AdminOverviewPage() {
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold text-slate-900">Low Stock &amp; Made-to-Order SKUs</h2>
-            <Link href="/admin/inventory" className="text-xs font-semibold text-orange-700 hover:underline">
+            <Link href="/admin/inventory" className="text-xs font-semibold text-zinc-900 hover:underline">
               Inventory
             </Link>
           </div>

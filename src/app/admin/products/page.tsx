@@ -283,7 +283,7 @@ export default function AdminProductsPage() {
           <button
             type="button"
             onClick={openAddModal}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#13233A] px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#18181B] px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-slate-800"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add Product</span>
@@ -344,7 +344,7 @@ export default function AdminProductsPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter by SKU, name, or category..."
-              className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm focus:border-[#13233A] focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm focus:border-[#18181B] focus:outline-none"
             />
           </div>
           <span className="text-xs font-medium text-slate-500">
@@ -382,7 +382,7 @@ export default function AdminProductsPage() {
                   </td>
                   <td className="px-3 py-3 font-semibold text-slate-900">
                     <div className="flex items-center gap-2">
-                      <Link href={`/products/${p.slug}`} className="hover:text-orange-700">
+                      <Link href={`/products/${p.slug}`} className="hover:text-zinc-900">
                         {p.name}
                       </Link>
                       {p.isCustom && (
@@ -411,14 +411,14 @@ export default function AdminProductsPage() {
                       <button
                         type="button"
                         onClick={() => openEditModal(p)}
-                        className="inline-flex items-center gap-1 font-semibold text-[#13233A] hover:text-[#8F471F]"
+                        className="inline-flex items-center gap-1 font-semibold text-[#18181B] hover:text-[#18181B]"
                       >
                         <Pencil className="h-3 w-3" />
                         <span>Edit</span>
                       </button>
                       <Link
                         href={`/products/${p.slug}`}
-                        className="font-semibold text-[#8F471F] hover:underline"
+                        className="font-semibold text-[#18181B] hover:underline"
                       >
                         View
                       </Link>
@@ -456,7 +456,7 @@ export default function AdminProductsPage() {
           >
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
               <div>
-                <h2 className="text-base font-extrabold text-[#13233A]">
+                <h2 className="text-base font-extrabold text-[#18181B]">
                   {editingProduct ? "Edit Equipment SKU" : "Add New Equipment SKU"}
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -469,7 +469,7 @@ export default function AdminProductsPage() {
                 type="button"
                 onClick={() => setModalOpen(false)}
                 aria-label="Close modal"
-                className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-50 hover:text-[#13233A]"
+                className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-50 hover:text-[#18181B]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -484,7 +484,7 @@ export default function AdminProductsPage() {
 
               <div className="grid gap-3.5 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label className="block font-bold text-[#13233A] mb-1">
+                  <label className="block font-bold text-[#18181B] mb-1">
                     Product Name *
                   </label>
                   <input
@@ -493,16 +493,16 @@ export default function AdminProductsPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g., 4-Tray Digital Convection Oven"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#13233A] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#18181B] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-[#13233A] mb-1">Category *</label>
+                  <label className="block font-bold text-[#18181B] mb-1">Category *</label>
                   <select
                     value={categorySlug}
                     onChange={(e) => handleCategoryChange(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs focus:border-[#13233A] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs focus:border-[#18181B] focus:outline-none"
                   >
                     {CATEGORIES.map((c) => (
                       <option key={c.slug} value={c.slug}>
@@ -513,19 +513,19 @@ export default function AdminProductsPage() {
                 </div>
 
                 <div>
-                  <label className="block font-bold text-[#13233A] mb-1">SKU Code *</label>
+                  <label className="block font-bold text-[#18181B] mb-1">SKU Code *</label>
                   <input
                     type="text"
                     required
                     value={sku}
                     onChange={(e) => setSku(e.target.value)}
                     placeholder="HKW-BK-081"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-xs uppercase focus:border-[#13233A] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-xs uppercase focus:border-[#18181B] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-[#13233A] mb-1">
+                  <label className="block font-bold text-[#18181B] mb-1">
                     Selling Price (₹) *
                   </label>
                   <input
@@ -535,12 +535,12 @@ export default function AdminProductsPage() {
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
                     placeholder="65000"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#13233A] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#18181B] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-[#13233A] mb-1">
+                  <label className="block font-bold text-[#18181B] mb-1">
                     Compare-At MRP (₹)
                   </label>
                   <input
@@ -549,16 +549,16 @@ export default function AdminProductsPage() {
                     value={compareAtPrice}
                     onChange={(e) => setCompareAtPrice(e.target.value)}
                     placeholder="78000 (optional)"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#13233A] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#18181B] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-[#13233A] mb-1">Power Type *</label>
+                  <label className="block font-bold text-[#18181B] mb-1">Power Type *</label>
                   <select
                     value={powerType}
                     onChange={(e) => setPowerType(e.target.value as typeof powerType)}
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs focus:border-[#13233A] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs focus:border-[#18181B] focus:outline-none"
                   >
                     <option value="Electric">Electric</option>
                     <option value="Gas">Gas</option>
@@ -567,7 +567,7 @@ export default function AdminProductsPage() {
                 </div>
 
                 <div>
-                  <label className="block font-bold text-[#13233A] mb-1">Availability</label>
+                  <label className="block font-bold text-[#18181B] mb-1">Availability</label>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
@@ -594,48 +594,48 @@ export default function AdminProductsPage() {
                 </div>
 
                 <div>
-                  <label className="block font-bold text-[#13233A] mb-1">Dimensions</label>
+                  <label className="block font-bold text-[#18181B] mb-1">Dimensions</label>
                   <input
                     type="text"
                     value={dimensions}
                     onChange={(e) => setDimensions(e.target.value)}
                     placeholder="1200 x 800 x 850 mm"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-xs focus:border-[#13233A] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-xs focus:border-[#18181B] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-[#13233A] mb-1">Material Grade</label>
+                  <label className="block font-bold text-[#18181B] mb-1">Material Grade</label>
                   <input
                     type="text"
                     value={material}
                     onChange={(e) => setMaterial(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#13233A] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#18181B] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-[#13233A] mb-1">Lead Time</label>
+                  <label className="block font-bold text-[#18181B] mb-1">Lead Time</label>
                   <input
                     type="text"
                     value={leadTime}
                     onChange={(e) => setLeadTime(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#13233A] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#18181B] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-[#13233A] mb-1">Warranty</label>
+                  <label className="block font-bold text-[#18181B] mb-1">Warranty</label>
                   <input
                     type="text"
                     value={warranty}
                     onChange={(e) => setWarranty(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#13233A] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#18181B] focus:outline-none"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block font-bold text-[#13233A] mb-1">
+                  <label className="block font-bold text-[#18181B] mb-1">
                     Short Description *
                   </label>
                   <textarea
@@ -644,12 +644,12 @@ export default function AdminProductsPage() {
                     value={shortDescription}
                     onChange={(e) => setShortDescription(e.target.value)}
                     placeholder="Concise commercial summary shown on Shop card and Product page..."
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#13233A] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#18181B] focus:outline-none"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block font-bold text-[#13233A] mb-1">
+                  <label className="block font-bold text-[#18181B] mb-1">
                     Key Features (one per line)
                   </label>
                   <textarea
@@ -657,23 +657,23 @@ export default function AdminProductsPage() {
                     value={featuresText}
                     onChange={(e) => setFeaturesText(e.target.value)}
                     placeholder={"Digital PID temperature controller\nHeavy-duty AISI 304 stainless steel body\nInsulated chamber with tempered glass door"}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#13233A] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#18181B] focus:outline-none"
                   />
                 </div>
 
                 {/* Shop Card Thumbnail Section */}
-                <div className="sm:col-span-2 rounded-xl border border-orange-200/80 bg-orange-50/30 p-3.5 space-y-3">
+                <div className="sm:col-span-2 rounded-xl border border-zinc-200/80 bg-zinc-100/30 p-3.5 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <label className="inline-flex items-center gap-1.5 font-bold text-[#13233A]">
-                        <ImagePlus className="h-4 w-4 text-[#8F471F]" />
+                      <label className="inline-flex items-center gap-1.5 font-bold text-[#18181B]">
+                        <ImagePlus className="h-4 w-4 text-[#18181B]" />
                         <span>Shop Card Thumbnail (shown on /shop card)</span>
                       </label>
                       <p className="text-[11px] text-slate-500 mt-0.5">
                         Primary cover image displayed on Shop cards &amp; Search results.
                       </p>
                     </div>
-                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-semibold text-[#13233A] hover:border-[#13233A]">
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-semibold text-[#18181B] hover:border-[#18181B]">
                       <Upload className="h-3.5 w-3.5" />
                       <span>Upload Thumbnail</span>
                       <input
@@ -711,7 +711,7 @@ export default function AdminProductsPage() {
                           value={thumbnailUrlInput}
                           onChange={(e) => setThumbnailUrlInput(e.target.value)}
                           placeholder="Paste thumbnail URL (e.g., /images/cat-ovens.jpg)"
-                          className="flex-1 min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs focus:border-[#13233A] focus:outline-none"
+                          className="flex-1 min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs focus:border-[#18181B] focus:outline-none"
                         />
                         <button
                           type="button"
@@ -732,7 +732,7 @@ export default function AdminProductsPage() {
                               onClick={() => setThumbnail(active ? "" : preset.src)}
                               className={`rounded-md border px-2 py-1 text-[11px] font-medium transition-colors ${
                                 active
-                                  ? "border-[#8F471F] bg-[#8F471F] text-white"
+                                  ? "border-[#18181B] bg-[#18181B] text-white"
                                   : "border-slate-200 bg-white text-slate-700 hover:border-slate-400"
                               }`}
                             >
@@ -748,11 +748,11 @@ export default function AdminProductsPage() {
                 {/* Product Gallery Images Section */}
                 <div className="sm:col-span-2 rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <label className="inline-flex items-center gap-1.5 font-bold text-[#13233A]">
-                      <ImagePlus className="h-4 w-4 text-[#8F471F]" />
+                    <label className="inline-flex items-center gap-1.5 font-bold text-[#18181B]">
+                      <ImagePlus className="h-4 w-4 text-[#18181B]" />
                       <span>Product Images (up to 6 — optional, for product page gallery)</span>
                     </label>
-                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-semibold text-[#13233A] hover:border-[#13233A]">
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-semibold text-[#18181B] hover:border-[#18181B]">
                       <Upload className="h-3.5 w-3.5" />
                       <span>Upload from Device</span>
                       <input
@@ -771,7 +771,7 @@ export default function AdminProductsPage() {
                       value={imageUrlInput}
                       onChange={(e) => setImageUrlInput(e.target.value)}
                       placeholder="Or paste image URL (e.g., /images/cat-ovens.jpg)"
-                      className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs focus:border-[#13233A] focus:outline-none"
+                      className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs focus:border-[#18181B] focus:outline-none"
                     />
                     <button
                       type="button"
@@ -796,7 +796,7 @@ export default function AdminProductsPage() {
                             onClick={() => togglePresetImage(preset.src)}
                             className={`rounded-md border px-2 py-1 text-[11px] font-medium transition-colors ${
                               active
-                                ? "border-[#13233A] bg-[#13233A] text-white"
+                                ? "border-[#18181B] bg-[#18181B] text-white"
                                 : "border-slate-200 bg-white text-slate-700 hover:border-slate-400"
                             }`}
                           >
@@ -840,7 +840,7 @@ export default function AdminProductsPage() {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#13233A] px-5 py-2 text-xs font-bold text-white hover:bg-slate-800"
+                  className="rounded-lg bg-[#18181B] px-5 py-2 text-xs font-bold text-white hover:bg-slate-800"
                 >
                   {editingProduct ? "Save Changes" : "Publish to Shop"}
                 </button>

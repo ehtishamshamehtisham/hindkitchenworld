@@ -40,7 +40,7 @@ export default function AdminOrdersPage() {
             {orders.map((order) => (
               <tr key={order.id} className="hover:bg-slate-50">
                 <td className="px-4 py-3 font-bold text-slate-900">
-                  <Link href={`/account/orders/${order.id}`} className="hover:text-orange-700">
+                  <Link href={`/account/orders/${order.id}`} className="hover:text-zinc-900">
                     {order.id}
                   </Link>
                 </td>

@@ -29,7 +29,7 @@ export default function AdminCustomersPage() {
                   </div>
                 </td>
                 <td className="px-4 py-3">
-                  <span className="rounded-full bg-orange-100 px-2.5 py-0.5 font-semibold text-orange-800">
+                  <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 font-semibold text-zinc-900">
                     {c.segment}
                   </span>
                 </td>

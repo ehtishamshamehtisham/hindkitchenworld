@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
   Check,
@@ -81,6 +82,7 @@ function buildProductGallery(product: ProductItem): GallerySlide[] {
 }
 
 export function ProductDetailClient({ product }: { product: ProductItem }) {
+  const router = useRouter();
   const { addToCart, toggleWishlist, isWishlisted } = useStore();
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
@@ -103,7 +105,9 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
   const handleAdd = () => {
     addToCart(product.id, qty);
     setAdded(true);
-    setTimeout(() => setAdded(false), 1600);
+    const msg = `Hello Hind Kitchen World, I would like to order / get a quote for ${product.name} (SKU: ${product.sku}, Qty: ${qty}).`;
+    window.open(`https://wa.me/919949656440?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    router.push("/cart");
   };
 
   return (
@@ -130,7 +134,7 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
                   aria-label={`View ${slide.label}`}
                   className={`snap-start relative h-14 w-14 sm:h-16 sm:w-16 shrink-0 overflow-hidden rounded-xl bg-white transition-all ${
                     selected
-                      ? "border-2 border-[#13233A] ring-2 ring-[#13233A]/15 opacity-100"
+                      ? "border-2 border-[#18181B] ring-2 ring-[#18181B]/15 opacity-100"
                       : "border border-slate-200 opacity-75 hover:opacity-100 hover:border-slate-400"
                   }`}
                 >
@@ -141,8 +145,8 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center bg-slate-50 px-1 text-center text-[#13233A]">
-                      <Ruler className="h-4 w-4 text-[#8F471F]" />
+                    <div className="flex h-full w-full flex-col items-center justify-center bg-slate-50 px-1 text-center text-[#18181B]">
+                      <Ruler className="h-4 w-4 text-[#18181B]" />
                       <span className="mt-1 text-[9px] font-extrabold uppercase leading-none">
                         Specs
                       </span>
@@ -175,7 +179,7 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
             ) : (
               <div className="flex h-full w-full flex-col justify-between overflow-y-auto bg-gradient-to-br from-slate-50 via-white to-slate-100 p-4 sm:p-7">
                 <div className="flex flex-wrap items-center gap-2 pr-10">
-                  <span className="rounded-md bg-[#13233A] px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-bold text-white">
+                  <span className="rounded-md bg-[#18181B] px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-bold text-white">
                     SKU: {product.sku}
                   </span>
                   <span className="rounded-md border border-slate-200 bg-white px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-semibold text-slate-700">
@@ -184,10 +188,10 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
                 </div>
 
                 <div className="space-y-2 sm:space-y-3 my-auto py-2">
-                  <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] text-[#8F471F]">
+                  <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] text-[#18181B]">
                     ENGINEERING SPEC SHEET
                   </div>
-                  <div className="text-sm min-[420px]:text-base sm:text-xl font-extrabold text-[#13233A] leading-snug line-clamp-2">
+                  <div className="text-sm min-[420px]:text-base sm:text-xl font-extrabold text-[#18181B] leading-snug line-clamp-2">
                     {product.name}
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-[11px] sm:text-xs">
@@ -195,7 +199,7 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
                       <div className="text-[9px] sm:text-[10px] font-semibold uppercase text-slate-400">
                         Dimensions
                       </div>
-                      <div className="mt-0.5 font-mono font-semibold text-[#13233A] break-words">
+                      <div className="mt-0.5 font-mono font-semibold text-[#18181B] break-words">
                         {product.dimensions}
                       </div>
                     </div>
@@ -203,7 +207,7 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
                       <div className="text-[9px] sm:text-[10px] font-semibold uppercase text-slate-400">
                         Grade
                       </div>
-                      <div className="mt-0.5 font-semibold text-[#13233A] truncate">
+                      <div className="mt-0.5 font-semibold text-[#18181B] truncate">
                         {product.material}
                       </div>
                     </div>
@@ -236,7 +240,7 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
               type="button"
               onClick={handlePrev}
               aria-label="Previous product photo"
-              className="absolute left-2 sm:left-3 top-1/2 z-10 flex h-8 w-8 sm:h-10 sm:w-10 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200/80 bg-white/95 text-[#13233A] shadow-md transition-all hover:bg-white hover:scale-105"
+              className="absolute left-2 sm:left-3 top-1/2 z-10 flex h-8 w-8 sm:h-10 sm:w-10 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200/80 bg-white/95 text-[#18181B] shadow-md transition-all hover:bg-white hover:scale-105"
             >
               <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
             </button>
@@ -245,7 +249,7 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
               type="button"
               onClick={handleNext}
               aria-label="Next product photo"
-              className="absolute right-2 sm:right-3 top-1/2 z-10 flex h-8 w-8 sm:h-10 sm:w-10 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200/80 bg-white/95 text-[#13233A] shadow-md transition-all hover:bg-white hover:scale-105"
+              className="absolute right-2 sm:right-3 top-1/2 z-10 flex h-8 w-8 sm:h-10 sm:w-10 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200/80 bg-white/95 text-[#18181B] shadow-md transition-all hover:bg-white hover:scale-105"
             >
               <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
             </button>
@@ -253,14 +257,14 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
         </div>
 
         <p className="rounded-lg border border-slate-200/80 bg-slate-50 px-3.5 py-2.5 text-[11px] leading-relaxed text-slate-600">
-          <span className="font-semibold text-[#13233A]">Note:</span> Studio images above are illustrative renders; actual fabricated units may vary slightly in finish or control layout. Scroll down for real workshop photos or{" "}
+          <span className="font-semibold text-[#18181B]">Note:</span> Studio images above are illustrative renders; actual fabricated units may vary slightly in finish or control layout. Scroll down for real workshop photos or{" "}
           <a
             href={`https://wa.me/919811077500?text=${encodeURIComponent(
               `Hi Hind Kitchen World, please share real workshop photos/video of ${product.name}.`
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-bold text-[#8F471F] underline hover:text-[#763918]"
+            className="font-bold text-[#18181B] underline hover:text-[#763918]"
           >
             contact the owner directly on WhatsApp
           </a>{" "}
@@ -273,7 +277,7 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
         <div>
           <Link
             href={`/categories/${product.categorySlug}`}
-            className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-orange-700 hover:underline"
+            className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-zinc-900 hover:underline"
           >
             {product.categoryName}
           </Link>
@@ -307,8 +311,8 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
           <button
             type="button"
             onClick={handleAdd}
-            className={`flex flex-1 min-w-[140px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors ${
-              added ? "bg-emerald-600 text-white" : "bg-slate-900 text-white hover:bg-slate-800"
+            className={`flex flex-1 min-w-[140px] items-center justify-center gap-2 whitespace-nowrap rounded-[2px] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors ${
+              added ? "bg-[#00452F] text-white" : "bg-[#003522] text-white hover:bg-[#002618]"
             }`}
           >
             {added ? <Check className="h-4 w-4 shrink-0" /> : <ShoppingCart className="h-4 w-4 shrink-0" />}
@@ -361,9 +365,9 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
             </table>
           </div>
 
-          <div className="mt-3 flex flex-col gap-3 rounded-xl border border-[#8F471F]/20 bg-[#8F471F]/5 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-3 flex flex-col gap-3 rounded-xl border border-[#18181B]/20 bg-[#18181B]/5 p-3.5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-[11px] sm:text-xs leading-relaxed text-slate-700">
-              <span className="font-bold text-[#13233A]">Custom Sizing Available:</span>{" "}
+              <span className="font-bold text-[#18181B]">Custom Sizing Available:</span>{" "}
               Listed dimensions are indicative reference sizes and may vary slightly. We custom-fabricate to match your exact kitchen space and utility layout.
             </p>
             <a
@@ -420,10 +424,10 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
         <div className="lg:col-span-12 border-t border-slate-200 pt-10 space-y-5">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8F471F]">
+            <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#18181B]">
               HYDERABAD WORKSHOP &amp; ACTUAL UNIT
             </div>
-            <h2 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[#13233A]">
+            <h2 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[#18181B]">
               Real Product &amp; Workshop Photos
             </h2>
           </div>
@@ -536,27 +540,27 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
           </div>
 
           <div className="lg:col-span-7 pt-1 lg:pl-4 space-y-5">
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#13233A] leading-tight">
+            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#18181B] leading-tight">
               {product.name} — Built for High-Throughput {product.categoryName}.
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
               Fabricated in our Hyderabad plant using {product.material} ({product.dimensions}), this {product.powerType} unit is engineered for non-stop commercial kitchens across Telangana, Andhra Pradesh, Karnataka, and Tamil Nadu—with zero dealer markups.
             </p>
-            <div className="grid gap-3 sm:grid-cols-2 text-xs font-semibold text-[#13233A]">
+            <div className="grid gap-3 sm:grid-cols-2 text-xs font-semibold text-[#18181B]">
               <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8F471F]" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#18181B]" />
                 <span>Factory-Direct Hyderabad Pricing</span>
               </div>
               <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8F471F]" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#18181B]" />
                 <span>{product.powerType} Commercial Grade</span>
               </div>
               <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8F471F]" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#18181B]" />
                 <span>Custom {product.dimensions} Sizing</span>
               </div>
               <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8F471F]" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#18181B]" />
                 <span>South India Delivery &amp; Support</span>
               </div>
             </div>
@@ -567,7 +571,7 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md bg-[#13233A] px-6 py-3 text-xs font-bold uppercase tracking-[0.1em] text-white transition-all hover:bg-slate-800"
+                className="inline-flex items-center gap-2 rounded-md bg-[#18181B] px-6 py-3 text-xs font-bold uppercase tracking-[0.1em] text-white transition-all hover:bg-slate-800"
               >
                 <span>GET FACTORY-DIRECT QUOTE</span>
               </a>
@@ -580,10 +584,10 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
       {/* Product-Specific FAQ */}
       <div className="lg:col-span-12 border-t border-slate-200 pt-10 space-y-6">
         <div className="mx-auto max-w-2xl text-center">
-          <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8F471F]">
+          <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#18181B]">
             PRODUCT QUESTIONS
           </div>
-          <h2 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[#13233A]">
+          <h2 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[#18181B]">
             Frequently Asked Questions
           </h2>
         </div>
@@ -608,9 +612,9 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
             },
           ].map((faq) => (
             <details key={faq.q} className="group py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[#13233A] transition-colors group-open:text-[#8F471F]">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[#18181B] transition-colors group-open:text-[#18181B]">
                 <span>{faq.q}</span>
-                <span className="shrink-0 text-lg font-normal text-[#8F471F] transition-transform duration-200 group-open:rotate-45">
+                <span className="shrink-0 text-lg font-normal text-[#18181B] transition-transform duration-200 group-open:rotate-45">
                   +
                 </span>
               </summary>
@@ -632,16 +636,16 @@ export function ProductDetailClient({ product }: { product: ProductItem }) {
           <div className="lg:col-span-12 border-t border-slate-200 pt-10 space-y-6">
             <div className="flex items-end justify-between gap-4">
               <div>
-                <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8F471F]">
+                <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#18181B]">
                   EXPLORE MORE CATEGORIES
                 </div>
-                <h2 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[#13233A]">
+                <h2 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[#18181B]">
                   Other Equipment
                 </h2>
               </div>
               <Link
                 href="/shop"
-                className="text-xs sm:text-sm font-bold text-[#8F471F] hover:underline shrink-0"
+                className="text-xs sm:text-sm font-bold text-[#18181B] hover:underline shrink-0"
               >
                 View All Products
               </Link>

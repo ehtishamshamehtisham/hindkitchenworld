@@ -30,7 +30,7 @@ export default function AccountProfilePage() {
         <div className="rounded-xl border border-slate-200 p-5 space-y-3">
           <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">Business &amp; GSTIN</div>
           <div className="flex items-center gap-2 text-base font-bold text-slate-900">
-            <Building2 className="h-4 w-4 text-orange-600" />
+            <Building2 className="h-4 w-4 text-zinc-900" />
             <span>{user?.company || "No company linked"}</span>
           </div>
           <div className="flex items-center gap-2 text-sm text-slate-600">

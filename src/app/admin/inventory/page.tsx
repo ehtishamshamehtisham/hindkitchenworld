@@ -43,7 +43,7 @@ export default function AdminInventoryPage() {
                         qty === 0
                           ? "bg-amber-100 text-amber-800"
                           : qty < 8
-                          ? "bg-orange-100 text-orange-800"
+                          ? "bg-zinc-100 text-zinc-900"
                           : "bg-emerald-100 text-emerald-800"
                       }`}
                     >

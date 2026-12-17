@@ -25,7 +25,7 @@ export default async function QuoteSuccessPage({
         </p>
 
         <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs text-slate-600 flex items-center justify-center gap-2">
-          <PhoneCall className="h-4 w-4 text-orange-600" />
+          <PhoneCall className="h-4 w-4 text-zinc-900" />
           <span>Need urgent dispatch? Call our Project Desk: +91 11 4089 2200</span>
         </div>
 

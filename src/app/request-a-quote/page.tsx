@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, FileText } from "lucide-react";
 import { CATEGORIES } from "@/data/catalog";
 import { PageHeader } from "@/components/PageHeader";
@@ -16,14 +16,40 @@ export default function RequestAQuotePage() {
   const [budget, setBudget] = useState("₹5L – ₹12L");
   const [notes, setNotes] = useState("");
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const suiteName = params.get("name") || params.get("suite");
+    if (suiteName) {
+      setNotes((prev) =>
+        prev ? prev : `Turnkey Suite Enquiry: ${suiteName}\n\nPlease share itemized BOQ, dimensions, and lead time.`
+      );
+    }
+  }, []);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const refId = `QT-2026-${Math.floor(500 + Math.random() * 400)}`;
+    const msg = [
+      `Hello Hind Kitchen World,`,
+      `New B2B Quote Request (${refId}):`,
+      `Name: ${name}`,
+      `Company: ${company}`,
+      `Email: ${email}`,
+      `Phone: ${phone}`,
+      `Kitchen Type: ${projectType}`,
+      `Estimated Budget: ${budget}`,
+      `Details: ${notes}`,
+    ].join("\n");
+    window.open(
+      `https://wa.me/919949656440?text=${encodeURIComponent(msg)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
     router.push(`/quote-success?ref=${encodeURIComponent(refId)}&company=${encodeURIComponent(company || "Your Kitchen")}`);
   };
 
   return (
-    <div>
+    <div className="bg-[#FAF9F6] text-[#171717]">
       <PageHeader
         title="Request a Commercial Quote (BOQ)"
         description="Tell us your project scope, equipment list, or custom stainless steel dimensions. Receive an itemized quotation within 24 hours."
@@ -31,13 +57,13 @@ export default function RequestAQuotePage() {
         crumbs={[{ label: "Request a Quote" }]}
       />
 
-      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:py-14">
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 space-y-6"
+          className="rounded-[2px] border border-[#D2D0C9] bg-white p-6 sm:p-8 lg:p-10 space-y-6"
         >
-          <div className="flex items-center gap-2 text-base font-bold text-slate-900 border-b border-slate-100 pb-4">
-            <FileText className="h-5 w-5 text-orange-600" />
+          <div className="flex items-center gap-2.5 text-[18px] font-semibold text-[#171717] border-b border-[#D8D6D0] pb-4" style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>
+            <FileText className="h-5 w-5 text-[#003522]" />
             <span>Project &amp; Equipment Specification</span>
           </div>
 
@@ -145,7 +171,7 @@ export default function RequestAQuotePage() {
 
           <button
             type="submit"
-            className="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-6 py-3 text-sm font-semibold text-white hover:bg-orange-700"
+            className="inline-flex h-[48px] items-center justify-center gap-2.5 rounded-[2px] bg-[#003522] px-7 text-[14px] font-semibold text-white transition-colors hover:bg-[#002618]"
           >
             <span>Submit Quote Request</span>
             <ArrowRight className="h-4 w-4" />

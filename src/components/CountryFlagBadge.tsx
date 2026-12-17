@@ -76,7 +76,7 @@ function FlagSvg({ code }: { code: string }) {
         <svg viewBox="0 0 24 16" className="h-3.5 w-5 rounded-[2px] border border-slate-200/80 shrink-0">
           <rect width="24" height="5.33" y="0" fill="#00732F" />
           <rect width="24" height="5.34" y="5.33" fill="#FFFFFF" />
-          <rect width="24" height="5.33" y="10.67" fill="#13233A" />
+          <rect width="24" height="5.33" y="10.67" fill="#18181B" />
           <rect width="6" height="16" x="0" y="0" fill="#FF0000" />
         </svg>
       );
@@ -141,7 +141,7 @@ function FlagSvg({ code }: { code: string }) {
     case "DE":
       return (
         <svg viewBox="0 0 24 16" className="h-3.5 w-5 rounded-[2px] border border-slate-200/80 shrink-0">
-          <rect width="24" height="5.33" y="0" fill="#13233A" />
+          <rect width="24" height="5.33" y="0" fill="#18181B" />
           <rect width="24" height="5.34" y="5.33" fill="#DD0000" />
           <rect width="24" height="5.33" y="10.67" fill="#FFCE00" />
         </svg>
@@ -198,7 +198,7 @@ export function CountryFlagBadge() {
               suppressHydrationWarning
               className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs transition-colors ${
                 c.code === current.code
-                  ? "bg-slate-100 font-bold text-[#13233A]"
+                  ? "bg-slate-100 font-bold text-[#18181B]"
                   : "text-slate-600 hover:bg-slate-50"
               }`}
             >

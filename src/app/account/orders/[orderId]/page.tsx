@@ -30,7 +30,7 @@ export default async function OrderDetailPage({
             href="/track-order"
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
           >
-            <Truck className="h-3.5 w-3.5 text-orange-600" />
+            <Truck className="h-3.5 w-3.5 text-zinc-900" />
             <span>Live Freight Tracker ({order.trackingNumber})</span>
           </Link>
         </div>

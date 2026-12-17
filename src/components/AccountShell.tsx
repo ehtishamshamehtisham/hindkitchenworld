@@ -45,7 +45,7 @@ export function AccountShell({
         <aside className="lg:col-span-3">
           <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
             <div className="border-b border-slate-100 pb-4 mb-3">
-              <div className="text-xs font-semibold uppercase tracking-wide text-orange-700">Customer Portal</div>
+              <div className="text-xs font-semibold uppercase tracking-wide text-zinc-900">Customer Portal</div>
               <div className="mt-1 font-bold text-slate-900">{user ? user.name : "Guest Buyer"}</div>
               <div className="text-xs text-slate-500 truncate">
                 {user ? user.company : "Sign in for GST & order history"}

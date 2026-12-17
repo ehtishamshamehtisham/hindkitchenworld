@@ -38,7 +38,7 @@ export default function AccountAddressesPage() {
         {addresses.map((addr) => (
           <div key={addr.id} className="rounded-xl border border-slate-200 p-4 space-y-1.5 relative">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-orange-700">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-zinc-900">
                 <MapPin className="h-3.5 w-3.5" />
                 {addr.label}
               </span>
@@ -63,7 +63,7 @@ export default function AccountAddressesPage() {
 
       <form onSubmit={handleAdd} className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-4">
         <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-          <Plus className="h-4 w-4 text-orange-600" />
+          <Plus className="h-4 w-4 text-zinc-900" />
           <span>Add New Delivery Site</span>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">

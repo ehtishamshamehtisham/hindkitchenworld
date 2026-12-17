@@ -73,14 +73,14 @@ export default function ShopPage() {
                 aria-expanded={mobileFiltersOpen}
                 onClick={() => setMobileFiltersOpen((prev) => !prev)}
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors ${mobileFiltersOpen || hasActiveFilters
-                    ? "border-[#13233A] bg-[#13233A] text-white"
-                    : "border-slate-200 bg-white text-[#13233A] hover:border-slate-400"
+                    ? "border-[#18181B] bg-[#18181B] text-white"
+                    : "border-slate-200 bg-white text-[#18181B] hover:border-slate-400"
                   }`}
               >
                 <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" />
                 <span>Filters</span>
                 {activeFilterCount > 0 && (
-                  <span className="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#8F471F] px-1 text-[10px] font-bold text-white">
+                  <span className="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#18181B] px-1 text-[10px] font-bold text-white">
                     {activeFilterCount}
                   </span>
                 )}
@@ -138,13 +138,13 @@ export default function ShopPage() {
                   aria-checked={inStockOnly}
                   onClick={() => setInStockOnly((prev) => !prev)}
                   className={`min-[440px]:col-span-2 sm:col-span-1 inline-flex items-center justify-center sm:justify-start gap-2 rounded-lg border px-2.5 lg:px-3 py-2 sm:py-1.5 text-xs font-semibold transition-colors cursor-pointer select-none whitespace-nowrap ${inStockOnly
-                      ? "border-[#13233A] bg-[#13233A] text-white"
+                      ? "border-[#18181B] bg-[#18181B] text-white"
                       : "border-slate-200 bg-white text-slate-700 hover:border-slate-400"
                     }`}
                 >
                   <span
                     className={`flex h-3.5 w-3.5 items-center justify-center rounded border transition-colors ${inStockOnly
-                        ? "border-orange-300 bg-[#8F471F] text-white"
+                        ? "border-orange-300 bg-[#18181B] text-white"
                         : "border-slate-300 bg-white"
                       }`}
                   >
@@ -157,7 +157,7 @@ export default function ShopPage() {
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="min-[440px]:col-span-2 sm:hidden text-center text-xs font-semibold text-[#8F471F] py-1 hover:underline"
+                    className="min-[440px]:col-span-2 sm:hidden text-center text-xs font-semibold text-[#18181B] py-1 hover:underline"
                   >
                     Reset Filters ({filtered.length} SKUs)
                   </button>
@@ -174,7 +174,7 @@ export default function ShopPage() {
                     <button
                       type="button"
                       onClick={resetFilters}
-                      className="text-xs font-semibold text-[#8F471F] hover:underline"
+                      className="text-xs font-semibold text-[#18181B] hover:underline"
                     >
                       Reset
                     </button>
@@ -204,13 +204,13 @@ export default function ShopPage() {
           </div>
         ) : (
           <div className="rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center">
-            <p className="text-sm font-bold text-[#13233A]">
+            <p className="text-sm font-bold text-[#18181B]">
               No equipment matches these filters.
             </p>
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-3 inline-flex items-center rounded-md bg-[#13233A] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800"
+              className="mt-3 inline-flex items-center rounded-md bg-[#18181B] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800"
             >
               Reset Filters
             </button>

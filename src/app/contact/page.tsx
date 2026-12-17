@@ -85,7 +85,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="bg-white text-[#13233A]">
+    <div className="bg-white text-[#18181B]">
       <PageHeader
         badge="SALES, MEP & TECHNICAL SUPPORT"
         title="Contact Hind Kitchen World"
@@ -98,15 +98,15 @@ export default function ContactPage() {
         <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-3 sm:gap-5">
           <a
             href="tel:+918297181555"
-            className="group rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 transition-all hover:border-[#13233A]/40 hover:shadow-sm"
+            className="group rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 transition-all hover:border-[#18181B]/40 hover:shadow-sm"
           >
-            <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-[#8F471F]">
+            <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-[#18181B]">
               <Phone className="h-4 w-4" />
             </div>
             <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
               PRIMARY SALES &amp; FACTORY DESK
             </div>
-            <div className="mt-1 text-sm sm:text-base font-extrabold text-[#13233A] group-hover:text-[#8F471F]">
+            <div className="mt-1 text-sm sm:text-base font-extrabold text-[#18181B] group-hover:text-[#18181B]">
               +91 82971 81555
             </div>
             <div className="mt-0.5 text-xs text-slate-500">New machine pricing &amp; bulk dispatch</div>
@@ -114,15 +114,15 @@ export default function ContactPage() {
 
           <a
             href="tel:+919490908785"
-            className="group rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 transition-all hover:border-[#13233A]/40 hover:shadow-sm"
+            className="group rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 transition-all hover:border-[#18181B]/40 hover:shadow-sm"
           >
-            <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-[#8F471F]">
+            <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-[#18181B]">
               <MessageSquare className="h-4 w-4" />
             </div>
             <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
               ENGINEERING &amp; SUPPORT
             </div>
-            <div className="mt-1 text-sm sm:text-base font-extrabold text-[#13233A] group-hover:text-[#8F471F]">
+            <div className="mt-1 text-sm sm:text-base font-extrabold text-[#18181B] group-hover:text-[#18181B]">
               +91 94909 08785
             </div>
             <div className="mt-0.5 text-xs text-slate-500">AutoCAD layouts, custom sizing &amp; installation</div>
@@ -130,15 +130,15 @@ export default function ContactPage() {
 
           <a
             href="mailto:info.hckem@gmail.com"
-            className="group rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 transition-all hover:border-[#13233A]/40 hover:shadow-sm"
+            className="group rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 transition-all hover:border-[#18181B]/40 hover:shadow-sm"
           >
-            <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-[#8F471F]">
+            <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-[#18181B]">
               <Mail className="h-4 w-4" />
             </div>
             <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
               EMAIL QUOTATIONS
             </div>
-            <div className="mt-1 truncate text-sm sm:text-base font-extrabold text-[#13233A] group-hover:text-[#8F471F]">
+            <div className="mt-1 truncate text-sm sm:text-base font-extrabold text-[#18181B] group-hover:text-[#18181B]">
               info.hckem@gmail.com
             </div>
             <div className="mt-0.5 truncate text-xs text-slate-500">Also: info.hindkitchen@gmail.com</div>
@@ -151,25 +151,25 @@ export default function ContactPage() {
           <div className="min-w-0 lg:col-span-5 space-y-5">
             <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4">
               <div>
-                <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8F471F]">
+                <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#18181B]">
                   EXPERIENCE CENTER &amp; PLANT
                 </div>
-                <h2 className="mt-1 text-lg font-extrabold text-[#13233A]">
+                <h2 className="mt-1 text-lg font-extrabold text-[#18181B]">
                   Head Office &amp; Live Demo Kitchen
                 </h2>
               </div>
 
               <div className="space-y-3 text-xs sm:text-sm text-slate-600">
                 <div className="flex items-start gap-3">
-                  <MapPin className="h-4 w-4 text-[#8F471F] mt-0.5 shrink-0" />
+                  <MapPin className="h-4 w-4 text-[#18181B] mt-0.5 shrink-0" />
                   <span>Balanagar, Hyderabad, Telangana - 500018, India</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Clock className="h-4 w-4 text-[#8F471F] mt-0.5 shrink-0" />
+                  <Clock className="h-4 w-4 text-[#18181B] mt-0.5 shrink-0" />
                   <span>Monday – Saturday: 9:30 AM – 6:30 PM IST</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Building2 className="h-4 w-4 text-[#8F471F] mt-0.5 shrink-0" />
+                  <Building2 className="h-4 w-4 text-[#18181B] mt-0.5 shrink-0" />
                   <span>AutoCAD kitchen planning, SS-304 fabrication &amp; live equipment inspection.</span>
                 </div>
               </div>
@@ -183,7 +183,7 @@ export default function ContactPage() {
                     href="https://www.facebook.com/mirza.alibaig.3386"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#13233A] hover:border-[#1877F2] hover:text-[#1877F2] transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#18181B] hover:border-[#1877F2] hover:text-[#1877F2] transition-colors"
                   >
                     Facebook
                   </a>
@@ -191,7 +191,7 @@ export default function ContactPage() {
                     href="https://www.instagram.com/hind_kitchenworld"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#13233A] hover:border-[#E4405F] hover:text-[#E4405F] transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#18181B] hover:border-[#E4405F] hover:text-[#E4405F] transition-colors"
                   >
                     Instagram
                   </a>
@@ -199,7 +199,7 @@ export default function ContactPage() {
                     href="https://wa.me/918297181555"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#13233A] hover:border-[#25D366] hover:text-[#1EB954] transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#18181B] hover:border-[#25D366] hover:text-[#1EB954] transition-colors"
                   >
                     WhatsApp
                   </a>
@@ -234,11 +234,11 @@ export default function ContactPage() {
                     <span className="inline-block rounded-full bg-emerald-50 border border-emerald-200 px-3 py-0.5 text-[11px] font-bold text-emerald-700">
                       Ticket #{submittedTicket.id} Logged
                     </span>
-                    <h3 className="mt-2 text-xl font-extrabold text-[#13233A]">
+                    <h3 className="mt-2 text-xl font-extrabold text-[#18181B]">
                       Inquiry Sent Successfully
                     </h3>
                     <p className="mt-1.5 mx-auto max-w-md text-xs sm:text-sm text-slate-600">
-                      Thank you, <span className="font-semibold text-[#13233A]">{name}</span>. Our
+                      Thank you, <span className="font-semibold text-[#18181B]">{name}</span>. Our
                       commercial desk will respond to <span className="font-semibold">{email}</span>{" "}
                       within 1 business day.
                     </p>
@@ -247,13 +247,13 @@ export default function ContactPage() {
                     <button
                       type="button"
                       onClick={resetForm}
-                      className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#13233A] hover:border-[#13233A]"
+                      className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#18181B] hover:border-[#18181B]"
                     >
                       Send Another Inquiry
                     </button>
                     <Link
                       href="/shop"
-                      className="rounded-lg bg-[#13233A] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800"
+                      className="rounded-lg bg-[#18181B] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800"
                     >
                       Browse Shop
                     </Link>
@@ -262,7 +262,7 @@ export default function ContactPage() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <h2 className="text-lg sm:text-xl font-extrabold text-[#13233A]">
+                    <h2 className="text-lg sm:text-xl font-extrabold text-[#18181B]">
                       Send an Inquiry to Our Team
                     </h2>
                     <p className="text-xs text-slate-500 mt-0.5">
@@ -281,7 +281,7 @@ export default function ContactPage() {
                           onClick={() => setSelectedTopic(idx)}
                           className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                             active
-                              ? "border-[#13233A] bg-[#13233A] text-white"
+                              ? "border-[#18181B] bg-[#18181B] text-white"
                               : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-400"
                           }`}
                         >
@@ -293,7 +293,7 @@ export default function ContactPage() {
 
                   <div className="grid gap-3.5 sm:grid-cols-2">
                     <div>
-                      <label className="block text-xs font-bold text-[#13233A] mb-1">
+                      <label className="block text-xs font-bold text-[#18181B] mb-1">
                         Full Name *
                       </label>
                       <input
@@ -302,12 +302,12 @@ export default function ContactPage() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         suppressHydrationWarning
-                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#13233A] focus:outline-none"
+                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#18181B] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-[#13233A] mb-1">
+                      <label className="block text-xs font-bold text-[#18181B] mb-1">
                         Phone / WhatsApp *
                       </label>
                       <input
@@ -317,12 +317,12 @@ export default function ContactPage() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         suppressHydrationWarning
-                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#13233A] focus:outline-none"
+                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#18181B] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-[#13233A] mb-1">
+                      <label className="block text-xs font-bold text-[#18181B] mb-1">
                         Work Email *
                       </label>
                       <input
@@ -332,12 +332,12 @@ export default function ContactPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         suppressHydrationWarning
-                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#13233A] focus:outline-none"
+                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#18181B] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-[#13233A] mb-1">
+                      <label className="block text-xs font-bold text-[#18181B] mb-1">
                         Company / City
                       </label>
                       <input
@@ -345,13 +345,13 @@ export default function ContactPage() {
                         value={companyCity}
                         onChange={(e) => setCompanyCity(e.target.value)}
                         suppressHydrationWarning
-                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#13233A] focus:outline-none"
+                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#18181B] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#13233A] mb-1">
+                    <label className="block text-xs font-bold text-[#18181B] mb-1">
                       Subject *
                     </label>
                     <input
@@ -360,12 +360,12 @@ export default function ContactPage() {
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
                       suppressHydrationWarning
-                      className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#13233A] focus:outline-none"
+                      className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#18181B] focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#13233A] mb-1">
+                    <label className="block text-xs font-bold text-[#18181B] mb-1">
                       Project Details / Message *
                     </label>
                     <textarea
@@ -375,7 +375,7 @@ export default function ContactPage() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       suppressHydrationWarning
-                      className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#13233A] focus:outline-none"
+                      className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#18181B] focus:outline-none"
                     />
                   </div>
 
@@ -385,7 +385,7 @@ export default function ContactPage() {
                     </span>
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#13233A] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800 transition-colors"
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#18181B] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800 transition-colors"
                     >
                       <Send className="h-3.5 w-3.5" />
                       <span>Send Inquiry</span>

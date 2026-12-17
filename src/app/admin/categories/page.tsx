@@ -17,14 +17,14 @@ export default function AdminCategoriesPage() {
                 <span className="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
                   /{cat.slug}
                 </span>
-                <span className="text-xs font-bold text-orange-700">{count} SKUs</span>
+                <span className="text-xs font-bold text-zinc-900">{count} SKUs</span>
               </div>
               <h2 className="text-base font-bold text-slate-900">{cat.name}</h2>
               <p className="text-xs text-slate-600">{cat.tagline}</p>
               <div className="pt-2">
                 <Link
                   href={`/categories/${cat.slug}`}
-                  className="text-xs font-semibold text-slate-900 hover:text-orange-700"
+                  className="text-xs font-semibold text-slate-900 hover:text-zinc-900"
                 >
                   Open Live Category Page &rarr;
                 </Link>

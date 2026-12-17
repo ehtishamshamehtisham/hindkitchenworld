@@ -122,7 +122,7 @@ export default function CheckoutPage() {
                   key={opt.id}
                   className={`flex items-center gap-3 rounded-lg border p-3.5 cursor-pointer text-sm ${
                     paymentMode === opt.id
-                      ? "border-orange-600 bg-orange-50/50 font-semibold text-slate-900"
+                      ? "border-zinc-900 bg-zinc-100/50 font-semibold text-slate-900"
                       : "border-slate-200 text-slate-700"
                   }`}
                 >
@@ -166,7 +166,7 @@ export default function CheckoutPage() {
               <button
                 type="submit"
                 disabled={items.length === 0}
-                className="w-full rounded-lg bg-orange-600 px-4 py-3 text-sm font-semibold text-white hover:bg-orange-700 disabled:opacity-50"
+                className="w-full rounded-lg bg-zinc-900 px-4 py-3 text-sm font-semibold text-white hover:bg-zinc-800 disabled:opacity-50"
               >
                 Place Commercial Order
               </button>

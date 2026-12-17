@@ -29,7 +29,7 @@ export default async function IndustrySuitePage({
         action={
           <Link
             href="/request-a-quote"
-            className="rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-orange-700"
+            className="rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800"
           >
             Quote Full Bundle
           </Link>

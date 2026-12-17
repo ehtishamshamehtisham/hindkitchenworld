@@ -51,7 +51,7 @@ export default function IndustriesPage() {
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">{ind.summary}</p>
               </div>
               <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
-                <Link href={`/industries/${ind.collection}`} className="text-orange-700 hover:underline">
+                <Link href={`/industries/${ind.collection}`} className="text-zinc-900 hover:underline">
                   View Recommended Suite &rarr;
                 </Link>
                 <Link href="/request-a-quote" className="text-slate-700 hover:text-slate-900">

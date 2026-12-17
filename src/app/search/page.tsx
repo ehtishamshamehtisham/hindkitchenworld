@@ -30,7 +30,7 @@ function SearchContent() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search by product name, SKU (e.g., HKW-BK-001), description, or material..."
           suppressHydrationWarning
-          className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm shadow-sm focus:border-[#13233A] focus:outline-none"
+          className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm shadow-sm focus:border-[#18181B] focus:outline-none"
         />
       </div>
 

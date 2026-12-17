@@ -115,6 +115,15 @@ export const CATEGORIES: CategoryItem[] = [
     highlights: ["Deep seamless bowls", "Integral backsplash", "Drainboard & pre-rinse ready"],
     badge: "Hygiene Grade",
   },
+  {
+    slug: "chinese-fast-food-equipment",
+    name: "Chinese & Fast Food Equipment",
+    tagline: "Chinese wok ranges, fast-food counters, stockpot burners & street-food stations",
+    description:
+      "High-flame Chinese wok ranges, fast-food serving counters, and compact QSR prep stations engineered for rapid stir-fry and street-food service.",
+    highlights: ["High-BTU wok burners", "Water-cooled SS-304 deck", "Heavy cast-iron wok rings"],
+    badge: "Wok & QSR",
+  },
 ];
 
 export const COLLECTIONS: CollectionItem[] = [
@@ -153,6 +162,15 @@ export const COLLECTIONS: CollectionItem[] = [
       "Everything needed to run a fast-moving shawarma, Al Faham, chaat, and fast-food outlet with compact footprint.",
     targetAudience: "Fast-casual restaurants & food court kiosks",
     benefits: ["Ceramic infrared burners", "Under-counter cold prep", "Easy daily sanitation"],
+  },
+  {
+    slug: "patisserie-lamination-suite",
+    name: "High-Volume Patisserie & Lamination Line",
+    subtitle: "Matched 16-tray rotary rack oven, honed marble lamination table, and precision humidity proofer",
+    description:
+      "Complete patisserie and viennoiserie configuration engineered for laminated pastries, croissants, and high-volume dessert production.",
+    targetAudience: "Patisseries, viennoiserie bakeries & hotel pastry kitchens",
+    benefits: ["16 Trays / Batch capacity", "30mm Honed Marble surface", "Electric / Diesel 32 kW"],
   },
 ];
 
@@ -520,7 +538,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
   {
     sku: "HKW-FD-019",
     name: "Chinese Fast Food Counter",
-    categorySlug: "food-display-equipment",
+    categorySlug: "chinese-fast-food-equipment",
     collectionSlug: "qsr-shawarma-grill-line",
     price: 41500,
     powerType: "Gas",
@@ -573,7 +591,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
   {
     sku: "HKW-CK-022",
     name: "2+1 Burner Chinese Range with Stockpot",
-    categorySlug: "cooking-equipment",
+    categorySlug: "chinese-fast-food-equipment",
     collectionSlug: "cloud-kitchen-starter-pack",
     price: 48500,
     powerType: "Gas",

@@ -41,7 +41,7 @@ export function CategoryDetailView({ slug }: { slug: string }) {
         action={
           <Link
             href="/request-a-quote"
-            className="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-orange-700"
+            className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800"
           >
             <FileText className="h-4 w-4" />
             <span>Request Category Quote</span>
@@ -66,7 +66,7 @@ export function CategoryDetailView({ slug }: { slug: string }) {
             <h2 className="text-lg font-bold text-slate-900">
               Equipment in {category.name} ({products.length})
             </h2>
-            <Link href="/shop" className="text-xs font-semibold text-orange-700 hover:underline">
+            <Link href="/shop" className="text-xs font-semibold text-zinc-900 hover:underline">
               View full catalog &rarr;
             </Link>
           </div>
@@ -99,7 +99,7 @@ export function CategoryDetailView({ slug }: { slug: string }) {
               <Link
                 key={c.slug}
                 href={`/categories/${c.slug}`}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-orange-600 hover:text-orange-700"
+                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-zinc-900 hover:text-zinc-900"
               >
                 {c.name}
               </Link>

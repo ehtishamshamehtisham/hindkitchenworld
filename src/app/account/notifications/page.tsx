@@ -48,7 +48,7 @@ export default function AccountNotificationsPage() {
             className="flex items-start justify-between gap-4 rounded-xl border border-slate-200 p-4"
           >
             <div className="flex items-start gap-3">
-              <Bell className="h-4 w-4 text-orange-600 mt-1 shrink-0" />
+              <Bell className="h-4 w-4 text-zinc-900 mt-1 shrink-0" />
               <div>
                 <div className="text-sm font-bold text-slate-900">{item.title}</div>
                 <div className="text-xs text-slate-600">{item.desc}</div>
