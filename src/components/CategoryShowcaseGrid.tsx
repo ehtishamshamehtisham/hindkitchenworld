@@ -47,7 +47,7 @@ export function CategoryShowcaseGrid({
               aria-label={`${cat.title} — ${cat.equipmentNames.length} Models`}
               className="group flex h-full flex-col overflow-hidden rounded-[2px] border border-[#D2D0C9] sm:border-[#D8D6D0] bg-white transition-colors duration-200 hover:border-[#806A45] focus-visible:outline-2 focus-visible:outline-[#00452F]"
             >
-              <div className="h-[105px] sm:h-auto sm:aspect-[13/10] w-full overflow-hidden bg-[#F5F4F0]">
+              <div className="h-[145px] sm:h-auto sm:aspect-[13/10] w-full overflow-hidden bg-[#F5F4F0]">
                 <img
                   src={cat.image}
                   alt={cat.title}
